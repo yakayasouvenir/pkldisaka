@@ -262,16 +262,6 @@ const activityPhotos = [
                       style="max-height: 380px; width: auto;"
                       loading="lazy"
                     />
-                    <div class="position-absolute top-0 start-0 m-3">
-                      <span class={`badge ${project.badgeColor} px-3 py-1.5 rounded-pill fw-semibold shadow-xs`}>
-                        {project.category}
-                      </span>
-                    </div>
-                    <div class="position-absolute bottom-0 end-0 m-3">
-                      <span class="badge bg-success text-white px-3 py-1.5 rounded-pill shadow-xs d-inline-flex align-items-center gap-1.5 fw-semibold">
-                        <i class="bi bi-whatsapp"></i> Chat WhatsApp
-                      </span>
-                    </div>
                   </div>
                 </div>
                 <div class={`col-lg-6 ${idx % 2 === 1 ? 'order-lg-1' : ''}`}>
@@ -369,7 +359,7 @@ const activityPhotos = [
       <!-- Call to Action Banner di Bawah Portofolio -->
       <div class="card border-0 rounded-4 mt-5 p-4 p-md-5 text-white text-center position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);">
         <div class="position-relative" style="z-index: 2;">
-          <h2 class="h3 fw-bold mb-2">Ingin Memiliki Portofolio Nyata Seperti Mereka?</h2>
+          <h2 class="h3 fw-bold mb-2 text-white">Ingin Memiliki Portofolio Nyata Seperti Mereka?</h2>
           <p class="text-white-50 max-w-600 mx-auto mb-4 small">
             Bergabunglah bersama ratusan siswa SMK dan mahasiswa vokasi di PKL di Saka Malang. Praktik langsung, bimbingan ramah, dan bangun portofolio profesional untuk masa depan kariermu.
           </p>
@@ -378,9 +368,10 @@ const activityPhotos = [
               href={waLink('Halo Tim Seleksi PKL di Saka, saya tertarik melihat portofolio proyek dan ingin mendaftar program PKL.')}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-warning rounded-pill px-4 py-2.5 fw-bold text-dark shadow-sm d-inline-flex align-items-center gap-2"
+              class="btn btn-success rounded-pill px-4 py-2.5 fw-bold text-white shadow-sm d-inline-flex align-items-center gap-2"
+              style="background-color: #25D366; border-color: #25D366;"
             >
-              <i class="bi bi-whatsapp"></i>
+              <i class="bi bi-whatsapp fs-5"></i>
               <span>Daftar PKL Sekarang</span>
             </a>
             <a
@@ -395,9 +386,6 @@ const activityPhotos = [
       </div>
     </div>
   </section>
-
-  <!-- CTA Section Global -->
-  <CTASection />
 </BaseLayout>
 
 <style>
