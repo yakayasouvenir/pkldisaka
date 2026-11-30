@@ -3,7 +3,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CTASection from '../components/CTASection.astro';
-import { getCollection } from 'astro:content';
 import { SITE, waLink } from '../data/site';
 
 const crumbs = [
@@ -12,58 +11,103 @@ const crumbs = [
 ];
 
 const title = 'Portofolio Proyek & Dokumentasi Karya Peserta PKL di Saka Malang';
-const description = 'Kumpulan portofolio proyek riil, studi kasus hasil karya siswa magang, dan dokumentasi aktivitas pembelajaran kejuruan di PKL di Saka Kota Malang.';
+const description = 'Kumpulan portofolio proyek riil souvenir, hampers corporate, website katalog, dan dokumentasi aktivitas pembelajaran kejuruan di PKL di Saka Kota Malang.';
 
-// Load markdown projects if available
-const allProjects = await getCollection('portofolio');
-
-// Project data with AI mockup images and rich case study details
+// Daftar Proyek Riil Nyata Berdasarkan Berkas Asli Saka
 const showcaseProjects = [
   {
-    id: 'website-company-profile-retail',
-    title: 'Website Katalog & Pemesanan WhatsApp Toko Retail Lokal',
+    id: 'web-hampers-corporate',
+    title: 'Website Platform Katalog & Pemesanan Hampers Corporate',
     category: 'Rekayasa Perangkat Lunak (RPL)',
     badgeColor: 'bg-primary',
-    image: '/images/portofolio/project-website-katalog.webp',
-    client: 'Mitra Bisnis Retail & Gift Shop Malang',
+    image: '/images/portofolio/web-hampers-corporate.png',
+    client: 'Corporate Gift & Souvenir Saka Malang',
     year: '2026',
-    tech: ['Astro JS', 'Bootstrap 5', 'SEO On-Page', 'WhatsApp API'],
-    summary: 'Platform katalog digital responsif dan cepat untuk menampilkan variasi produk retail dengan navigasi terstruktur serta tombol checkout instan via WhatsApp.',
+    tech: ['Astro JS', 'Bootstrap 5', 'SEO On-Page', 'WhatsApp Checkout'],
+    summary: 'Pengembangan website katalog B2B modern dan cepat untuk memamerkan ragam paket hampers perusahaan, corporate gift set, serta integrasi tombol pemesanan instan langsung ke WhatsApp admin.',
     role: 'Siswa RPL & PPLG',
-    contribution: 'Menyusun wireframe, implementasi komponen kartu produk, optimasi performa responsif mobile, dan integrasi template pesan WhatsApp otomatis.',
-    impact: 'Katalog terpusat, loading super cepat (<1s), dan mempermudah pelanggan menemukan stok terkini dari ponsel.',
+    contribution: 'Menyusun wireframe, membuat struktur halaman responsif, integrasi katalog dinamis, dan optimasi kecepatan website untuk konversi B2B.',
+    impact: 'Katalog online siap kirim proposal ke klien perusahaan dengan pemesanan otomatis via WhatsApp.',
+    waMessage: 'Halo Tim Saka, saya tertarik dengan proyek Website Platform Katalog Hampers Corporate dan ingin konsultasi.',
   },
   {
-    id: 'identitas-visual-fnb',
-    title: 'Identitas Visual & Desain Kemasan Brand Kuliner Kekinian',
+    id: 'corporate-gift-indo',
+    title: 'Desain & Produksi Corporate Gift Set Eksklusif Perusahaan',
     category: 'Desain Komunikasi Visual (DKV)',
     badgeColor: 'bg-danger',
-    image: '/images/portofolio/project-identitas-visual.webp',
-    client: 'Usaha Kuliner & Artisan Coffee Shop',
+    image: '/images/portofolio/corporate-gift-indo.png',
+    client: 'Mitra Perusahaan & Lembaga Nasional',
     year: '2026',
-    tech: ['Adobe Illustrator', 'Figma', 'Photoshop', 'Brand Guideline'],
-    summary: 'Perancangan identitas visual lengkap dari logo, tipografi, palet warna, desain cup kemasan, label stiker, hingga template promosi Instagram feeds.',
+    tech: ['Figma', 'Adobe Illustrator', 'Mockup 3D', 'Packaging Branding'],
+    summary: 'Rancangan paket cinderamata korporat premium berisikan tumbler custom grafir, notebook kulit sintetis, bolpoin metal, dan hardbox ber-foil emas yang elegan.',
     role: 'Siswa DKV & Multimedia',
-    contribution: 'Eksplorasi sketsa logo, penyusunan mockup kemasan 3D realistik, penataan palet warna merek, dan standarisasi file siap cetak.',
-    impact: 'Branding bisnis menjadi seragam, profesional, dan lebih mudah dikenali konsumen di media sosial maupun gerai fisik.',
+    contribution: 'Merancang tata letak logo pada merchandise, pembuatan layout grafir laser tumbler, serta penataan estetika box presentation.',
+    impact: 'Paket gift set tampil berkelas, memperkuat branding institusi mitra dalam acara tahunan dan pertemuan bisnis.',
+    waMessage: 'Halo Tim Saka, saya tertarik dengan portofolio Corporate Gift Set Eksklusif dan ingin menanyakan detail pembuatannya.',
   },
   {
-    id: 'kampanye-digital-jasa',
-    title: 'Kampanye Digital & Optimasi SEO Mesin Pencari Google',
+    id: 'hampers-lebaran',
+    title: 'Paket Hampers Lebaran Premium & Gift Box Ramadhan',
     category: 'Pemasaran & Bisnis Digital',
     badgeColor: 'bg-success',
-    image: '/images/portofolio/project-kampanye-digital.webp',
-    client: 'Penyedia Jasa Layanan Profesional',
+    image: '/images/portofolio/hampers-lebaran.png',
+    client: 'Retail & Corporate Gifting',
     year: '2026',
-    tech: ['Google Search Console', 'GA4 Analytics', 'Keyword Research', 'Content Silo'],
-    summary: 'Strategi optimasi visibilitas website lokal di mesin pencari Google, riset kata kunci berbasis intent pengguna, dan pembuatan laporan performa analitik.',
-    role: 'Siswa Pemasaran & Bisnis Digital',
-    contribution: 'Riset keyword volume tinggi persaingan terukur, optimasi meta deskripsi halaman, pemetaan content cluster, dan rekapitulasi data GA4 bulanan.',
-    impact: 'Website muncul di halaman 1 pencarian lokal Malang dan menghasilkan leads konsultasi tertarget setiap minggu.',
+    tech: ['Riset Pasar', 'Product Photography', 'Digital Marketing', 'Instagram Ads'],
+    summary: 'Perencanaan dan kurasi bingkisan hari raya Idul Fitri eksklusif lengkap dengan kue kering toples, reed diffuser wewangian, kartu ucapan kustom, dan sleeve box bernuansa islami.',
+    role: 'Siswa Bisnis Digital & Pemasaran',
+    contribution: 'Melakukan riset tren produk hampers hari raya, menentukan penetapan harga bundling, serta membuat materi foto katalog promosi.',
+    impact: 'Menjadi salah satu paket best-seller musiman dengan tingkat pemesanan massal dari korporat dan perorangan.',
+    waMessage: 'Halo Tim Saka, saya tertarik dengan portofolio Paket Hampers Lebaran Premium dan ingin berkonsultasi seputar pemesanan/PKL.',
+  },
+  {
+    id: 'parcel-lebaran',
+    title: 'Desain Kemasan & Kurasi Parcel Lebaran Eksklusif',
+    category: 'Desain Komunikasi Visual (DKV)',
+    badgeColor: 'bg-danger',
+    image: '/images/portofolio/parcel-lebaran.png',
+    client: 'Usaha Hampers & Souvenir Ramadhan',
+    year: '2026',
+    tech: ['Graphic Design', 'Packaging Layout', 'Canva Pro', 'Photoshop'],
+    summary: 'Penyusunan paket parcel hari raya dengan kemasan hardbox berpita mewah, tag ucapan kustom nama pengirim, dan kombinasi toples toples kue artisan.',
+    role: 'Siswa DKV & Tata Grafika',
+    contribution: 'Mendesain kartu ucapan (greeting card) custom nama klien, stiker segel toples, serta penataan visual hampers.',
+    impact: 'Kemasan tampil rapi dan estetik sehingga siap kirim antar-kota tanpa risiko rusak.',
+    waMessage: 'Halo Tim Saka, saya melihat hasil portofolio Parcel Lebaran Eksklusif dan ingin bertanya lebih lanjut.',
+  },
+  {
+    id: 'souvenir-pernikahan',
+    title: 'Produksi Souvenir Pernikahan Elegan & Personal Wedding Gift',
+    category: 'Produksi & Kreatif',
+    badgeColor: 'bg-warning text-dark',
+    image: '/images/portofolio/souvenir-pernikahan.png',
+    client: 'Klien Wedding Organizer & Calon Pengantin',
+    year: '2026',
+    tech: ['Laser Engraving', 'Emboss Poly', 'Quality Control', 'Packaging'],
+    summary: 'Pembuatan souvenir pernikahan berkualitas tinggi berlabel custom nama pengantin, kemasan tile & pita satin, lengkap dengan kartu ucapan terima kasih.',
+    role: 'Siswa Kejuruan Multi-Divisi',
+    contribution: 'Pengecekan kualitas cetak, finishing kemasan satuan, hingga pengemasan kardus pengiriman yang aman.',
+    impact: 'Menghasilkan ribuan souvenir presisi tinggi dengan kepuasan 100% dari pengantin dan wedding organizer.',
+    waMessage: 'Halo Tim Saka, saya tertarik dengan proyek Souvenir Pernikahan Elegan dan ingin informasi lebih detail.',
+  },
+  {
+    id: 'totebag-custom',
+    title: 'Merchandise Totebag Kanvas Custom Grafis & Sablon Presisi',
+    category: 'Teknik Grafika & DKV',
+    badgeColor: 'bg-info text-dark',
+    image: '/images/portofolio/totebag.png',
+    client: 'Komunitas & Event Organizer Malang',
+    year: '2026',
+    tech: ['Screen Printing', 'Digital DTF', 'Vector Illustration', 'Pattern Design'],
+    summary: 'Desain dan produksi merchandise totebag ramah lingkungan berbahan kanvas tebal dengan sablon grafis artistik untuk kebutuhan souvenir seminar dan gathering perusahaan.',
+    role: 'Siswa Grafika & DKV',
+    contribution: 'Separasi warna sablon, pembuatan film cetak, perakitan jahitan akhir, dan kontrol mutu cetak grafis.',
+    impact: 'Produk totebag fungsional yang bernilai jual tinggi dan menjadi souvenir ramah lingkungan favorit peserta event.',
+    waMessage: 'Halo Tim Saka, saya tertarik dengan portofolio Totebag Kanvas Custom dan ingin bertanya ke admin.',
   },
 ];
 
-// Activity Photos Gallery Section (Foto-Foto Kegiatan Peserta PKL)
+// Activity Photos Gallery Section (Dokumentasi Kegiatan Nyata Siswa PKL)
 const activityPhotos = [
   {
     src: '/images/blog/contoh-kegiatan-pkl-rpl-1.webp',
@@ -129,10 +173,10 @@ const activityPhotos = [
               <i class="bi bi-stars me-1"></i> Portofolio Otentik Berbasis Proyek
             </span>
             <h2 class="h2 fw-bold text-dark mb-3" style="line-height: 1.3;">
-              Bukan Sekadar Teori, Siswa Menciptakan Karya Nyata yang Berdampak
+              Bukan Sekadar Teori, Siswa Terjun Langsung dalam Produksi & Proyek Riil
             </h2>
             <p class="text-muted leading-relaxed mb-4">
-              Di <strong>PKL di Saka Malang</strong>, setiap peserta magang dilibatkan langsung dalam pengerjaan proyek riil. Mulai dari pengembangan website interaktif, desain identitas brand, hingga kampanye SEO terukur. Hasil karya ini menjadi portofolio profesional yang siap dilampirkan pada CV dan berkas laporan sekolah.
+              Di <strong>PKL di Saka Malang</strong>, setiap peserta magang dilibatkan langsung dalam pengerjaan proyek riil. Mulai dari pengembangan platform website katalog, desain identitas hampers & corporate gift, kurasi paket souvenir, hingga proses quality control dan pengemasan produk berkualitas.
             </p>
             <div class="row g-3">
               <div class="col-sm-6">
@@ -141,8 +185,8 @@ const activityPhotos = [
                     <i class="bi bi-briefcase fs-5"></i>
                   </div>
                   <div>
-                    <h3 class="h6 fw-bold mb-0 text-dark">Proyek Riil</h3>
-                    <small class="text-muted">Klien & UMKM Nyata</small>
+                    <h3 class="h6 fw-bold mb-0 text-dark">Proyek Riil Nyata</h3>
+                    <small class="text-muted">Klien & Korporat B2B</small>
                   </div>
                 </div>
               </div>
@@ -169,13 +213,13 @@ const activityPhotos = [
               style="max-height: 400px; object-fit: cover;"
               loading="eager"
             />
-            <div class="position-absolute bottom-0 start-0 m-3 p-3 bg-white bg-opacity-95 rounded-3 shadow-sm border d-none d-sm-block" style="backdrop-filter: blur(8px); max-width: 320px;">
+            <div class="position-absolute bottom-0 start-0 m-3 p-3 bg-white bg-opacity-95 rounded-3 shadow-sm border d-none d-sm-block" style="backdrop-filter: blur(8px); max-width: 340px;">
               <div class="d-flex align-items-center gap-2 mb-1">
                 <span class="badge bg-success rounded-pill px-2 py-0.5">Verified</span>
-                <span class="small fw-bold text-dark">Hasil Presentasi Final</span>
+                <span class="small fw-bold text-dark">Presentasi & Validasi Karya</span>
               </div>
               <p class="small text-muted mb-0" style="font-size: 0.8rem;">
-                Setiap akhir periode, siswa mempresentasikan karya di hadapan mentor industri.
+                Karya nyata hasil kolaborasi siswa lintas divisi bersama mentor praktisi Saka Malang.
               </p>
             </div>
           </div>
@@ -184,36 +228,48 @@ const activityPhotos = [
     </div>
   </section>
 
-  <!-- 2. SHOWCASE PROYEK SISWA (BAGIAN ATAS SESUAI REQUEST) -->
+  <!-- 2. SHOWCASE PROYEK SISWA (BAGIAN ATAS: KLIK LARI KE WHATSAPP) -->
   <section class="py-5 bg-light border-bottom">
     <div class="container">
       <div class="text-center max-w-700 mx-auto mb-5">
         <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-3 py-2 rounded-pill mb-2">
-          <i class="bi bi-folder-check me-1"></i> Showcase Proyek
+          <i class="bi bi-folder-check me-1"></i> Showcase Proyek Riil
         </span>
-        <h2 class="h2 fw-bold text-dark mb-2">Studi Kasus & Proyek Pilihan Peserta PKL</h2>
+        <h2 class="h2 fw-bold text-dark mb-2">Daftar Hasil Proyek Karya Peserta PKL di Saka</h2>
         <p class="text-muted mb-0">
-          Inilah contoh proyek nyata yang dikerjakan oleh peserta didik vokasi selama program magang industri di Saka.
+          Klik pada setiap proyek untuk langsung berkonsultasi atau memesan via WhatsApp dengan pesan otomatis.
         </p>
       </div>
 
       <div class="row g-4 g-lg-5">
         {showcaseProjects.map((project, idx) => (
           <div class="col-lg-12">
-            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white hover-shadow transition-all">
+            <!-- Seluruh Card Proyek Dapat Diklik Langsung Menuju WhatsApp -->
+            <a
+              href={waLink(project.waMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none d-block card border-0 shadow-sm rounded-4 overflow-hidden bg-white hover-shadow transition-all group-project-card"
+              title={`Klik untuk konsultasi proyek ${project.title} via WhatsApp`}
+            >
               <div class="row g-0 align-items-center">
                 <div class={`col-lg-6 ${idx % 2 === 1 ? 'order-lg-2' : ''}`}>
-                  <div class="position-relative overflow-hidden" style="height: 100%; min-height: 320px; max-height: 420px;">
+                  <div class="position-relative overflow-hidden bg-white p-3 p-md-4 d-flex align-items-center justify-content-center" style="min-height: 340px; max-height: 440px;">
                     <img
                       src={project.image}
                       alt={project.title}
-                      class="w-100 h-100 object-fit-cover"
-                      style="min-height: 320px;"
+                      class="img-fluid rounded-3 object-fit-contain transition-transform"
+                      style="max-height: 380px; width: auto;"
                       loading="lazy"
                     />
                     <div class="position-absolute top-0 start-0 m-3">
-                      <span class={`badge ${project.badgeColor} text-white px-3 py-1.5 rounded-pill fw-semibold shadow-xs`}>
+                      <span class={`badge ${project.badgeColor} px-3 py-1.5 rounded-pill fw-semibold shadow-xs`}>
                         {project.category}
+                      </span>
+                    </div>
+                    <div class="position-absolute bottom-0 end-0 m-3">
+                      <span class="badge bg-success text-white px-3 py-1.5 rounded-pill shadow-xs d-inline-flex align-items-center gap-1.5 fw-semibold">
+                        <i class="bi bi-whatsapp"></i> Chat WhatsApp
                       </span>
                     </div>
                   </div>
@@ -226,7 +282,7 @@ const activityPhotos = [
                       <span><i class="bi bi-calendar3 me-1"></i> Tahun {project.year}</span>
                     </div>
                     
-                    <h3 class="h4 fw-bold text-dark mb-3">
+                    <h3 class="h4 fw-bold text-dark mb-3 group-hover-primary transition-colors">
                       {project.title}
                     </h3>
                     
@@ -236,29 +292,35 @@ const activityPhotos = [
 
                     <div class="p-3 bg-light rounded-3 mb-4 border">
                       <div class="small fw-bold text-dark mb-1">
-                        <i class="bi bi-person-workspace text-primary me-1.5"></i> Peran & Keterlibatan Siswa:
+                        <i class="bi bi-person-workspace text-primary me-1.5"></i> Keterlibatan Siswa Magang:
                       </div>
                       <p class="small text-muted mb-2">{project.contribution}</p>
                       
                       <div class="small fw-bold text-success mb-1">
-                        <i class="bi bi-check-circle-fill text-success me-1.5"></i> Dampak / Hasil Proyek:
+                        <i class="bi bi-check-circle-fill text-success me-1.5"></i> Hasil / Dampak Proyek:
                       </div>
                       <p class="small text-muted mb-0">{project.impact}</p>
                     </div>
 
-                    <!-- Tech stack pills -->
-                    <div class="d-flex flex-wrap align-items-center gap-1.5">
-                      <span class="small text-muted me-2" style="font-size: 0.8rem;">Tools:</span>
-                      {project.tech.map((t) => (
-                        <span class="badge bg-white text-secondary border px-2.5 py-1 rounded-pill small fw-normal">
-                          {t}
-                        </span>
-                      ))}
+                    <!-- Tech stack pills & WA Button -->
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                      <div class="d-flex flex-wrap align-items-center gap-1.5">
+                        <span class="small text-muted me-1" style="font-size: 0.8rem;">Tools:</span>
+                        {project.tech.map((t) => (
+                          <span class="badge bg-white text-secondary border px-2.5 py-1 rounded-pill small fw-normal">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+
+                      <span class="btn btn-sm btn-outline-success rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 fw-semibold">
+                        <i class="bi bi-whatsapp"></i> Tanya Proyek Ini
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </a>
           </div>
         ))}
       </div>
@@ -274,7 +336,7 @@ const activityPhotos = [
         </span>
         <h2 class="h2 fw-bold text-dark mb-2">Foto-Foto Kegiatan Peserta PKL di Saka</h2>
         <p class="text-muted mb-0">
-          Suasana nyata pengerjaan proyek, mentoring langsung bersama pembimbing, dan kolaborasi kerja tim lintas divisi.
+          Suasana nyata pengerjaan proyek, bimbingan langsung bersama mentor, dan kolaborasi kerja tim di studio kerja Saka Malang.
         </p>
       </div>
 
@@ -337,3 +399,25 @@ const activityPhotos = [
   <!-- CTA Section Global -->
   <CTASection />
 </BaseLayout>
+
+<style>
+  .group-project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1) !important;
+  }
+  .group-project-card:hover .transition-transform {
+    transform: scale(1.03);
+  }
+  .group-project-card:hover .group-hover-primary {
+    color: var(--bs-primary) !important;
+  }
+  .transition-all {
+    transition: all 0.3s ease;
+  }
+  .transition-transform {
+    transition: transform 0.35s ease;
+  }
+  .transition-colors {
+    transition: color 0.2s ease;
+  }
+</style>
