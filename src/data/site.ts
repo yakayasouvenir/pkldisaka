@@ -73,10 +73,10 @@ export const NAV: NavItem[] = [
         icon: 'bi-laptop',
       },
       {
-        href: '/lowongan-pkl/',
-        label: 'Lowongan PKL',
-        desc: 'Status ketersediaan kuota per periode',
-        icon: 'bi-briefcase-fill',
+        href: '/portofolio/',
+        label: 'Portofolio',
+        desc: 'Karya proyek nyata & dokumentasi kegiatan peserta PKL',
+        icon: 'bi-collection-play-fill',
       },
       {
         href: '/cara-daftar/',
