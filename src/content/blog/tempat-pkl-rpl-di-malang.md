@@ -1,155 +1,183 @@
 ---
-title: "Tempat PKL RPL di Malang untuk Siswa SMK yang Ingin Pengalaman Nyata"
-description: "Cari tempat PKL RPL di Malang yang sesuai kompetensi siswa SMK. Kenali kriteria, kegiatan pengembangan website, dan persiapannya sebelum mendaftar."
-answer: "Tempat PKL RPL di Malang dapat berupa perusahaan teknologi atau unit usaha digital seperti CV Saudagar Kaya Abadi yang memiliki aktivitas relevan dengan pengembangan website, landing page, pengujian tampilan antarmuka, dan optimasi digital. Siswa perlu memilih tempat PKL berdasarkan kesesuaian bimbingan mentor, fasilitas, dan kurikulum kejuruan sekolah."
-category: "Tips & Panduan Lokasi"
-eyebrow: "PANDUAN LOKASI & REKOMENDASI MAGANG RPL"
+title: "Tempat PKL RPL di Malang untuk Siswa SMK"
+description: "Cari tempat PKL RPL di Malang untuk siswa SMK. Kenali pilihan perusahaan, syarat pendaftaran, dan cara melamar. Temukan peluang PKL di PKL di Saka."
+answer: "Tempat PKL RPL di Malang tersedia dalam berbagai pilihan, mulai dari perusahaan IT, software house, agensi digital, startup teknologi, hingga instansi yang memiliki bagian teknologi informasi."
+category: "Panduan Tempat PKL"
+eyebrow: "PANDUAN LENGKAP PKL RPL MALANG"
 author: "Mochammad Evan Pratama"
 authorRole: "Penulis & Reviewer Teknis Vokasi Industri Saka Malang"
-published: 2026-11-14
-updated: 2026-11-14
-readingTime: "~8 Menit"
-image: "/images/blog/tempat-pkl-rpl-di-malang.webp"
-imageAlt: "Siswa praktik pemrograman komputer terkait tempat pkl rpl di malang"
-imageCaption: "Penerapan kompetensi pemrograman dan perancangan website responsif oleh siswa SMK RPL selama masa praktik industri."
-keywords:
-  - "tempat PKL RPL di Malang"
-  - "tempat PKL jurusan RPL"
-  - "magang RPL Malang"
-  - "PKL Rekayasa Perangkat Lunak Malang"
-  - "CV Saudagar Kaya Abadi"
+published: 2026-12-02
+updated: 2026-12-02
+readingTime: "~7 Menit"
+image: "/images/blog/tempat-pkl-rpl-malang.webp"
+imageAlt: "Siswa SMK jurusan RPL sedang mengerjakan proyek pengembangan website di Malang"
+imageCaption: "Siswa SMK jurusan Rekayasa Perangkat Lunak mengerjakan proyek pengembangan website di Malang."
+keywords: ["Tempat PKL RPL di Malang","PKL RPL Malang","software house Malang","PKL di Saka","magang RPL SMK"]
 faq:
   - q: "Di mana tempat PKL RPL di Malang?"
-    a: "Siswa dapat mempertimbangkan perusahaan teknologi atau agensi digital yang memiliki aktivitas pengembangan website, aplikasi, sistem informasi, atau layanan digital. CV Saudagar Kaya Abadi merupakan salah satu referensi yang dapat dikonfirmasi terkait aktivitas website, landing page, dan digital marketing."
-  - q: "Apakah siswa RPL bisa PKL di perusahaan digital marketing?"
-    a: "Bisa dipertimbangkan jika terdapat kegiatan yang relevan dengan kompetensi RPL, misalnya pengelolaan struktur website, optimasi landing page, atau pengujian teknis digital. Siswa perlu memastikan rincian tugas aktual kepada perusahaan dan pihak sekolah."
-  - q: "Apa saja kegiatan PKL jurusan RPL?"
-    a: "Kegiatan dapat mencakup pengenalan struktur website, praktik HTML, CSS, JavaScript dasar, slicing desain UI, pengujian tampilan responsif, dokumentasi proyek, dan pengelolaan konten digital sesuai arahan mentor."
-  - q: "Apakah PKL RPL harus sudah mahir coding?"
-    a: "Tidak harus mahir secara profesional. Pemahaman dasar logika pemrograman, HTML, dan CSS sangat membantu, dan keterampilan teknis lanjutan dapat terus diasah selama bimbingan magang berlangsung."
-  - q: "Apakah tempat PKL RPL di Malang selalu membuka kuota setiap bulan?"
-    a: "Tidak selalu. Penerimaan bergantung pada kuota ketersediaan mentor, periode magang sekolah, dan kebijakan perusahaan. Calon peserta dianjurkan mengajukan permohonan 1-2 bulan sebelumnya."
-  - q: "Apa yang perlu ditanyakan sebelum mendaftar PKL RPL?"
-    a: "Tanyakan kepastian periode penerimaan, kuota yang tersisa, persyaratan administrasi, jam kerja, mentor pembimbing, fasilitas komputer/jaringan, dan proyek teknis yang akan dikerjakan."
+    a: "Siswa dapat mencari tempat PKL RPL di perusahaan software house, perusahaan IT, startup teknologi, agensi digital, dan instansi yang memiliki bagian teknologi informasi."
+  - q: "Apakah siswa SMK RPL bisa PKL di perusahaan digital marketing?"
+    a: "Bisa, selama pekerjaan yang diberikan relevan dengan kompetensi RPL, seperti pengembangan website, pembuatan landing page, pengelolaan sistem, dan teknologi web."
+  - q: "Apakah PKL RPL harus bisa coding?"
+    a: "Kemampuan dasar coding sangat membantu, tetapi tingkat kemampuan yang diwajibkan bergantung pada perusahaan dan jenis pekerjaan yang tersedia."
+  - q: "Apakah siswa RPL boleh PKL di luar software house?"
+    a: "Boleh. Siswa dapat memilih perusahaan atau instansi lain selama kegiatan PKL sesuai kompetensi keahlian dan mendapatkan persetujuan sekolah."
+  - q: "Apa saja bahasa pemrograman yang perlu dipelajari sebelum PKL?"
+    a: "Siswa dapat memulai dengan HTML, CSS, dan JavaScript untuk pengembangan website. Pengetahuan PHP, Python, Java, SQL, atau teknologi lain dapat dipelajari sesuai bidang perusahaan."
+  - q: "Bagaimana cara mendapatkan tempat PKL RPL di Malang?"
+    a: "Mulailah dengan mencari perusahaan yang relevan, menyiapkan surat pengantar sekolah, membuat CV, menyusun portofolio, kemudian mengirimkan permohonan melalui saluran resmi perusahaan."
+  - q: "Apakah PKL di Saka cocok untuk jurusan RPL?"
+    a: "PKL di Saka dapat dipertimbangkan oleh siswa RPL yang tertarik mempelajari pembuatan website, landing page, HTML, CSS, JavaScript, SEO, dan aktivitas digital marketing."
 ---
+Tempat PKL RPL di Malang tersedia dalam berbagai pilihan, mulai dari perusahaan IT, software house, agensi digital, startup teknologi, hingga instansi yang memiliki bagian teknologi informasi.
 
-Menemukan **tempat PKL RPL di Malang** yang tepat merupakan langkah penting bagi siswa SMK program keahlian Rekayasa Perangkat Lunak. Praktik Kerja Lapangan (PKL) bukan sekadar syarat formal kelulusan sekolah, melainkan jembatan krusial untuk mentransformasikan materi teori pemrograman dan basis data di kelas menjadi keahlian nyata yang bernilai di industri digital.
+**Ringkasan**
 
-Bagi Anda yang tengah mencari program magang berkualitas dengan bimbingan praktisi profesional, Anda dapat mempelajari ekosistem vokasi di [PKL di Saka](/) yang telah dipercaya mendampingi puluhan angkatan siswa kejuruan di Malang. Secara khusus, program ini dirancang untuk memperkuat kompetensi teknis pada [PKL jurusan RPL](/jurusan/rpl/) agar setiap siswa memiliki portofolio proyek riil berstandar industri.
+- Siswa RPL dapat memilih tempat PKL berdasarkan keterampilan pemrograman dan pengembangan perangkat lunak.
+- Perusahaan IT dan software house cocok untuk mengenal proses kerja pengembangan aplikasi.
+- Agensi digital dapat memberikan pengalaman membuat website, mengelola konten, dan mempelajari teknologi web.
+- CV, surat pengantar sekolah, dan portofolio dapat membantu proses pendaftaran.
+- Siswa perlu memastikan kegiatan PKL sesuai dengan kompetensi keahlian dan ketentuan sekolah.
 
+## Apa Itu PKL RPL dan Mengapa Penting bagi Siswa SMK?
 
-## Apa Itu PKL untuk Jurusan RPL dan Mengapa Sangat Krusial?
+PKL RPL adalah kegiatan pembelajaran di dunia kerja bagi siswa jurusan Rekayasa Perangkat Lunak untuk menerapkan keterampilan teknologi yang diperoleh selama belajar di sekolah.
 
-PKL jurusan Rekayasa Perangkat Lunak adalah kegiatan pembelajaran berbasis kerja nyata (*work-based learning*) yang memberikan pengalaman langsung dalam siklus pengembangan perangkat lunak (*Software Development Life Cycle*). Di bangku sekolah, siswa diajarkan dasar-dasar algoritma, sintaks bahasa pemrograman, relasi basis data SQL, serta arsitektur sistem.
+Praktik Kerja Lapangan memberikan kesempatan kepada siswa untuk mengenal lingkungan profesional, menyelesaikan pekerjaan nyata sesuai kemampuan, dan memahami standar kerja industri.
 
-Namun, di dunia industri kerja, siswa akan berhadapan dengan kebutuhan riil seperti struktur clean code, performa kecepatan loading halaman, kompatibilitas lintas peramban (*cross-browser compatibility*), hingga kolaborasi tim menggunakan version control. Melalui penempatan di [program magang jurusan RPL](/jurusan/rpl/), peserta didik belajar bekerja secara terstruktur sesuai standar operasional industri.
+Siswa RPL biasanya mempelajari beberapa bidang yang berkaitan dengan pengembangan perangkat lunak, seperti pemrograman, pengembangan website, pengelolaan database, pengujian aplikasi, dan perancangan antarmuka.
 
-<figure class="my-4 text-center">
-  <img
-    src="/images/blog/tempat-pkl-rpl-di-malang.webp"
-    alt="Aktivitas penugasan proyek pemrograman siswa PKL RPL"
-    class="img-fluid rounded-3 border shadow-xs"
-    width="840"
-    height="472"
-    loading="lazy"
-  />
-  <figcaption class="text-muted small mt-2 fst-italic">
-    Penerapan langsung kompetensi pemrograman web dan penataan kode semantik oleh siswa SMK jurusan Rekayasa Perangkat Lunak.
-  </figcaption>
-</figure>
+Kegiatan PKL tidak harus selalu membuat aplikasi dari awal. Siswa juga dapat terlibat dalam pemeliharaan website, pengelolaan konten digital, pengujian fitur, dokumentasi teknis, serta pekerjaan lain yang relevan dengan kompetensi RPL.
 
-## Di Mana Tempat PKL RPL di Malang yang Relevan?
+### Apa Tujuan PKL untuk Jurusan Rekayasa Perangkat Lunak?
 
-Kota Malang dikenal sebagai salah satu pusat pendidikan dan ekosistem industri kreatif digital terdepan di Jawa Timur. Saat menentukan tempat PKL, siswa tidak boleh hanya terpaku pada popularitas nama kantor, melainkan harus meneliti jenis proyek harian yang dikerjakan oleh tim perusahaan tersebut.
+PKL bertujuan membantu siswa memahami hubungan antara materi pembelajaran di sekolah dan kebutuhan pekerjaan di industri teknologi.
 
-Perusahaan yang mengelola pengembangan website komersial, pembuatan landing page kampanye bisnis, sistem manajemen konten, atau optimasi platform online memberikan lingkungan belajar yang sangat cocok bagi siswa RPL.
+Beberapa manfaat yang dapat diperoleh siswa antara lain:
 
-### Mengenal CV Saudagar Kaya Abadi sebagai Tempat PKL di Malang
-
-Salah satu referensi tempat PKL di Malang yang dapat dipertimbangkan adalah **CV Saudagar Kaya Abadi**. Badan usaha yang beroperasi di wilayah Cemoro Kandang, Kedungkandang, Kota Malang ini memiliki aktivitas operasional yang berfokus pada ekosistem digital terpadu, mencakup:
-
-1. **Pengembangan dan Pemeliharaan Website:** Pembuatan struktur halaman web yang cepat, aman, dan mudah dinavigasi pengunjung.
-2. **Perancangan Landing Page Responsif:** Penyusunan halaman konversi produk dengan tata letak visual modern dan tombol aksi (*Call to Action*) yang efektif.
-3. **Optimasi SEO Teknis & On-Page:** Penerapan struktur tag semantik HTML5, meta data, kecepatan rendering, dan arsitektur tautan internal.
-4. **Riset Tren & Tata Kelola Konten Digital:** Menyelaraskan kebutuhan pengguna mesin pencari dengan penyajian informasi produk yang solutif.
-
-Lingkungan ini sangat cocok sebagai laboratorium praktik bagi siswa yang ingin mendalami [kegiatan PKL jurusan RPL](/blog/kegiatan-pkl-jurusan-rpl/) secara langsung.
+1. **Menerapkan kemampuan pemrograman**
+   Siswa dapat menggunakan HTML, CSS, JavaScript, PHP, atau bahasa pemrograman lain sesuai kebutuhan tempat PKL.
+2. **Mengenal proses pengembangan website**
+   Siswa belajar memahami tahapan perencanaan, pembuatan, pengujian, dan pemeliharaan website.
+3. **Melatih kemampuan memecahkan masalah**
+   Pekerjaan teknologi sering membutuhkan ketelitian dalam menemukan penyebab kesalahan dan menentukan solusi.
+4. **Meningkatkan kemampuan komunikasi**
+   Siswa belajar menerima arahan pembimbing, menyampaikan perkembangan pekerjaan, dan bekerja sama dengan tim.
+5. **Membangun portofolio**
+   Proyek yang dikerjakan selama PKL dapat menjadi pengalaman untuk mendukung pendidikan lanjutan atau persiapan memasuki dunia kerja.
 
 <figure class="my-4 text-center">
-  <img
-    src="/images/blog/rpl-testing-responsive.webp"
-    alt="Evaluasi hasil kerja dan penyusunan portofolio kegiatan siswa"
-    class="img-fluid rounded-3 border shadow-xs"
-    width="840"
-    height="472"
-    loading="lazy"
-  />
-  <figcaption class="text-muted small mt-2 fst-italic">
-    Pengujian performa antarmuka responsif di smartphone dan workstation komputer oleh siswa magang RPL.
-  </figcaption>
+  <img src="/images/blog/kegiatan-pkl-rpl.webp" alt="Kegiatan praktik kerja lapangan siswa Rekayasa Perangkat Lunak" class="img-fluid rounded-3 border shadow-xs" loading="lazy" />
+  <figcaption class="text-muted small mt-2 fst-italic">Kegiatan praktik kerja lapangan siswa Rekayasa Perangkat Lunak bersama mentor industri.</figcaption>
 </figure>
 
-## Kompetensi Kunci yang Dipelajari Siswa RPL Selama PKL
+## Di Mana Tempat PKL RPL di Malang yang Bisa Dipilih?
 
-Berdasarkan silabus kejuruan dan kebutuhan industri masa kini, kegiatan magang untuk siswa Rekayasa Perangkat Lunak mencakup beberapa bidang kompetensi esensial:
+Tempat PKL RPL di Malang dapat ditemukan melalui perusahaan teknologi, penyedia jasa pembuatan website, agensi digital, startup, dan instansi yang mempunyai kegiatan pengelolaan sistem informasi.
 
-### 1. Pemahaman Struktur Semantic HTML5 dan CSS3 Modern
+Setiap tempat memiliki karakteristik pekerjaan berbeda. Siswa sebaiknya tidak hanya mempertimbangkan nama perusahaan, tetapi juga memperhatikan jenis pekerjaan, pembimbing, fasilitas, dan kesesuaian kegiatan dengan kompetensi RPL.
 
-Siswa mempraktikkan bagaimana menyusun halaman web dengan tag semantik (`<header>`, `<main>`, `<article>`, `<section>`, `<footer>`) yang mudah dibaca oleh browser maupun mesin pencari Google. Pada bagian CSS, siswa mempelajari sistem tata letak Flexbox dan CSS Grid agar tampilan web presisi di layar smartphone maupun desktop.
+### 1. Software House di Malang
 
-### 2. Dasar JavaScript untuk Interaktivitas Halaman
+Software house merupakan perusahaan yang bergerak dalam pengembangan perangkat lunak, aplikasi, dan website. Lingkungan kerja ini relevan bagi siswa RPL yang ingin memahami proses pembuatan produk digital.
 
-Interaksi antarmuka pengguna seperti navigasi menu dropdown mobile, validasi formulir kontak sebelum pengiriman, hingga animasi scroll interaktif dipelajari secara bertahap menggunakan JavaScript murni atau pustaka pendukung.
+Beberapa pekerjaan yang dapat dipelajari siswa selama PKL antara lain:
+- Membuat halaman website menggunakan HTML, CSS, dan JavaScript.
+- Mempelajari struktur frontend dan backend.
+- Memahami penggunaan database.
+- Melakukan pengujian fitur website.
+- Memperbaiki tampilan dan fungsi halaman.
+- Membuat dokumentasi proyek.
 
-### 3. Pengujian Kualitas dan Responsivitas (QA Testing)
+Contoh perusahaan yang dapat dijadikan bahan pencarian adalah Sekawan Media, perusahaan pengembangan aplikasi dan teknologi informasi yang berlokasi di Malang. Siswa perlu menghubungi perusahaan secara langsung untuk menanyakan apakah tersedia penerimaan peserta PKL pada periode yang diinginkan.
 
-Sebelum halaman dipublikasikan ke server produksi, siswa belajar melakukan pengujian mandiri:
-- Memastikan tidak ada tautan rusak (*broken link*).
-- Meninjau keterbacaan teks pada resolusi layar yang berbeda.
-- Menguji kecepatan muat aset gambar dan format berkas modern (WebP/SVG).
+### 2. Perusahaan Teknologi Informasi
 
-### 4. Dokumentasi Teknis dan Jurnal Kerja
+Perusahaan teknologi informasi memiliki kegiatan yang berkaitan dengan pengelolaan sistem komputer, jaringan, perangkat lunak, dan layanan digital. Siswa RPL dapat mencari perusahaan yang memiliki divisi pengembangan aplikasi atau pengelolaan sistem informasi.
 
-Setiap pekerjaan dicatat secara rapi dalam jurnal harian sebagai bahan evaluasi mingguan mentor industri, sekaligus menjadi fondasi utama dalam menyusun [laporan PKL RPL](/blog/contoh-laporan-pkl-rpl/) untuk diserahkan ke pihak sekolah.
+Kegiatan yang mungkin relevan meliputi:
+- Membantu pengujian aplikasi.
+- Mengelola data menggunakan database.
+- Membuat dokumentasi sistem.
+- Mempelajari pemeliharaan website.
+- Membantu pengembangan fitur sederhana.
+
+### 3. Agensi Digital dan Digital Marketing
+
+Agensi digital dapat menjadi alternatif tempat PKL bagi siswa RPL yang tertarik dengan pengembangan website dan teknologi pemasaran digital.
+
+Contoh pekerjaan yang dapat dipelajari antara lain:
+- Membuat landing page menggunakan HTML, CSS, dan JavaScript.
+- Mengembangkan halaman website yang responsif.
+- Mengelola struktur konten website.
+- Melakukan riset keyword untuk kebutuhan SEO.
+- Mempelajari optimasi kecepatan website.
+- Menggunakan teknologi AI untuk mendukung produksi konten digital.
+
+Salah satu tempat yang dapat dipertimbangkan adalah **PKL di Saka**, yang berada di bawah CV Saudagar Kaya Abadi. Informasi mengenai program dan pendaftaran dapat dilihat melalui [website resmi PKL di Saka](https://www.pkldisaka.id/).
+
+### 4. Startup Teknologi
+
+Startup teknologi merupakan perusahaan rintisan yang mengembangkan produk atau layanan dengan dukungan teknologi. Beberapa kegiatan yang dapat dipelajari siswa RPL meliputi membuat prototipe halaman aplikasi, mengembangkan fitur website sederhana, mempelajari alur kerja pengembangan produk, melakukan pengujian fungsi, dan membuat dokumentasi teknis.
+
+### 5. Instansi Pemerintah dan Lembaga Pendidikan
+
+Instansi pemerintah dan lembaga pendidikan juga dapat menjadi alternatif tempat PKL RPL apabila memiliki bagian teknologi informasi. Kegiatan yang mungkin sesuai dengan kompetensi RPL meliputi pengelolaan website resmi, pemeliharaan sistem informasi, pengelolaan database, dan dokumentasi aplikasi.
+
+## Apa Saja Contoh Perusahaan dan Mitra PKL RPL di Malang?
+
+Salah satu referensi yang dapat digunakan adalah direktori PKL SMKN 6 Malang. Beberapa nama yang tercantum untuk kompetensi RPL antara lain:
+
+| Nama perusahaan | Informasi lokasi |
+|---|---|
+| 3PM Solution | Jalan Lingkar Blimbing Indah 47, Pandanwangi, Blimbing |
+| Aterra Realty | Jalan Simpang Pandan Arum No. 1, Jatimulyo, Lowokwaru |
+
+Kedua perusahaan tersebut tercantum sebagai mitra industri RPL pada direktori PKL SMKN 6 Malang. Status mitra pada sekolah tersebut bukan jaminan bahwa perusahaan menerima pendaftaran dari semua sekolah atau memiliki kuota terbuka saat ini.
+
+**Catatan penting untuk pencari PKL:** Jangan hanya mengandalkan daftar nama perusahaan dari artikel internet. Informasi penerimaan peserta PKL dapat berubah mengikuti kebutuhan perusahaan, jumlah pembimbing, dan kapasitas tempat kerja.
+
+## Bagaimana Cara Memilih Tempat PKL RPL yang Tepat?
+
+Tempat PKL RPL yang tepat adalah tempat yang memberikan pekerjaan relevan, pembimbing, lingkungan belajar, dan kesempatan menerapkan kemampuan teknis.
+
+1. **Periksa Kesesuaian Pekerjaan:** Pastikan kegiatan yang diberikan sesuai dengan kompetensi Rekayasa Perangkat Lunak.
+2. **Cari Tahu Ketersediaan Pembimbing:** Siswa sebaiknya memilih tempat yang memiliki orang berpengalaman untuk memberikan arahan dan evaluasi.
+3. **Perhatikan Fasilitas Kerja:** Komputer atau laptop, koneksi internet, ruang kerja, perangkat lunak pendukung, dan tempat berdiskusi.
+4. **Pertimbangkan Lokasi dan Transportasi:** Wilayah Lowokwaru, Blimbing, Klojen, Sukun, Kedungkandang, maupun sekitar Malang Raya.
+5. **Pastikan Jam Kerja dan Ketentuan PKL:** Tanyakan jadwal kegiatan, durasi PKL, aturan kehadiran, dan ketentuan administrasi.
+
+Untuk panduan lebih lengkap, baca juga artikel [cara memilih tempat PKL RPL di Malang](/blog/cara-memilih-tempat-pkl-rpl-malang/) dan [skill RPL yang harus disiapkan sebelum PKL](/blog/skill-rpl-sebelum-pkl/).
 
 <figure class="my-4 text-center">
-  <img
-    src="/images/blog/rpl-presentasi-proyek.webp"
-    alt="Evaluasi hasil kerja dan penyusunan portofolio kegiatan siswa"
-    class="img-fluid rounded-3 border shadow-xs"
-    width="840"
-    height="472"
-    loading="lazy"
-  />
-  <figcaption class="text-muted small mt-2 fst-italic">
-    Presentasi capaian proyek akhir pengembangan website oleh peserta magang di hadapan tim pembimbing industri.
-  </figcaption>
+  <img src="/images/blog/persiapan-pkl-rpl.webp" alt="Persiapan CV dan portofolio untuk mendaftar PKL RPL di Malang" class="img-fluid rounded-3 border shadow-xs" loading="lazy" />
+  <figcaption class="text-muted small mt-2 fst-italic">Persiapan CV, portofolio proyek, dan dokumen administrasi untuk mendaftar PKL RPL di Malang.</figcaption>
 </figure>
 
-## Perbedaan Karakteristik PKL RPL vs PKL TKJ
+## Bagaimana Cara Mendaftar PKL RPL di Malang?
 
-Agar calon peserta tidak salah memilih divisi atau target magang, perhatikan perbandingan fokus kompetensi berikut:
+Cara mendaftar PKL RPL di Malang dimulai dengan mencari perusahaan yang sesuai, menyiapkan dokumen, mengirim permohonan, dan mengikuti proses seleksi jika tersedia.
 
-| Aspek Penilaian | PKL Jurusan RPL | PKL Jurusan TKJ |
-|---|---|---|
-| **Fokus Utama** | Perangkat lunak, aplikasi, dan kode antarmuka | Jaringan, perangkat keras, dan konektivitas |
-| **Peralatan Kerja** | Code editor (VS Code), browser dev tools, Git | Mikrotik, kabel LAN, crimper, switch, server rack |
-| **Output Portofolio** | Landing page aktif, modul web, dokumentasi bug | Topologi jaringan lokal, konfigurasi IP, laporan link |
-| **Halaman Panduan** | [PKL Jurusan RPL](/jurusan/rpl/) | [PKL Jurusan TKJ](/jurusan/tkj/) |
+1. Cari informasi tempat PKL dari guru pembimbing, BKK sekolah, atau [PKL di Saka](https://www.pkldisaka.id/).
+2. Siapkan surat pengantar sekolah.
+3. Buat CV sederhana yang mudah dibaca.
+4. Siapkan portofolio proyek (website profil, landing page, atau aplikasi CRUD).
+5. Kirim permohonan PKL melalui kontak resmi perusahaan.
+6. Ikuti proses seleksi atau wawancara jika ada.
+7. Konfirmasi penerimaan kepada guru pembimbing sekolah.
 
-## Tahapan Mendaftar PKL RPL di Malang
+Pelajari rincian dokumen dan contoh format lamaran pada panduan [syarat dan cara daftar PKL RPL di Malang](/blog/syarat-cara-daftar-pkl-rpl-malang/).
 
-Agar proses pengajuan magang berjalan lancar tanpa bentrok jadwal akademik, ikuti tahapan resmi berikut:
+## Mengapa PKL di Saka Bisa Menjadi Pilihan Siswa RPL?
 
-1. **Konsultasikan Jadwal dengan Guru Pembimbing:** Pastikan periode tanggal mulai dan berakhirnya masa PKL sesuai kalender akademik sekolah.
-2. **Kumpulkan Berkas Resmi:** Siapkan surat pengantar permohonan magang dari SMK, daftar riwayat hidup (CV), dan bukti portofolio latihan yang pernah dibuat di kelas.
-3. **Hubungi Admin Mitra Industri:** Konfirmasikan apakah kuota penerimaan untuk siswa jurusan RPL pada periode tersebut masih tersedia.
-4. **Ikuti Sesi Orientasi:** Pahami tata tertib kerja, jam operasional kantor, ketentuan seragam, serta etika komunikasi selama magang berlangsung.
+PKL di Saka dapat menjadi salah satu pilihan bagi siswa yang ingin mempelajari pengembangan website sekaligus mengenal dunia digital marketing. Program ini berada di bawah CV Saudagar Kaya Abadi, yang dikenal dengan nama Saka.
 
-Untuk mempelajari kesiapan kompetensi Anda sebelum mengajukan berkas lamaran, simak panduan komprehensif mengenai [skill yang harus dikuasai sebelum PKL RPL](/blog/skill-sebelum-pkl-rpl/).
+Kegiatan yang berkaitan dengan kompetensi RPL meliputi pembuatan landing page menggunakan HTML, CSS, dan JavaScript, pengelolaan website, riset keyword, penulisan artikel SEO, serta pemanfaatan AI untuk menghasilkan gambar pendukung konten digital.
+
+[Kunjungi website PKL di Saka](https://www.pkldisaka.id/)
 
 ## Kesimpulan
 
-Menentukan tempat PKL RPL di Malang membutuhkan ketelitian dalam mencocokkan kurikulum sekolah dengan aktivitas harian mitra industri. Dengan memilih tempat magang yang tepat seperti di CV Saudagar Kaya Abadi, siswa SMK tidak hanya menuntaskan kewajiban kurikulum, tetapi juga mengantongi portofolio karya nyata dan mentalitas kerja profesional.
+Tempat PKL RPL di Malang memiliki berbagai pilihan, mulai dari software house, perusahaan teknologi informasi, startup, agensi digital, hingga instansi pemerintah. Siswa SMK sebaiknya memilih tempat berdasarkan kesesuaian pekerjaan, pembimbing, fasilitas, lokasi, dan pengalaman yang bisa diperoleh selama pelaksanaan PKL.
 
-Konsultasikan rencana magang Anda melalui [PKL di Saka](/) dan jelajahi detail kurikulum pada halaman resmi [PKL jurusan RPL](/jurusan/rpl/) untuk memastikan kuota penempatan Anda di Malang.
+Bagi siswa yang ingin mengenal pengembangan website sekaligus digital marketing, PKL di Saka dapat menjadi salah satu pilihan yang layak dipertimbangkan.
