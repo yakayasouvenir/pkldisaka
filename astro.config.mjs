@@ -7,7 +7,7 @@ const SITE_URL = 'https://www.pkldisaka.id';
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
 
   prefetch: {
