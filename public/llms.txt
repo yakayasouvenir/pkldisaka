@@ -33,7 +33,13 @@
   - [Jurusan Pemasaran](https://www.pkldisaka.id/jurusan/pemasaran/)
   - [Jurusan Teknik Grafika](https://www.pkldisaka.id/jurusan/teknik-grafika/)
 - [Cara Daftar](https://www.pkldisaka.id/cara-daftar/): Persyaratan berkas (surat pengantar sekolah, CV, portofolio) dan alur seleksi.
+- [Portofolio Proyek](https://www.pkldisaka.id/portofolio/): Showcase karya proyek riil peserta PKL dan dokumentasi kegiatan industri.
+- [Contoh Laporan PKL SMK](https://www.pkldisaka.id/dokumen-pkl/laporan-pkl/): Panduan lengkap format docx, struktur BAB I-IV, dan contoh naskah laporan PKL.
 - [Blog & Panduan Vokasi](https://www.pkldisaka.id/blog/): Kumpulan artikel panduan PKL terlengkap di Malang.
+  - [Tempat PKL di Malang (CV Saudagar Kaya Abadi)](https://www.pkldisaka.id/blog/tempat-pkl-di-malang-cv-saudagar-kaya-abadi/)
+  - [Tempat PKL RPL di Malang](https://www.pkldisaka.id/blog/tempat-pkl-rpl-di-malang/)
+  - [PKL RPL Web Developer di Malang](https://www.pkldisaka.id/blog/pkl-rpl-web-developer/)
+  - [Tempat PKL TKJ Malang](https://www.pkldisaka.id/blog/tempat-pkl-tkj-malang/)
 - [FAQ](https://www.pkldisaka.id/faq/): Pertanyaan yang sering ditanyakan seputar durasi, biaya, dan tata tertib magang.
 - [Kontak](https://www.pkldisaka.id/kontak/): Lokasi Google Maps, jam kerja kantor, dan jalur komunikasi resmi.
 

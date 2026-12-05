@@ -1,4 +1,5 @@
 ---
+canonicalUrl: "https://www.pkldisaka.id/blog/skill-pkl-rpl-web-developer/"
 title: "Skill yang Harus Dikuasai Sebelum PKL Jurusan RPL untuk Siswa SMK"
 description: "Persiapkan skill sebelum PKL jurusan RPL dengan mempelajari dasar coding, website, database, dan komunikasi. Kenali kemampuan penting sebelum magang."
 answer: "Skill sebelum PKL jurusan RPL yang perlu dipersiapkan mencakup kemampuan teknis dasar seperti logika algoritma, semantic HTML5, styling CSS responsif, dasar interaksi JavaScript, pemahaman basis data, serta soft skills penting seperti komunikasi tim, disiplin waktu, dan ketelitian mencatat dokumentasi kerja."

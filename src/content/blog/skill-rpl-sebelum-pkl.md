@@ -1,4 +1,5 @@
 ---
+canonicalUrl: "https://www.pkldisaka.id/blog/skill-pkl-rpl-web-developer/"
 title: "Skill RPL yang Harus Disiapkan Sebelum PKL"
 description: "Kenali skill RPL yang perlu dipelajari sebelum PKL, mulai dari HTML, CSS, JavaScript, database, hingga GitHub. Persiapkan kemampuanmu sekarang."
 answer: "Skill RPL sebelum PKL meliputi dasar pemrograman, pengembangan website, database, penggunaan Git, dan kemampuan memecahkan masalah agar siswa lebih siap menghadapi pekerjaan industri."

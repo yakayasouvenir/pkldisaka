@@ -18,6 +18,7 @@ const blog = defineCollection({
     imageCaption: z.string().default("Suasana pembelajaran dan pengerjaan proyek riil siswa PKL di studio Saka Malang."),
     keywords: z.array(z.string()).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    canonicalUrl: z.string().optional(),
   }),
 });
 const portofolio = defineCollection({

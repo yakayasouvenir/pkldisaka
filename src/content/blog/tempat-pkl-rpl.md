@@ -1,4 +1,5 @@
 ---
+canonicalUrl: "https://www.pkldisaka.id/blog/tempat-pkl-rpl-di-malang/"
 title: "Tempat PKL RPL untuk Belajar Coding dan Website"
 description: "Cari tempat PKL RPL yang sesuai untuk belajar coding, membuat website, dan mengembangkan aplikasi. Ketahui kriteria dan tips memilih tempat magang."
 answer: "Tempat PKL RPL yang sesuai adalah perusahaan atau lembaga yang menyediakan kegiatan pengembangan software, pembuatan website, pengelolaan database, dan pembimbingan teknis."

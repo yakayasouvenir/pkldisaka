@@ -23,6 +23,7 @@ interface Props {
   published?: string;
   modified?: string;
   section?: string;
+  canonicalUrl?: string;
 }
 
 const {
@@ -38,12 +39,13 @@ const {
   published,
   modified,
   section,
+  canonicalUrl,
 } = Astro.props;
 
 const isHome = path === '/' || path === '';
 const normPath = isHome ? '/' : path.endsWith('/') ? path : `${path}/`;
 const fullTitle = isHome ? title : `${title} | ${SITE.name}`;
-const canonical = new URL(normPath, SITE.url).toString();
+const canonical = canonicalUrl || new URL(normPath, SITE.url).toString();
 const ogImg = new URL(image, SITE.url).toString();
 
 const hasBreadcrumbs = !isHome && crumbs.length > 0;

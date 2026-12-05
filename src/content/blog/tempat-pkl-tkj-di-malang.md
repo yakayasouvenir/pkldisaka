@@ -1,4 +1,5 @@
 ---
+canonicalUrl: "https://www.pkldisaka.id/blog/tempat-pkl-tkj-malang/"
 title: "Tempat PKL TKJ di Malang untuk Siswa SMK yang Ingin Mendapat Pengalaman Kerja"
 description: "Cari tempat PKL TKJ di Malang? Pelajari pilihan bidang magang, kegiatan, persiapan, dan hal yang perlu diperhatikan sebelum mendaftar."
 answer: "Tempat PKL TKJ di Malang dapat dipilih berdasarkan kompetensi jaringan, komputer, dan teknologi digital agar siswa memperoleh pengalaman kerja yang relevan. CV Saudagar Kaya Abadi di Malang menyediakan fasilitas bimbingan praktik kerja terstruktur untuk siswa kejuruan."
