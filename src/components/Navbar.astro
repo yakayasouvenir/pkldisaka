@@ -1050,8 +1050,9 @@ const navIcons: Record<string, string> = {
       height: auto !important;
       min-height: 0 !important;
     }
+    .site-header-inner,
     .site-header.is-scrolled .site-header-inner {
-      background: rgba(255, 255, 255, 0.92) !important;
+      background: #ffffff !important;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
     }
     .header-container {
@@ -1079,6 +1080,9 @@ const navIcons: Record<string, string> = {
     .header-cta,
     .btn-header-contact {
       display: none !important;
+    }
+    body:not(:has(.saka-hero-section)) #main-content {
+      padding-top: 130px;
     }
   }
 </style>

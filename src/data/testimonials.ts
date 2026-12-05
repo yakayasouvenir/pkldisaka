@@ -118,10 +118,10 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 'testi-05',
-    name: 'Ahmad Ziyan Achwari',
+    name: 'Ahmad Zyan Achwari',
     initials: 'ZA',
     avatarBg: 'linear-gradient(135deg, #d97706 0%, #ea580c 100%)',
-    handle: '@ziyan.achwari',
+    handle: '@zyan.achwari',
     school: 'SMK Mamba\'ul Ihsan Gresik',
     city: 'Kabupaten Gresik',
     division: 'Produksi Merchandise & Kemasan',
