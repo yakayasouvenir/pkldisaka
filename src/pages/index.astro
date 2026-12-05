@@ -245,65 +245,113 @@ const faqs = homePage.faqs;
   path="/"
   schema={[faqNode('/', faqs)]}
 >
-  <!-- 1. HERO SECTION: FULLSCREEN BACKGROUND DENGAN OVERLAY TRANSPARAN -->
-  <section class="home-hero-fullscreen text-center">
-    <img
-      src="/images/13.webp"
-      alt="Suasana studio PKL di Saka Malang"
-      class="home-hero-bg-img"
-      fetchpriority="high"
-      loading="eager"
-      decoding="sync"
-      width="1350"
-      height="771"
-    />
-    <div class="home-hero-overlay" aria-hidden="true"></div>
+  <!-- 1. HERO SECTION: EDITORIAL ROUNDED CARD ALA REFERENSI (WARNA PKL DI SAKA) -->
+  <section class="py-2 py-md-3 bg-white">
+    <div class="container-fluid px-3 px-lg-4" style="max-width: 1440px;">
+      <div class="saka-hero-card position-relative overflow-hidden rounded-4 shadow-lg">
+        <!-- Giant Background Typography -->
+        <div class="saka-hero-giant-text" aria-hidden="true">PKL di Saka</div>
 
-    <div class="container home-hero-content">
-      <div class="home-hero-badge shadow-sm" role="status">
-        <span class="home-hero-badge-pill">Cari Peluang</span>
-        <span class="home-hero-badge-text text-start">
-          <span class="home-hero-badge-title">Wujudkan Karier Impianmu</span>
-          <span class="home-hero-badge-sub">Peluang kerja dan magang untuk masa depanmu</span>
-        </span>
-      </div>
 
-      <h1 class="home-hero-title">
-        Tempat Magang dan PKL Paling Asik di Malang
-      </h1>
 
-      <p class="home-hero-lead">
-        Ekosistem kerja asik, family friendly, tempat grow bersama dan tidak ada senioritas.
-      </p>
+        <div class="saka-hero-grid position-relative" style="z-index: 3;">
+          <!-- Left Copy & CTA -->
+          <div class="saka-hero-left">
+            <h1 class="h3 fw-bold text-white mb-2" style="line-height: 1.3; text-shadow: 0 2px 10px rgba(15,23,42,0.4);">
+              Tempat Magang dan PKL Paling Asik di Malang
+            </h1>
+            <p class="small text-white-50 mb-4" style="line-height: 1.6; color: rgba(241, 245, 249, 0.92) !important;">
+              Ekosistem kerja asik, family friendly, tempat grow bersama dan tidak ada senioritas.
+            </p>
+            <a href="/kontak/" class="btn btn-light text-primary fw-bold rounded-pill px-4 py-2.5 d-inline-flex align-items-center gap-2 shadow-sm">
+              <span>Hubungi Kami</span>
+              <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 24px; height: 24px; font-size: 0.75rem;">
+                <i class="bi bi-chevron-right"></i>
+              </span>
+            </a>
+          </div>
 
-      <div class="d-flex flex-wrap gap-3 justify-content-center mb-3">
-        <a href="/cara-daftar/" class="btn-primary-saka shadow-lg">
-          <i class="bi bi-journal-check"></i>
-          <span>Panduan Cara Daftar</span>
-        </a>
-        <a
-          href="/aktivitas-magang/"
-          class="btn btn-outline-light rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 fw-semibold"
-          style="backdrop-filter: blur(6px); background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.4);"
-        >
-          <i class="bi bi-play-circle-fill"></i>
-          <span>Aktivitas Magang</span>
-        </a>
-      </div>
+          <!-- Center Cutout Students -->
+          <div class="saka-hero-center">
+            <img
+              src="/images/hero-students-cutout.png"
+              alt="Siswa SMK PKL di Saka Malang membawa hardbox dan laptop coding"
+              class="img-fluid saka-hero-students-img"
+              fetchpriority="high"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
 
-      <!-- Factual Notice Transparan & Teks Jelas -->
-      <div class="home-hero-status-box mx-auto" style="max-width: 760px;">
-        <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap text-start">
-          <span class="badge bg-success text-white px-2 py-1 rounded-pill flex-shrink-0" style="font-size: 0.76rem;">
-            <i class="bi bi-shield-check me-1"></i>Informasi Faktual
-          </span>
-          <span class="small" style="line-height: 1.5;">
-            Seluruh prosedur PKL, kelengkapan berkas, dan jadwal penerimaan diselaraskan dengan tata kelola resmi pendidikan vokasi.
-          </span>
+          <!-- Right Floating Card (Daftar Tanpa Tes) -->
+          <div class="saka-hero-right">
+            <a href="/cara-daftar/" class="saka-hero-mini-card d-block text-decoration-none bg-white rounded-4 p-3 shadow-lg border">
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <div class="rounded-3 bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                  <i class="bi bi-file-earmark-check-fill fs-4"></i>
+                </div>
+                <div>
+                  <div class="fw-bold text-dark small">Daftar Tanpa Tes</div>
+                  <div class="text-muted" style="font-size: 0.74rem;">Cukup Surat Sekolah</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                <span class="fw-bold text-primary small">100% Gratis</span>
+                <span class="small text-muted">Daftar &rarr;</span>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
 
-
+      <!-- 5-Column Feature Strip Below Hero -->
+      <div class="saka-strip-grid mt-3 pt-2">
+        <div>
+          <div class="d-flex align-items-center p-2 h-100" style="gap: 0.75rem;">
+            <i class="bi bi-shield-check text-primary fs-4 flex-shrink-0"></i>
+            <div>
+              <div class="fw-bold text-dark" style="font-size: 0.82rem;">Tanpa Tes &amp; Gratis</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Cukup surat sekolah</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="d-flex align-items-center p-2 h-100" style="gap: 0.75rem;">
+            <i class="bi bi-briefcase-fill text-primary fs-4 flex-shrink-0"></i>
+            <div>
+              <div class="fw-bold text-dark" style="font-size: 0.82rem;">Proyek Riil Industri</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Bukan sekadar fotokopi</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="d-flex align-items-center p-2 h-100" style="gap: 0.75rem;">
+            <i class="bi bi-people-fill text-primary fs-4 flex-shrink-0"></i>
+            <div>
+              <div class="fw-bold text-dark" style="font-size: 0.82rem;">Mentor Praktisi</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Bimbingan intensif harian</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="d-flex align-items-center p-2 h-100" style="gap: 0.75rem;">
+            <i class="bi bi-calendar2-week-fill text-primary fs-4 flex-shrink-0"></i>
+            <div>
+              <div class="fw-bold text-dark" style="font-size: 0.82rem;">5 Hari Kerja</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Senin–Jumat (08–16)</div>
+            </div>
+          </div>
+        </div>
+        <div class="saka-strip-last">
+          <div class="d-flex align-items-center p-2 h-100" style="gap: 0.75rem;">
+            <i class="bi bi-award-fill text-primary fs-4 flex-shrink-0"></i>
+            <div>
+              <div class="fw-bold text-dark" style="font-size: 0.82rem;">Sertifikat &amp; Portofolio</div>
+              <div class="text-muted" style="font-size: 0.72rem;">Siap kerja &amp; kuliah</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1776,6 +1824,179 @@ const faqs = homePage.faqs;
     .divisi-photo-card:hover .divisi-photo-action {
       color: #ffffff;
       gap: 0.55rem;
+    }
+
+    /* Behance-Style Editorial Polish (Desktop & Mobile) */
+    .hero-highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+    }
+    .hero-highlight-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, border-color 0.28s ease;
+    }
+    .hero-highlight-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(30, 58, 138, 0.65);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .divisi-photo-card {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease !important;
+    }
+    .divisi-photo-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.28) !important;
+    }
+    .schedule-stat-card {
+      background: linear-gradient(155deg, #ffffff 0%, #f8fafc 60%, #eff6ff 100%) !important;
+      border: 1px solid rgba(203, 213, 225, 0.75) !important;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .schedule-stat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px -10px rgba(37, 99, 235, 0.16) !important;
+      border-color: rgba(59, 130, 246, 0.45) !important;
+    }
+    .schedule-stat-icon {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.22);
+    }
+    .schedule-stat-card:hover .schedule-stat-icon {
+      transform: scale(1.1) rotate(-4deg);
+    }
+    .daily-timeline-wrapper {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+      border: 1px solid rgba(203, 213, 225, 0.8) !important;
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08) !important;
+    }
+    .daily-timeline-card {
+      border-left: 4px solid #3b82f6 !important;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+    }
+    .daily-timeline-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.15) !important;
+      border-left-color: #1d4ed8 !important;
+    }
+    .daily-timeline-card:hover .routine-card-bg-overlay {
+      opacity: 0.78 !important;
+    }
+    @media (max-width: 767.98px) {
+      .hero-highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+      }
+      .hero-highlight-pill {
+        font-size: 0.74rem;
+        padding: 0.5rem 0.65rem;
+      }
+    }
+
+    .saka-hero-card {
+      background: linear-gradient(180deg, #1e3a8a 0%, #2457a7 55%, #60a5fa 100%);
+      border-radius: 28px !important;
+      padding: 1.75rem 2.5rem 0 2.5rem; margin-top: 1.25rem;
+    }
+    .saka-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 0.85fr;
+      align-items: end;
+      gap: 1.5rem;
+      min-height: 460px;
+    }
+    .saka-hero-left {
+      padding-bottom: 2.5rem;
+      text-align: left;
+    }
+    .saka-hero-center {
+      text-align: center;
+      align-self: end;
+    }
+    .saka-hero-right {
+      padding-bottom: 2.5rem;
+    }
+    .saka-hero-giant-text {
+      position: absolute;
+      top: 4.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(4rem, 12vw, 10.2rem);
+      line-height: 0.95;
+      color: rgba(186, 230, 253, 0.85);
+      white-space: nowrap;
+      letter-spacing: -0.03em;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .saka-hero-floating-tag {
+      position: absolute;
+      top: 2.2rem;
+      right: 19%; display: inline-flex; align-items: center;
+      z-index: 4;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      transform: rotate(-10deg);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    }
+    .saka-hero-students-img {
+      max-height: 460px;
+      transform: scale(1.08);
+      transform-origin: bottom center;
+      width: auto;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.25));
+    }
+    .saka-hero-mini-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .saka-hero-mini-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.2) !important;
+    }
+    .saka-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+    }
+    @media (max-width: 991.98px) {
+      .saka-hero-card { padding: 3.5rem 1.25rem 1.5rem 1.25rem; }
+      .saka-hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        min-height: auto;
+        gap: 1.25rem;
+      }
+      .saka-hero-center { order: 1; }
+      .saka-hero-left { order: 2; text-align: center; padding-bottom: 0; }
+      .saka-hero-right { order: 3; padding-bottom: 0; }
+      .saka-hero-giant-text { top: 1rem; font-size: clamp(2.5rem, 13vw, 4.5rem); }
+      .saka-hero-students-img { max-height: 290px; }
+      .saka-strip-grid { grid-template-columns: repeat(2, 1fr); }
+      .saka-strip-last { grid-column: span 2; }
     }
   </style>
 </BaseLayout>

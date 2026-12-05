@@ -1011,5 +1011,74 @@ const navIcons: Record<string, string> = {
         closeMobileNav();
       }
     });
+
+    // Navbar scroll state (floating rounded -> full-width semi-transparent white)
+    const siteHeader = document.getElementById('siteHeader');
+    const updateHeaderScroll = () => {
+      if (!siteHeader) return;
+      if (window.scrollY > 24) {
+        siteHeader.classList.add('is-scrolled');
+      } else {
+        siteHeader.classList.remove('is-scrolled');
+      }
+    };
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+    updateHeaderScroll();
   });
 </script>
+
+<style>
+  .site-header {
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  @media (min-width: 992px) {
+    .site-header {
+      background: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04) !important;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+      padding: 0 !important;
+    }
+    .site-header-inner {
+      max-width: 100% !important;
+      margin: 0 auto;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      height: auto !important;
+      min-height: 0 !important;
+    }
+    .site-header.is-scrolled .site-header-inner {
+      background: rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
+    }
+    .header-container {
+      flex-direction: column !important;
+      align-items: center !important;
+      height: auto !important;
+      gap: 0.65rem !important;
+      padding-top: 2.5rem !important;
+      padding-bottom: 0.65rem !important;
+    }
+    .header-brand {
+      margin-right: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      position: relative;
+      z-index: 5;
+    }
+    .desktop-nav {
+      width: 100%;
+      justify-content: center !important;
+      border-top: 1px solid rgba(226, 232, 240, 0.7);
+      padding-top: 0.4rem;
+    }
+    .header-actions,
+    .header-cta,
+    .btn-header-contact {
+      display: none !important;
+    }
+  }
+</style>
