@@ -45,7 +45,7 @@ Cara daftar PKL RPL di Malang dimulai dengan menentukan bidang penempatan, mempe
 
 ## Bagaimana Proses Seleksi PKL di Saka Malang?
 
-Proses seleksi di [PKL di Saka Malang](/) mencakup pemeriksaan kelengkapan berkas, pemahaman proyek portofolio, penyampaian tujuan PKL, dan kemauan belajar. Perusahaan juga membatasi kuota sekitar dua sampai empat peserta per divisi untuk menjaga intensitas pendampingan.
+Proses pendaftaran di [PKL di Saka Malang](/) **tanpa tes atau ujian masuk** yang memberatkan, dan syarat utamanya **cukup membawa surat pengantar resmi dari sekolah**. Tahapan penerimaan dilakukan melalui pemeriksaan kelengkapan berkas, penyampaian tujuan PKL, dan kemauan belajar. Perusahaan juga membatasi kuota sekitar dua sampai empat peserta per divisi untuk menjaga intensitas pendampingan.
 
 <figure class="my-4 text-center">
   <img src="/images/blog/konsultasi-pkl-web-developer.webp" alt="Siswa berkonsultasi mengenai pendaftaran PKL web developer di Malang" class="img-fluid rounded-3 border shadow-xs" loading="lazy" />
