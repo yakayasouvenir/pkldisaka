@@ -134,8 +134,33 @@ const graph = [
     <BackToTop />
 
     <script>
-      // On-demand bootstrap loader: only loads when user interacts with accordion/modal
+      // Instant vanilla JS handler for all FAQ accordions + on-demand Bootstrap for other components
       document.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement)?.closest('.accordion-button[data-bs-toggle="collapse"]') as HTMLElement | null;
+        if (btn) {
+          const targetSel = btn.getAttribute('data-bs-target') || btn.getAttribute('href');
+          const panel = targetSel ? document.querySelector(targetSel) : null;
+          if (panel) {
+            e.preventDefault();
+            const isOpen = panel.classList.contains('show');
+            const parentSel = panel.getAttribute('data-bs-parent');
+            if (parentSel) {
+              document.querySelectorAll(`${parentSel} .accordion-collapse.show`).forEach((openPanel) => {
+                if (openPanel !== panel) {
+                  openPanel.classList.remove('show');
+                  const otherBtn = document.querySelector(`[data-bs-target="#${openPanel.id}"]`);
+                  otherBtn?.classList.add('collapsed');
+                  otherBtn?.setAttribute('aria-expanded', 'false');
+                }
+              });
+            }
+            panel.classList.toggle('show', !isOpen);
+            btn.classList.toggle('collapsed', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            return;
+          }
+        }
+
         const target = (e.target as HTMLElement)?.closest('[data-bs-toggle]');
         if (target && !(window as any).bootstrap) {
           import('bootstrap/dist/js/bootstrap.bundle.min.js').then((bs: any) => {
@@ -143,7 +168,7 @@ const graph = [
             (target as HTMLElement).click();
           });
         }
-      }, { passive: true });
+      });
     </script>
   </body>
 </html>

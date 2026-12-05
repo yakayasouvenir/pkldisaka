@@ -274,8 +274,10 @@ const faqs = homePage.faqs;
           <!-- Center Cutout Students -->
           <div class="saka-hero-center">
             <img
-              src="/images/hero-students-cutout.png"
+              src="/images/hero-students-cutout.webp"
               alt="Siswa SMK PKL di Saka Malang membawa hardbox dan laptop coding"
+              width="840"
+              height="627"
               class="img-fluid saka-hero-students-img"
               fetchpriority="high"
               loading="eager"
@@ -2103,7 +2105,7 @@ const faqs = homePage.faqs;
     }
     .saka-hero-students-img {
       max-height: 460px;
-      transform: scale(1.08);
+      transform: translateX(38px) scale(1.08);
       transform-origin: bottom center;
       width: auto;
       position: relative;
@@ -2134,7 +2136,7 @@ const faqs = homePage.faqs;
       .saka-hero-left { order: 2; text-align: center; padding-bottom: 0; }
       .saka-hero-right { order: 3; padding-bottom: 0; }
       .saka-hero-giant-text { top: 1rem; font-size: clamp(2.5rem, 13vw, 4.5rem); }
-      .saka-hero-students-img { max-height: 290px; }
+      .saka-hero-students-img { max-height: 290px; transform: none; }
       .saka-strip-grid { grid-template-columns: repeat(2, 1fr); }
       .saka-strip-last { grid-column: span 2; }
     }
