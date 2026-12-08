@@ -9,7 +9,7 @@ authorRole: "Penulis & Reviewer Teknis Vokasi Industri Saka Malang"
 published: 2026-12-09
 updated: 2026-12-09
 readingTime: "~8 Menit"
-image: "/images/blog/contoh-judul-laporan-pkl-jaringan.jpg"
+image: "/images/blog/instalasi-jaringan-jurusan-tkj.webp"
 imageAlt: "Contoh pekerjaan instalasi jaringan komputer untuk laporan PKL TKJ"
 imageCaption: "Contoh pekerjaan instalasi jaringan komputer untuk bahan laporan PKL TKJ."
 faq:

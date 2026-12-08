@@ -9,7 +9,7 @@ authorRole: "Penulis & Reviewer Teknis Vokasi Industri Saka Malang"
 published: 2026-12-09
 updated: 2026-12-09
 readingTime: "~8 Menit"
-image: "/images/blog/troubleshooting-komputer-pkl.jpg"
+image: "/images/blog/kegiatan-instalasi-komputer-tkj.webp"
 imageAlt: "Siswa TKJ melakukan troubleshooting komputer untuk kegiatan laporan PKL"
 imageCaption: "Siswa TKJ melakukan troubleshooting komputer untuk kegiatan laporan PKL."
 faq:

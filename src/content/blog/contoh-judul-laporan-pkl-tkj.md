@@ -9,7 +9,7 @@ authorRole: "Penulis & Reviewer Teknis Vokasi Industri Saka Malang"
 published: 2026-12-09
 updated: 2026-12-09
 readingTime: "~10 Menit"
-image: "/images/blog/contoh-judul-laporan-pkl-tkj.jpg"
+image: "/images/blog/contoh-laporan-pkl-tkj.webp"
 imageAlt: "Siswa SMK jurusan TKJ mencatat contoh judul laporan PKL berdasarkan pekerjaan jaringan komputer"
 imageCaption: "Siswa SMK jurusan TKJ menyusun contoh judul laporan PKL sesuai pekerjaan teknis di industri."
 faq:

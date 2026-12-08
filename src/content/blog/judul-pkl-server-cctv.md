@@ -9,7 +9,7 @@ authorRole: "Penulis & Reviewer Teknis Vokasi Industri Saka Malang"
 published: 2026-12-09
 updated: 2026-12-09
 readingTime: "~8 Menit"
-image: "/images/blog/contoh-judul-pkl-server.jpg"
+image: "/images/blog/administrasi-perangkat-tkj.webp"
 imageAlt: "Siswa TKJ mempelajari administrasi server sebagai bahan laporan PKL"
 imageCaption: "Siswa TKJ mempelajari administrasi server dan jaringan sebagai bahan laporan PKL."
 faq:
