@@ -58,8 +58,7 @@ Judul laporan PKL desain grafis dapat membahas pembuatan logo, identitas visual,
 
 ## Apa Contoh Judul PKL Branding dan Corporate Identity?
 
-Elemen *corporate identity* mencakup logo, warna identitas, tipografi, *stationery set*, dan *brand guideline*. Contoh judul yang dapat digunakan:
-
+Elemen *corporate identity* mencakup logo, warna identitas, tipografi, *stationery set*, dan *brand guideline*. Contoh judul yang dapat digunakan.
 1. Perancangan Corporate Identity sebagai Identitas Visual Perusahaan.
 2. Pengembangan Identitas Visual untuk Membangun Karakter Merek.
 3. Proses Perancangan Logo dan Stationery Set Perusahaan.
@@ -78,6 +77,6 @@ Dalam pembahasannya, Anda dapat menguraikan tahapan *client brief*, *mind mappin
 4. Proses Pembuatan Mockup Kemasan Menggunakan Adobe Illustrator.
 5. Perancangan Visual Packaging untuk Produk UMKM.
 
-## Kesimpulan Praktis
+## Kesimpulan
 
 Pilih satu bidang desain grafis atau branding yang paling dominan selama praktik di [tempat PKL di Malang](/) atau di [PKL di Saka](/). Pelajari juga [cara membuat judul laporan PKL DKV](/blog/cara-membuat-judul-laporan-pkl-dkv/) dan lengkapi dokumen Anda melalui [dokumen laporan PKL](/dokumen-pkl/laporan-pkl/) untuk siswa [jurusan DKV](/jurusan/dkv/).

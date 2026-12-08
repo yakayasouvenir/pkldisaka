@@ -39,33 +39,32 @@ Contoh judul laporan PKL DKV dapat disusun berdasarkan pekerjaan nyata seperti b
 
 Judul laporan PKL DKV merupakan identitas utama dokumen yang menjelaskan fokus pekerjaan, kegiatan, atau proyek desain yang dilakukan peserta selama Praktik Kerja Lapangan di agensi kreatif, studio desain, maupun [tempat PKL di Malang](/).
 
-Judul laporan memiliki lima fungsi penting: menjelaskan fokus pembahasan, membatasi ruang lingkup, menunjukkan kompetensi [jurusan DKV](/jurusan/dkv/), memudahkan proses penilaian pembimbing, serta menjadi dasar penyusunan isi laporan.
+Judul laporan memiliki lima fungsi penting, menjelaskan fokus pembahasan, membatasi ruang lingkup, menunjukkan kompetensi [jurusan DKV](/jurusan/dkv/), memudahkan proses penilaian pembimbing, serta menjadi dasar penyusunan isi laporan.
 
 ## Bagaimana Cara Memilih Judul Laporan PKL Sesuai Pekerjaan?
 
-1. **Identifikasi pekerjaan selama PKL**: Catat semua tugas yang diberikan pembimbing lapangan.
-2. **Tentukan bidang pekerjaan utama**: Kelompokkan pekerjaan (branding, desain kemasan, fotografi, videografi, konten media sosial, ilustrasi, atau desain promosi).
-3. **Tentukan objek yang dikerjakan**: Pilih fokus seperti identitas visual, kemasan makanan, atau katalog produk.
-4. **Sesuaikan dengan tempat PKL**: Berikan konteks jenis industri atau nama perusahaan.
-5. **Pastikan tersedia bukti pekerjaan**: Siapkan brief, sketsa, revisi, dan dokumentasi kegiatan.
+1. **Identifikasi pekerjaan selama PKL**, Catat semua tugas yang diberikan pembimbing lapangan.
+2. **Tentukan bidang pekerjaan utama**, Kelompokkan pekerjaan (branding, desain kemasan, fotografi, videografi, konten media sosial, ilustrasi, atau desain promosi).
+3. **Tentukan objek yang dikerjakan**, Pilih fokus seperti identitas visual, kemasan makanan, atau katalog produk.
+4. **Sesuaikan dengan tempat PKL**, Berikan konteks jenis industri atau nama perusahaan.
+5. **Pastikan tersedia bukti pekerjaan**, Siapkan brief, sketsa, revisi, dan dokumentasi kegiatan.
 
 ![Berbagai bidang pekerjaan siswa DKV selama praktik kerja lapangan](/images/blog/bidang-pekerjaan-pkl-dkv.jpg)
 
 ## Bagaimana Rumus Membuat Judul Laporan PKL DKV?
 
-Rumus praktis yang bisa digunakan adalah **Aktivitas + Objek + Tempat PKL**, misalnya: *Perancangan Identitas Visual Perusahaan pada CV ABC sebagai Media Pengenalan Merek*. Pelajari langkah detailnya di artikel [cara membuat judul laporan PKL DKV](/blog/cara-membuat-judul-laporan-pkl-dkv/).
+Rumus praktis yang bisa digunakan adalah **Aktivitas + Objek + Tempat PKL**, misalnya, *Perancangan Identitas Visual Perusahaan pada CV ABC sebagai Media Pengenalan Merek*. Pelajari langkah detailnya di artikel [cara membuat judul laporan PKL DKV](/blog/cara-membuat-judul-laporan-pkl-dkv/).
 
 ## Apa Saja Contoh Judul Laporan PKL DKV Berdasarkan Bidang Pekerjaan?
 
-Berikut ringkasan contoh judul dari tujuh bidang utama DKV:
-
-- **Branding & Corporate Identity**: *Perancangan Identitas Visual sebagai Representasi Karakter Perusahaan*, *Proses Pembuatan Logo untuk Membangun Identitas Visual Merek*. (Lihat daftar lengkapnya di [contoh judul PKL desain grafis dan branding](/blog/contoh-judul-pkl-desain-grafis-branding/)).
-- **Desain Kemasan**: *Perancangan Desain Kemasan Produk sebagai Media Identitas Merek*, *Proses Pembuatan Desain Label Kemasan untuk Produk Makanan*.
-- **Fotografi Produk**: *Teknik Pengambilan Foto Produk untuk Kebutuhan Katalog Digital*, *Pengolahan Foto Produk Menggunakan Adobe Photoshop untuk Kebutuhan Pemasaran*. (Lihat daftar lengkapnya di [contoh judul PKL fotografi dan konten media sosial](/blog/contoh-judul-pkl-fotografi-media-sosial/)).
-- **Videografi & Motion Graphics**: *Proses Produksi Video Promosi sebagai Media Pemasaran Digital*, *Penerapan Motion Graphics dalam Pembuatan Video Promosi*.
-- **Konten Media Sosial**: *Perancangan Konten Visual Instagram sebagai Media Promosi Perusahaan*, *Perancangan Desain Carousel Instagram sebagai Media Penyampaian Informasi*.
-- **Ilustrasi Digital**: *Proses Pembuatan Ilustrasi Digital untuk Kebutuhan Media Promosi*, *Perancangan Karakter Ilustrasi sebagai Identitas Visual Produk*.
-- **Desain Promosi**: *Perancangan Media Promosi sebagai Sarana Pengenalan Produk Perusahaan*, *Proses Pembuatan Katalog Produk sebagai Media Informasi Konsumen*.
+Berikut ringkasan contoh judul dari tujuh bidang utama DKV.
+- **Branding & Corporate Identity**, *Perancangan Identitas Visual sebagai Representasi Karakter Perusahaan*, *Proses Pembuatan Logo untuk Membangun Identitas Visual Merek*. (Lihat daftar lengkapnya di [contoh judul PKL desain grafis dan branding](/blog/contoh-judul-pkl-desain-grafis-branding/)).
+- **Desain Kemasan**, *Perancangan Desain Kemasan Produk sebagai Media Identitas Merek*, *Proses Pembuatan Desain Label Kemasan untuk Produk Makanan*.
+- **Fotografi Produk**, *Teknik Pengambilan Foto Produk untuk Kebutuhan Katalog Digital*, *Pengolahan Foto Produk Menggunakan Adobe Photoshop untuk Kebutuhan Pemasaran*. (Lihat daftar lengkapnya di [contoh judul PKL fotografi dan konten media sosial](/blog/contoh-judul-pkl-fotografi-media-sosial/)).
+- **Videografi & Motion Graphics**, *Proses Produksi Video Promosi sebagai Media Pemasaran Digital*, *Penerapan Motion Graphics dalam Pembuatan Video Promosi*.
+- **Konten Media Sosial**, *Perancangan Konten Visual Instagram sebagai Media Promosi Perusahaan*, *Perancangan Desain Carousel Instagram sebagai Media Penyampaian Informasi*.
+- **Ilustrasi Digital**, *Proses Pembuatan Ilustrasi Digital untuk Kebutuhan Media Promosi*, *Perancangan Karakter Ilustrasi sebagai Identitas Visual Produk*.
+- **Desain Promosi**, *Perancangan Media Promosi sebagai Sarana Pengenalan Produk Perusahaan*, *Proses Pembuatan Katalog Produk sebagai Media Informasi Konsumen*.
 
 ## Apa Kesalahan yang Sering Terjadi Saat Membuat Judul Laporan PKL DKV?
 
@@ -73,6 +72,6 @@ Hindari menggunakan judul yang terlalu singkat (*Desain Grafis di Perusahaan*), 
 
 ![Proses penyusunan laporan PKL DKV dari dokumentasi hingga hasil desain](/images/blog/proses-pembuatan-laporan-dkv.jpg)
 
-## Kesimpulan Praktis
+## Kesimpulan
 
 Contoh judul laporan PKL DKV dapat dikembangkan dari berbagai bidang pekerjaan nyata selama praktik kerja di [PKL di Saka](/) maupun industri kreatif lainnya. Gunakan rumus **Aktivitas + Objek + Tempat PKL**, lalu konsultasikan dengan pembimbing. Untuk melengkapi susunan dokumen, baca juga [struktur laporan PKL](/blog/struktur-laporan-pkl-rpl/) dan lihat hasil karya pada [halaman portofolio](/portofolio/).
