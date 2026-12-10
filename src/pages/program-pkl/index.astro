@@ -63,37 +63,33 @@ const crumbs = [{ name: page.h1, path: page.path }];
         </p>
       </div>
 
-      <div class="row g-4 align-items-stretch">
-        <div class="col-lg-5">
-          <div class="prog-curriculum-photo">
-            <span class="prog-photo-badge">Kegiatan Mentoring &amp; Presentasi Proyek</span>
-            <img src="/images/10.webp" alt="Kegiatan Mentoring dan Presentasi Proyek PKL di Saka" loading="lazy" />
-          </div>
+      <div class="prog-curriculum-grid">
+        <div class="prog-curriculum-photo">
+          <span class="prog-photo-badge">Kegiatan Mentoring &amp; Presentasi Proyek</span>
+          <img src="/images/10.webp" alt="Kegiatan Mentoring dan Presentasi Proyek PKL di Saka" loading="lazy" />
         </div>
-        <div class="col-lg-7">
-          <div class="prog-pillars-box">
-            <h3 class="h6 fw-bold text-dark mb-3">Pilar Pendampingan &amp; Kurikulum Praktik Saka</h3>
-            <div class="prog-pillar-list">
-              <div class="prog-pillar-item">
-                <div class="prog-icon-sq"><i class="bi bi-person-video3"></i></div>
-                <div>
-                  <div class="fw-bold text-dark small">Mentoring Praktisi</div>
-                  <div class="text-muted small">Didampingi langsung oleh mentor ahli di bidang teknologi &amp; digital.</div>
-                </div>
+        <div class="prog-pillars-box">
+          <h3 class="h6 fw-bold text-dark mb-3">Pilar Pendampingan &amp; Kurikulum Praktik Saka</h3>
+          <div class="prog-pillar-list">
+            <div class="prog-pillar-item">
+              <div class="prog-icon-sq"><i class="bi bi-people-fill"></i></div>
+              <div>
+                <div class="fw-bold text-dark small">Mentoring Praktisi</div>
+                <div class="text-muted small">Didampingi langsung oleh mentor ahli di bidang teknologi &amp; digital.</div>
               </div>
-              <div class="prog-pillar-item">
-                <div class="prog-icon-sq"><i class="bi bi-briefcase-fill"></i></div>
-                <div>
-                  <div class="fw-bold text-dark small">Portofolio Otentik</div>
-                  <div class="text-muted small">Hasil karya nyata dari proyek kerja nyata berbasis industri.</div>
-                </div>
+            </div>
+            <div class="prog-pillar-item">
+              <div class="prog-icon-sq"><i class="bi bi-briefcase-fill"></i></div>
+              <div>
+                <div class="fw-bold text-dark small">Portofolio Otentik</div>
+                <div class="text-muted small">Hasil karya nyata dari proyek kerja nyata berbasis industri.</div>
               </div>
-              <div class="prog-pillar-item">
-                <div class="prog-icon-sq"><i class="bi bi-clipboard-check-fill"></i></div>
-                <div>
-                  <div class="fw-bold text-dark small">Evaluasi Berkala</div>
-                  <div class="text-muted small">Penilaian kompetensi secara reguler dan terukur.</div>
-                </div>
+            </div>
+            <div class="prog-pillar-item">
+              <div class="prog-icon-sq"><i class="bi bi-check-circle-fill"></i></div>
+              <div>
+                <div class="fw-bold text-dark small">Evaluasi Berkala</div>
+                <div class="text-muted small">Penilaian kompetensi secara reguler dan terukur.</div>
               </div>
             </div>
           </div>
@@ -281,7 +277,7 @@ const crumbs = [{ name: page.h1, path: page.path }];
   <style>
     .prog-hero {
       position: relative;
-      padding: 4.5rem 0 2.5rem;
+      padding: 2.75rem 0 2rem;
       color: #ffffff;
       overflow: hidden;
       background: #0f172a;
@@ -396,13 +392,25 @@ const crumbs = [{ name: page.h1, path: page.path }];
       max-width: 760px;
     }
 
+    .prog-section .container,
+    .prog-status-wrap .container {
+      max-width: 1020px;
+    }
+
+    .prog-curriculum-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
     .prog-curriculum-photo {
       position: relative;
       height: 100%;
-      min-height: 250px;
-      border-radius: 18px;
+      max-height: 280px;
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
     }
     .prog-curriculum-photo img {
       width: 100%;
@@ -566,6 +574,9 @@ const crumbs = [{ name: page.h1, path: page.path }];
     }
 
     @media (max-width: 767.98px) {
+      .prog-curriculum-grid {
+        grid-template-columns: 1fr;
+      }
       .prog-hero-highlights {
         grid-template-columns: repeat(2, 1fr);
       }
