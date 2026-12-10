@@ -1,12 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
-import LinkCard from '../../components/LinkCard.astro';
 import FAQList from '../../components/FAQList.astro';
 import CTASection from '../../components/CTASection.astro';
-import StatusNotice from '../../components/StatusNotice.astro';
-import RelatedLinks from '../../components/RelatedLinks.astro';
 import { getPageByPath } from '../../data/pklData';
 import { faqNode } from '../../lib/schema';
 
@@ -21,170 +16,257 @@ const crumbs = [{ name: page.h1, path: page.path }];
   crumbs={crumbs}
   schema={page.faqs ? [faqNode(page.path, page.faqs)] : []}
 >
-  <PageHero
-    eyebrow={page.groupName}
-    title={page.h1}
-    lead={page.summary}
-    crumbs={crumbs}
-    bgImage="/images/20.webp"
-  />
+  <!-- 1. HERO BANNER DENGAN OVERLAY GELAP & STRIP 4 KEUNGGULAN -->
+  <section class="prog-hero">
+    <div class="prog-hero-bg" style="background-image: url('/images/20.webp');"></div>
+    <div class="prog-hero-overlay"></div>
+    <div class="container prog-hero-inner">
+      <nav aria-label="Breadcrumb" class="prog-breadcrumb mb-3">
+        <a href="/">Beranda</a>
+        <span>›</span>
+        <span>Program Praktik Kerja Lapangan (PKL) Terpadu</span>
+      </nav>
+      <span class="prog-eyebrow-pill">INFORMASI PROGRAM</span>
+      <h1 class="prog-hero-title">Program Praktik Kerja Lapangan (PKL) Terpadu</h1>
+      <p class="prog-hero-subtitle">
+        Program PKL di Saka memberi kesempatan peserta untuk belajar secara praktik melalui pengerjaan proyek digital nyata, pendampingan harian, dan evaluasi berkala.
+      </p>
 
-  <section class="content-section">
-    <div class="container article-container">
-      <StatusNotice
-        status={page.status}
-        targetDate={page.targetDate}
-        note="Kurikulum industri PKL diselaraskan dengan Capaian Pembelajaran SMK dan perguruan tinggi."
-      />
-
-      <article class="article-content">
-        <div class="article-summary-box">
-          <div class="article-summary-title">
-            <i class="bi bi-info-circle-fill me-1"></i>Ringkasan Kurikulum Program
-          </div>
-          <p class="article-summary-text">{page.summary}</p>
-        </div>
-
-        <!-- Feature Box Kurikulum & Fasilitas PKL -->
-        <div class="article-feature-box">
-          <div class="row g-3 align-items-center">
-            <div class="col-md-5">
-              <div class="article-feature-img-wrap">
-                <img
-                  src="/images/13.webp"
-                  alt="Sesi pembekalan kurikulum industri dan mentoring terpadu bersama praktisi"
-                  loading="lazy"
-                  width="480"
-                  height="300"
-                />
-                <span class="article-feature-badge">
-                  <i class="bi bi-mortarboard-fill me-1"></i>Kurikulum Industri
-                </span>
-              </div>
-            </div>
-            <div class="col-md-7">
-              <h3 class="h6 fw-bold text-primary mb-2">Pilar Pembinaan & Kurikulum Praktik Saka</h3>
-              <p class="small text-muted mb-2">
-                Program disusun untuk mengonversi materi kejuruan sekolah dan kampus menjadi keterampilan kerja riil berstandar industri digital.
-              </p>
-              <div class="competency-item">
-                <i class="bi bi-check-circle-fill"></i>
-                <span><strong>Bimbingan Praktisi:</strong> Arahan teknis langsung dari staf industri berpengalaman.</span>
-              </div>
-              <div class="competency-item">
-                <i class="bi bi-check-circle-fill"></i>
-                <span><strong>Portofolio Otentik:</strong> Hasil karya nyata dijadikan portofolio profesional siswa.</span>
-              </div>
-              <div class="competency-item mb-0">
-                <i class="bi bi-check-circle-fill"></i>
-                <span><strong>Pengesahan Resmi:</strong> Penilaian transparan untuk laporan ke sekolah/kampus.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="article-body">
-          {page.sections.map((sec) => (
-            <div class="mb-4">
-              <h2>{sec.heading}</h2>
-              <p>{sec.content}</p>
-              {sec.bullets && (
-                <ul>
-                  {sec.bullets.map((b) => (
-                    <li>{b}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-
-          <!-- Dokumentasi Foto Lapangan & Fasilitas Terkait (Foto 3 & 4) -->
-        <div class="article-gallery-showcase my-4 p-3 p-md-4 rounded-4 bg-light border">
-          <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
-            <div>
-              <h3 class="h6 fw-bold text-dark mb-0">
-                <i class="bi bi-camera-fill text-primary me-2"></i>Dokumentasi Aktivitas & Fasilitas Terkait
-              </h3>
-              <p class="small text-muted mb-0">Gambaran nyata ekosistem kerja, sarana penunjang, dan pendampingan di Saka Malang.</p>
-            </div>
-            <span class="badge bg-white text-primary border shadow-xs">
-              <i class="bi bi-images me-1"></i>Dokumentasi Nyata
-            </span>
-          </div>
-
-          <div class="row g-3">
-            <div class="col-md-6">
-              <div class="gallery-photo-card h-100 bg-white rounded-3 overflow-hidden border shadow-xs d-flex flex-column">
-                <div class="position-relative">
-                  <img
-                    src="/images/22.webp"
-                    alt="Kolaborasi pengerjaan proyek industri lintas divisi kejuruan"
-                    loading="lazy"
-                    class="w-100 object-fit-cover"
-                    style="height: 195px;"
-                  />
-                  <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-2">
-                    <i class="bi bi-people-fill me-1"></i>Praktik Tim Kerja
-                  </span>
-                </div>
-                <div class="p-3 d-flex flex-column flex-grow-1">
-                  <div class="fw-bold small text-dark mb-1">Kolaborasi Pengerjaan Proyek Industri</div>
-                  <p class="small text-muted mb-0" style="line-height: 1.5;">Peserta dibimbing menyelesaikan tugas nyata agensi dalam suasana kerja tim profesional yang kondusif.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-6">
-              <div class="gallery-photo-card h-100 bg-white rounded-3 overflow-hidden border shadow-xs d-flex flex-column">
-                <div class="position-relative">
-                  <img
-                    src="/images/4.webp"
-                    alt="Pelepasan siswa magang dan penyerahan sertifikat kompetensi resmi"
-                    loading="lazy"
-                    class="w-100 object-fit-cover"
-                    style="height: 195px;"
-                  />
-                  <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-2">
-                    <i class="bi bi-award-fill me-1"></i>Kelulusan Program
-                  </span>
-                </div>
-                <div class="p-3 d-flex flex-column flex-grow-1">
-                  <div class="fw-bold small text-dark mb-1">Penyerahan Sertifikat Kompetensi Resmi</div>
-                  <p class="small text-muted mb-0" style="line-height: 1.5;">Setiap peserta yang menuntaskan program PKL memperoleh sertifikat resmi berkop industri sebagai bukti kompetensi kerja.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <h2 class="mt-4 mb-3">Sub-Program Terkait</h2>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <LinkCard
-                href="/program-pkl/alur-seleksi/"
-                title="Alur Seleksi & Penerimaan"
-                description="Tahapan pendaftaran mulai dari pengajuan berkas, tes kompetensi ringan, hingga surat balasan."
-                icon="bi-diagram-2"
-                linkText="Lihat Alur Seleksi"
-              />
-            </div>
-            <div class="col-md-6">
-              <LinkCard
-                href="/program-pkl/fasilitas/"
-                title="Fasilitas & Ruang Kerja"
-                description="Training berkala, dibimbing intensif sampai bisa, sarana kerja kolaboratif, dan koneksi internet cepat."
-                icon="bi-laptop"
-                linkText="Lihat Fasilitas"
-              />
-            </div>
-          </div>
-        </div>
-
-        <RelatedLinks urls={page.relatedUrls} />
-      </article>
+      <div class="prog-hero-highlights">
+        <div class="prog-hl-item"><i class="bi bi-check2-circle"></i> Mitra Resmi Industri</div>
+        <div class="prog-hl-item"><i class="bi bi-check2-circle"></i> 100% Proyek Nyata</div>
+        <div class="prog-hl-item"><i class="bi bi-check2-circle"></i> Mentoring Intensif</div>
+        <div class="prog-hl-item"><i class="bi bi-check2-circle"></i> Sertifikat Resmi</div>
+      </div>
     </div>
   </section>
 
+  <!-- 2. STATUS VERIFIKASI KEMITRAAN RESMI -->
+  <section class="prog-status-wrap">
+    <div class="container">
+      <div class="prog-status-card">
+        <i class="bi bi-info-circle-fill text-primary flex-shrink-0"></i>
+        <div>
+          <strong>Status Verifikasi Kemitraan Resmi</strong> — PKL Saka terafiliasi resmi dengan CV. Saudagar Kaya Abadi dan mitra industri kreatif.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. RINGKASAN KURIKULUM PROGRAM -->
+  <section class="prog-section bg-white">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="prog-sec-title">Ringkasan Kurikulum Program</h2>
+        <p class="prog-sec-desc mb-0">
+          Program PKL di Saka memberi kesempatan peserta untuk belajar secara praktik melalui pengerjaan proyek digital nyata, pendampingan harian, dan evaluasi berkala.
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+          <div class="prog-curriculum-photo">
+            <span class="prog-photo-badge">Kegiatan Mentoring &amp; Presentasi Proyek</span>
+            <img src="/images/10.webp" alt="Kegiatan Mentoring dan Presentasi Proyek PKL di Saka" loading="lazy" />
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="prog-pillars-box">
+            <h3 class="h6 fw-bold text-dark mb-3">Pilar Pendampingan &amp; Kurikulum Praktik Saka</h3>
+            <div class="prog-pillar-list">
+              <div class="prog-pillar-item">
+                <div class="prog-icon-sq"><i class="bi bi-person-video3"></i></div>
+                <div>
+                  <div class="fw-bold text-dark small">Mentoring Praktisi</div>
+                  <div class="text-muted small">Didampingi langsung oleh mentor ahli di bidang teknologi &amp; digital.</div>
+                </div>
+              </div>
+              <div class="prog-pillar-item">
+                <div class="prog-icon-sq"><i class="bi bi-briefcase-fill"></i></div>
+                <div>
+                  <div class="fw-bold text-dark small">Portofolio Otentik</div>
+                  <div class="text-muted small">Hasil karya nyata dari proyek kerja nyata berbasis industri.</div>
+                </div>
+              </div>
+              <div class="prog-pillar-item">
+                <div class="prog-icon-sq"><i class="bi bi-clipboard-check-fill"></i></div>
+                <div>
+                  <div class="fw-bold text-dark small">Evaluasi Berkala</div>
+                  <div class="text-muted small">Penilaian kompetensi secara reguler dan terukur.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TUJUAN & SASARAN PEMBELAJARAN -->
+  <section class="prog-section bg-white pt-2">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="prog-sec-title">Tujuan &amp; Sasaran Pembelajaran</h2>
+        <p class="prog-sec-desc mb-0">
+          Melalui program ini, peserta tidak hanya mengasah keahlian teknis (hard skills) tetapi juga dilatih dalam komunikasi kerja, manajemen waktu, dan adaptasi budaya kerja di dunia nyata.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="prog-goal-card">
+            <div class="prog-icon-sq mb-3"><i class="bi bi-laptop"></i></div>
+            <h3 class="h6 fw-bold text-dark mb-2">Workflow Operasional Digital</h3>
+            <p class="small text-muted mb-0">Pengenalan workflow operasional digital &amp; industri kreatif secara menyeluruh.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="prog-goal-card">
+            <div class="prog-icon-sq mb-3"><i class="bi bi-people-fill"></i></div>
+            <h3 class="h6 fw-bold text-dark mb-2">Disiplin &amp; Kerja Tim</h3>
+            <p class="small text-muted mb-0">Pembiasaan disiplin, profesionalisme, komunikasi, dan kerja tim dalam lingkungan nyata.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="prog-goal-card">
+            <div class="prog-icon-sq mb-3"><i class="bi bi-award-fill"></i></div>
+            <h3 class="h6 fw-bold text-dark mb-2">Pengalaman Kerja Nyata</h3>
+            <p class="small text-muted mb-0">Pengalaman kerja nyata untuk meningkatkan capaian target pembelajaran.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. STRUKTUR KEGIATAN SELAMA PERIODE PKL (STEPPER 01 - 02 - 03) -->
+  <section class="prog-section bg-white pt-2">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="prog-sec-title">Struktur Kegiatan Selama Periode PKL</h2>
+        <p class="prog-sec-desc mb-0">
+          Masa PKL umumnya dibagi ke dalam tiga tahap utama untuk memastikan perkembangan peserta yang optimal.
+        </p>
+      </div>
+
+      <div class="prog-stepper">
+        <div class="prog-step-line"></div>
+        <div class="row g-4 position-relative" style="z-index: 2;">
+          <div class="col-md-4 text-center">
+            <div class="prog-step-num">01</div>
+            <h3 class="h6 fw-bold text-dark mt-3 mb-1">Masa Orientasi</h3>
+            <p class="small text-muted mb-0 px-2">Pengenalan budaya kerja, workflow industri, dan adaptasi lingkungan kerja.</p>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="prog-step-num">02</div>
+            <h3 class="h6 fw-bold text-dark mt-3 mb-1">Eksekusi Proyek</h3>
+            <p class="small text-muted mb-0 px-2">Pengerjaan proyek digital nyata dengan asistensi penuh mentor profesional.</p>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="prog-step-num">03</div>
+            <h3 class="h6 fw-bold text-dark mt-3 mb-1">Evaluasi &amp; Laporan</h3>
+            <p class="small text-muted mb-0 px-2">Penyusunan laporan pertanggungjawaban serta sidang evaluasi internal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DOKUMENTASI AKTIVITAS & FASILITAS TERKAIT -->
+  <section class="prog-section prog-section-soft">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <h2 class="prog-sec-title mb-0">Dokumentasi Aktivitas &amp; Fasilitas Terkait</h2>
+        <a href="/galeri/" class="small fw-bold text-primary text-decoration-none">Lihat semua dokumentasi →</a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="prog-doc-card">
+            <div class="prog-doc-thumb">
+              <span class="prog-doc-badge">Kolaborasi Proyek</span>
+              <img src="/images/12.webp" alt="Kolaborasi Pengerjaan Proyek Industri" loading="lazy" />
+            </div>
+            <div class="prog-doc-body">
+              <h3 class="h6 fw-bold text-dark mb-1">Kolaborasi Pengerjaan Proyek Industri</h3>
+              <p class="small text-muted mb-0">Peserta dibimbing menyelesaikan proyek nyata sesuai dengan keahlian masing-masing secara kolaboratif.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="prog-doc-card">
+            <div class="prog-doc-thumb">
+              <span class="prog-doc-badge">Sertifikat &amp; Kelulusan</span>
+              <img src="/images/15.webp" alt="Penyerahan Sertifikat Kompetensi Siswa" loading="lazy" />
+            </div>
+            <div class="prog-doc-body">
+              <h3 class="h6 fw-bold text-dark mb-1">Penyerahan Sertifikat Kompetensi Siswa</h3>
+              <p class="small text-muted mb-0">Siswa yang menyelesaikan program PKL mendapatkan sertifikat resmi Saka sebagai bukti kompetensi kerja.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SUB-PROGRAM TERKAIT -->
+  <section class="prog-section bg-white">
+    <div class="container">
+      <h2 class="prog-sec-title mb-4">Sub-Program Terkait</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <a href="/program-pkl/alur-seleksi/" class="prog-sub-card">
+            <div class="prog-icon-sq mb-3"><i class="bi bi-signpost-split-fill"></i></div>
+            <h3 class="h6 fw-bold text-dark mb-1">Alur Seleksi &amp; Penerimaan</h3>
+            <p class="small text-muted mb-3">Tahapan pendaftaran mulai dari pengajuan berkas, tes kompetensi hingga pengumuman penerimaan.</p>
+            <span class="small fw-bold text-primary">Lihat Alur Seleksi →</span>
+          </a>
+        </div>
+        <div class="col-md-6">
+          <a href="/program-pkl/fasilitas/" class="prog-sub-card">
+            <div class="prog-icon-sq mb-3"><i class="bi bi-building-check"></i></div>
+            <h3 class="h6 fw-bold text-dark mb-1">Fasilitas &amp; Ruang Kerja</h3>
+            <p class="small text-muted mb-3">Berbagai fasilitas penunjang seperti coworking space, koneksi internet cepat, dan ruang diskusi.</p>
+            <span class="small fw-bold text-primary">Lihat Fasilitas →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PANDUAN & TOPIK TERKAIT -->
+  <section class="prog-section prog-section-soft">
+    <div class="container">
+      <h2 class="prog-sec-title mb-4">Panduan &amp; Topik Terkait</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <a href="/program-pkl/fasilitas/" class="prog-topic-pill">
+            <span>Fasilitas Pendukung Kegiatan PKL di Saka</span>
+            <i class="bi bi-arrow-right text-primary"></i>
+          </a>
+        </div>
+        <div class="col-md-6">
+          <a href="/program-pkl/alur-seleksi/" class="prog-topic-pill">
+            <span>Alur Seleksi &amp; Penerimaan Peserta PKL</span>
+            <i class="bi bi-arrow-right text-primary"></i>
+          </a>
+        </div>
+        <div class="col-md-6">
+          <a href="/cara-daftar/" class="prog-topic-pill">
+            <span>Cara Daftar &amp; Persyaratan Magang PKL</span>
+            <i class="bi bi-arrow-right text-primary"></i>
+          </a>
+        </div>
+        <div class="col-md-6">
+          <a href="/mitra/" class="prog-topic-pill">
+            <span>Daftar Instansi yang Bermitra untuk Program PKL</span>
+            <i class="bi bi-arrow-right text-primary"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PERTANYAAN SEPUTAR PROGRAM PKL -->
   {page.faqs && (
     <FAQList
       items={page.faqs}
@@ -193,5 +275,303 @@ const crumbs = [{ name: page.h1, path: page.path }];
     />
   )}
 
+  <!-- 10. CTA SECTION -->
   <CTASection />
+
+  <style>
+    .prog-hero {
+      position: relative;
+      padding: 4.5rem 0 2.5rem;
+      color: #ffffff;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .prog-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.32;
+    }
+    .prog-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(29, 78, 216, 0.72) 100%);
+    }
+    .prog-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+    }
+    .prog-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .prog-breadcrumb a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+    }
+    .prog-eyebrow-pill {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .prog-hero-title {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+    .prog-hero-subtitle {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 720px;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+    .prog-hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 0.85rem 1.15rem;
+    }
+    .prog-hl-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .prog-hl-item i {
+      color: #60a5fa;
+    }
+
+    .prog-status-wrap {
+      padding: 1.5rem 0 0.5rem;
+      background: #ffffff;
+    }
+    .prog-status-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 0.9rem 1.25rem;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .prog-section {
+      padding: 3rem 0;
+    }
+    .prog-section-soft {
+      background: #f8fafc;
+    }
+    .prog-sec-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+    .prog-sec-desc {
+      font-size: 0.94rem;
+      color: #64748b;
+      max-width: 760px;
+    }
+
+    .prog-curriculum-photo {
+      position: relative;
+      height: 100%;
+      min-height: 250px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    }
+    .prog-curriculum-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .prog-photo-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .prog-pillars-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1.4rem;
+      height: 100%;
+    }
+    .prog-pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .prog-pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+    }
+    .prog-icon-sq {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .prog-goal-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.4rem;
+      height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .prog-goal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .prog-stepper {
+      position: relative;
+      padding-top: 0.5rem;
+    }
+    .prog-step-line {
+      position: absolute;
+      top: 26px;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: #bfdbfe;
+      z-index: 1;
+    }
+    .prog-step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 6px #eff6ff;
+    }
+
+    .prog-doc-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 100%;
+    }
+    .prog-doc-thumb {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+    .prog-doc-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .prog-doc-badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+    }
+    .prog-doc-body {
+      padding: 1.25rem;
+    }
+
+    .prog-sub-card {
+      display: block;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      height: 100%;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .prog-sub-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.08);
+    }
+
+    .prog-topic-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.95rem 1.2rem;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .prog-topic-pill:hover {
+      border-color: #2563eb;
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 767.98px) {
+      .prog-hero-highlights {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .prog-step-line {
+        display: none;
+      }
+    }
+  </style>
 </BaseLayout>
