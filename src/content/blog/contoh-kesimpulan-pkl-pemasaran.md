@@ -25,7 +25,7 @@ faq:
     a: "Boleh sebagai referensi struktur dan bahasa. Namun, isi akhirnya harus disesuaikan dengan pengalaman PKL masing-masing siswa."
 ---
 
-Contoh kesimpulan laporan PKL pemasaran berisi rangkuman pengalaman kerja, keterampilan yang diperoleh, dan pemahaman siswa mengenai kegiatan pemasaran selama praktik kerja di [tempat PKL di Malang](/). Anda juga dapat melihat daftar [rekomendasi tempat PKL di Malang](/blog/rekomendasi-tempat-pkl-di-malang/) serta panduan [contoh jurnal harian PKL pemasaran](/blog/contoh-jurnal-harian-pkl-pemasaran/).
+Contoh kesimpulan laporan PKL pemasaran berisi rangkuman pengalaman kerja, keterampilan yang diperoleh, dan pemahaman siswa mengenai kegiatan pemasaran selama praktik kerja di [tempat PKL di Malang](/). Anda juga dapat melihat daftar [rekomendasi tempat PKL di Malang](/blog/rekomendasi-tempat-pkl-di-malang/) serta panduan [contoh laporan PKL pemasaran](/blog/contoh-laporan-pkl-pemasaran/).
 
 ## Ringkasan
 
@@ -70,4 +70,4 @@ Berdasarkan kegiatan PKL yang telah dilaksanakan, siswa memperoleh pemahaman men
 
 ## Kesimpulan
 
-Kesimpulan laporan PKL pemasaran merupakan rangkuman hasil pembelajaran selama siswa menjalani praktik kerja di [PKL di Saka](/) maupun perusahaan lainnya. Dengan penyusunan yang jelas dan mengacu pada [dokumen laporan PKL](/dokumen-pkl/laporan-pkl/), BAB V dapat menjadi penutup laporan yang informatif dan mudah dipahami.
+Kesimpulan laporan PKL pemasaran merupakan rangkuman hasil pembelajaran selama siswa menjalani praktik kerja di [PKL di Saka](/) maupun perusahaan lainnya. Untuk melengkapi bagian lainnya, baca juga [contoh BAB III laporan PKL pemasaran](/blog/contoh-bab-3-pkl-pemasaran/), [contoh jurnal harian PKL pemasaran](/blog/contoh-jurnal-harian-pkl-pemasaran/), dan panduan [dokumen laporan PKL](/dokumen-pkl/laporan-pkl/).
