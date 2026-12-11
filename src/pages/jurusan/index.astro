@@ -1,9 +1,841 @@
 ---
-import CategoryHub from '../../components/CategoryHub.astro';
-import { getPageByPath, getCategoryChildren } from '../../data/pklData';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQList from '../../components/FAQList.astro';
+import CTASection from '../../components/CTASection.astro';
+import { getPageByPath } from '../../data/pklData';
+import { faqNode } from '../../lib/schema';
 
 const page = getPageByPath('/jurusan/')!;
-const childrenPages = getCategoryChildren('jurusan');
+const crumbs = [{ name: 'Daftar Jurusan yang Diterima untuk Program PKL', path: page.path }];
+
+const jurusanList = [
+  {
+    href: '/jurusan/dkv/',
+    badge: 'DESAIN',
+    badgeClass: 'badge-desain',
+    category: 'desain',
+    title: 'Praktik Kerja Lapangan Jurusan DKV',
+    divisi: 'Divisi: Desain Grafis & Media',
+    desc: 'Fokus perancangan visual, konsep brand, desain media sosial, cetak digital, dan komunikasi visual.',
+    tags: ['Desain Visual', 'Branding', 'Proyek Nyata'],
+  },
+  {
+    href: '/jurusan/tkj/',
+    badge: 'TEKNOLOGI',
+    badgeClass: 'badge-tekno',
+    category: 'teknologi',
+    title: 'Praktik Kerja Lapangan Jurusan TKJ',
+    divisi: 'Divisi: Jaringan & IT',
+    desc: 'Instalasi jaringan, maintenance server, troubleshooting hardware, dan monitoring sistem.',
+    tags: ['Jaringan', 'Server', 'Proyek Nyata'],
+  },
+  {
+    href: '/jurusan/rpl/',
+    badge: 'TEKNOLOGI',
+    badgeClass: 'badge-tekno',
+    category: 'teknologi',
+    title: 'Praktik Kerja Lapangan Jurusan RPL di Malang',
+    divisi: 'Divisi: Web & App Dev',
+    desc: 'Bimbingan perancangan website, UI/UX, database, fullstack, dan deployment proyek.',
+    tags: ['Web Dev', 'UI/UX', 'Proyek Nyata'],
+  },
+  {
+    href: '/jurusan/bisnis-digital/',
+    badge: 'BISNIS',
+    badgeClass: 'badge-bisnis',
+    category: 'bisnis',
+    title: 'Praktik Kerja Lapangan Jurusan Bisnis Digital',
+    divisi: 'Divisi: Digital Marketing & E-Commerce',
+    desc: 'Teknik pemasaran online modern, pengelolaan e-commerce, dan analisis performa media digital.',
+    tags: ['E-Commerce', 'Analytics', 'Proyek Nyata'],
+  },
+  {
+    href: '/jurusan/pemasaran/',
+    badge: 'BISNIS',
+    badgeClass: 'badge-bisnis',
+    category: 'bisnis',
+    title: 'Praktik Kerja Lapangan Jurusan Pemasaran',
+    divisi: 'Divisi: Sales & Marketing',
+    desc: 'Menghubungkan teori pemasaran tradisional dengan digital marketing, riset pasar, copywriting, dan promosi.',
+    tags: ['Digital Ads', 'Copywriting', 'Proyek Nyata'],
+  },
+  {
+    href: '/jurusan/teknik-grafika/',
+    badge: 'GRAFIKA',
+    badgeClass: 'badge-grafika',
+    category: 'teknik',
+    title: 'Praktik Kerja Lapangan Jurusan Teknik Grafika',
+    divisi: 'Divisi: Packaging & Cetak',
+    desc: 'Mempelajari teknik pra-cetak, cetak digital, offset printing, dan finishing packaging.',
+    tags: ['Cetak Digital', 'Packaging', 'Proyek Nyata'],
+  },
+  {
+    href: '/jurusan/teknik-informatika/',
+    badge: 'TEKNOLOGI',
+    badgeClass: 'badge-tekno',
+    category: 'teknologi',
+    title: 'Program Magang Jurusan Teknik Informatika',
+    divisi: 'Divisi: Software Engineering',
+    desc: 'Pengembangan aplikasi web/mobile, manajemen basis data, dan jaringan untuk mahasiswa.',
+    tags: ['Software', 'Database', 'Proyek Nyata'],
+  },
+  {
+    href: '/jurusan/manajemen/',
+    badge: 'BISNIS',
+    badgeClass: 'badge-bisnis',
+    category: 'manajemen',
+    title: 'Praktik Kerja Lapangan Jurusan Manajemen',
+    divisi: 'Divisi: Administrasi & Operasional',
+    desc: 'Manajemen operasional, administrasi perkantoran, pengelolaan dokumen, dan pengarsipan digital.',
+    tags: ['Admin', 'Operasional', 'Proyek Nyata'],
+  },
+  {
+    href: '/jurusan/informatika/',
+    badge: 'TEKNOLOGI',
+    badgeClass: 'badge-tekno',
+    category: 'teknologi',
+    title: 'Praktik Kerja Lapangan Jurusan Informatika',
+    divisi: 'Divisi: IT & Sistem Web',
+    desc: 'Konsentrasi rekayasa perangkat lunak, sistem jaringan, dan pengelolaan website untuk kesiapan industri teknologi.',
+    tags: ['Web System', 'Dev', 'Proyek Nyata'],
+  },
+];
+
+const faqs = [
+  {
+    q: 'Apakah jurusan di luar daftar ini tetap bisa mendaftar?',
+    a: 'Bisa. Selama memiliki minat belajar di bidang digital marketing, desain, website, konten, atau administrasi bisnis, peserta dari jurusan terkait tetap dapat mendaftar dan akan diarahkan ke divisi yang sesuai.',
+  },
+  {
+    q: 'Apakah kurikulum industri untuk jurusan selaras dengan sekolah?',
+    a: 'Ya. Setiap penugasan proyek disusun agar selaras dengan Capaian Pembelajaran (CP) SMK maupun program magang kampus sehingga mudah dituangkan ke dalam jurnal harian dan laporan akhir PKL.',
+  },
+  {
+    q: 'Software dan peralatan apa yang digunakan selama PKL di bidang ini?',
+    a: 'Peserta menggunakan tools industri sesuai divisinya, seperti Figma, Adobe/Corel, VS Code, Astro/WordPress, Google Search Console, serta perangkat dokumentasi konten yang tersedia di kantor.',
+  },
+];
 ---
 
-<CategoryHub page={page} childrenPages={childrenPages} />
+<BaseLayout
+  title={page.title}
+  description={page.metaDescription}
+  path={page.path}
+  crumbs={crumbs}
+  schema={[faqNode(page.path, faqs)]}
+>
+  <!-- 1. HERO BANNER -->
+  <section class="jur-hero">
+    <div class="jur-hero-bg" style="background-image: url('/images/blog/tujuan-pkl-bisnis-digital.webp');"></div>
+    <div class="jur-hero-overlay"></div>
+    <div class="container jur-container jur-hero-inner">
+      <nav aria-label="Breadcrumb" class="jur-breadcrumb mb-3">
+        <a href="/">Beranda</a>
+        <span>›</span>
+        <span>Daftar Jurusan yang Diterima untuk Program PKL</span>
+      </nav>
+      <span class="jur-eyebrow">JURUSAN</span>
+      <h1 class="jur-hero-title">Daftar Jurusan yang Diterima untuk Program PKL</h1>
+      <p class="jur-hero-sub">
+        Program PKL di Saka menerima siswa dan mahasiswa dari berbagai latar belakang kompetensi. Setiap jurusan diarahkan ke divisi yang sesuai guna memastikan pembelajaran relevan dengan dunia kerja.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. STATUS VERIFIKASI -->
+  <section class="jur-top-wrap">
+    <div class="container jur-container">
+      <div class="jur-verify-box">
+        <i class="bi bi-check-circle-fill text-success"></i>
+        <div>
+          <div class="fw-bold text-dark small">Status Verifikasi • Panduan Faktual</div>
+          <div class="text-muted small">Setiap informasi dan materi kurikulum di halaman ini telah diverifikasi berdasarkan standar Tim Pendidikan PKL Saka.</div>
+        </div>
+      </div>
+
+      <!-- 3. KESESUAIAN JURUSAN DENGAN DUDI -->
+      <div class="jur-match-box">
+        <div class="jur-match-left">
+          <div class="jur-match-eyebrow">PEMBELAJARAN NYATA • PENGEMBANGAN SKILL • LINK &amp; MATCH DENGAN INDUSTRI</div>
+          <h2 class="jur-match-title">Kesesuaian Jurusan dengan Dunia Usaha &amp; Industri</h2>
+          <p class="jur-match-desc">
+            Kami menyesuaikan kurikulum dan program industri dengan Capaian Pembelajaran (CP) SMK maupun Mahasiswa di Malang, membantu mempercepat kesiapan kerja.
+          </p>
+          <ul class="jur-match-list">
+            <li>
+              <span class="jur-list-ic"><i class="bi bi-briefcase-fill"></i></span>
+              <div>
+                <strong>Relevansi Praktik</strong> <span class="jur-pill-mini">Standar Industri</span>
+                <p>Pengajaran berbasis kerja nyata sesuai kebutuhan industri dan standar pasar.</p>
+              </div>
+            </li>
+            <li>
+              <span class="jur-list-ic"><i class="bi bi-people-fill"></i></span>
+              <div>
+                <strong>Bimbingan Praktisi</strong> <span class="jur-pill-mini">Mentor Praktisi</span>
+                <p>Arahan langsung dari mentor dan instruktur profesional Saka.</p>
+              </div>
+            </li>
+            <li>
+              <span class="jur-list-ic"><i class="bi bi-award-fill"></i></span>
+              <div>
+                <strong>Portofolio Otentik</strong> <span class="jur-pill-mini">Hasil Nyata</span>
+                <p>Hasil karya nyata dapat dijadikan portofolio profesional siswa.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="jur-match-right">
+          <div class="jur-mini-card">
+            <div class="jur-mini-img">
+              <span class="jur-mini-badge">Desain &amp; Kreatif</span>
+              <img src="/images/blog/kolaborasi-kreatif-siswa-dkv.webp" alt="Praktik Desain Visual peserta PKL" loading="lazy" />
+            </div>
+            <div class="jur-mini-body">
+              <h3>Praktik Desain Visual</h3>
+              <p>Penerapan konsep desain, branding, dan media sosial industri.</p>
+            </div>
+          </div>
+
+          <div class="jur-mini-card">
+            <div class="jur-mini-img">
+              <span class="jur-mini-badge">Web Development</span>
+              <img src="/images/blog/tempat-pkl-jurusan-rpl-fasilitas.webp" alt="Pengembangan Web Modern peserta PKL" loading="lazy" />
+            </div>
+            <div class="jur-mini-body">
+              <h3>Pengembangan Web Modern</h3>
+              <p>Praktik coding frontend &amp; backend sesuai standar dev modern.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 4-COLUMN SUMMARY STRIP -->
+      <div class="jur-summary-strip">
+        <div class="jur-sum-item">
+          <span class="jur-sum-ic"><i class="bi bi-briefcase-fill"></i></span>
+          <div>
+            <small>CAKUPAN TERKAIT</small>
+            <strong>9 Rumpun Materi</strong>
+          </div>
+        </div>
+        <div class="jur-sum-item">
+          <span class="jur-sum-ic"><i class="bi bi-laptop"></i></span>
+          <div>
+            <small>METODE PRAKTIK</small>
+            <strong>100% Proyek Nyata</strong>
+          </div>
+        </div>
+        <div class="jur-sum-item">
+          <span class="jur-sum-ic"><i class="bi bi-people-fill"></i></span>
+          <div>
+            <small>PENDAMPINGAN</small>
+            <strong>Mentor Praktisi</strong>
+          </div>
+        </div>
+        <div class="jur-sum-item">
+          <span class="jur-sum-ic"><i class="bi bi-award-fill"></i></span>
+          <div>
+            <small>HASIL AKHIR</small>
+            <strong>Nilai &amp; Sertifikat</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DAFTAR LENGKAP SUB-HALAMAN JURUSAN -->
+  <section class="jur-section">
+    <div class="container jur-container">
+      <h2 class="jur-sec-title">Daftar Lengkap Sub-Halaman Jurusan</h2>
+      <p class="jur-sec-desc">Pilih salah satu topik di bawah untuk melihat rincian panduan, kurikulum, tugas, dan materi pembelajaran.</p>
+
+      <!-- SEARCH & FILTER -->
+      <div class="jur-search-wrap">
+        <div class="jur-search-input-box">
+          <i class="bi bi-search"></i>
+          <input
+            type="text"
+            id="jurSearchInput"
+            placeholder="Cari rumpun, kompetensi, atau nama jurusan..."
+            aria-label="Cari jurusan"
+          />
+        </div>
+      </div>
+
+      <div class="jur-filter-pills" id="jurFilterPills">
+        <button type="button" class="jur-pill active" data-filter="all">Semua Jurusan</button>
+        <button type="button" class="jur-pill" data-filter="teknologi">Teknologi &amp; IT</button>
+        <button type="button" class="jur-pill" data-filter="desain">Desain &amp; Kreatif</button>
+        <button type="button" class="jur-pill" data-filter="bisnis">Bisnis &amp; Pemasaran</button>
+        <button type="button" class="jur-pill" data-filter="teknik">Teknik &amp; Industri</button>
+        <button type="button" class="jur-pill" data-filter="manajemen">Manajemen</button>
+      </div>
+
+      <div class="jur-count-bar" id="jurCountBar">
+        Menampilkan <strong>9</strong> Program Jurusan
+      </div>
+
+      <!-- 3x3 GRID -->
+      <div class="jur-grid-3" id="jurCardGrid">
+        {jurusanList.map((item) => (
+          <article
+            class="jur-card"
+            data-category={item.category}
+            data-search={`${item.title} ${item.divisi} ${item.desc} ${item.tags.join(' ')}`.toLowerCase()}
+          >
+            <div class="jur-card-top">
+              <span class={`jur-cat-badge ${item.badgeClass}`}>{item.badge}</span>
+              <span class="jur-factual-badge">Panduan Faktual</span>
+            </div>
+            <h3 class="jur-card-title">{item.title}</h3>
+            <div class="jur-card-divisi">{item.divisi}</div>
+            <p class="jur-card-desc">{item.desc}</p>
+            <div class="jur-card-tags">
+              {item.tags.map((tag) => (
+                <span class="jur-tag">{tag}</span>
+              ))}
+            </div>
+            <a href={item.href} class="jur-card-btn">
+              Lihat Panduan Program <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <div id="jurEmptyState" class="jur-empty d-none">
+        Tidak ditemukan jurusan yang cocok dengan pencarian Anda. Coba kata kunci lain atau pilih <strong>Semua Jurusan</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <FAQList items={faqs} id="faq-jurusan" title="Tanya Jawab Seputar Jurusan" />
+
+  <!-- 7. CTA -->
+  <CTASection />
+
+  <script>
+    const input = document.getElementById('jurSearchInput') as HTMLInputElement | null;
+    const pills = document.querySelectorAll<HTMLButtonElement>('#jurFilterPills .jur-pill');
+    const cards = document.querySelectorAll<HTMLElement>('#jurCardGrid .jur-card');
+    const countBar = document.getElementById('jurCountBar');
+    const emptyState = document.getElementById('jurEmptyState');
+
+    let activeFilter = 'all';
+
+    function applyFilter() {
+      const q = (input?.value || '').trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const cat = card.dataset.category || '';
+        const text = card.dataset.search || '';
+        const matchCat = activeFilter === 'all' || cat === activeFilter;
+        const matchText = !q || text.includes(q);
+        const show = matchCat && matchText;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+
+      if (countBar) {
+        countBar.innerHTML = `Menampilkan <strong>${visible}</strong> Program Jurusan`;
+      }
+      if (emptyState) {
+        emptyState.classList.toggle('d-none', visible > 0);
+      }
+    }
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter || 'all';
+        applyFilter();
+      });
+    });
+
+    input?.addEventListener('input', applyFilter);
+  </script>
+
+  <style>
+    .jur-container {
+      max-width: 1120px;
+    }
+
+    /* HERO */
+    .jur-hero {
+      position: relative;
+      background: #111827;
+      color: #ffffff;
+      padding: 3.25rem 0;
+      overflow: hidden;
+    }
+    .jur-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.85;
+    }
+    .jur-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 15, 18, 0.8) 0%, rgba(15, 15, 18, 0.55) 55%, rgba(15, 15, 18, 0.25) 100%);
+    }
+    .jur-hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .jur-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .jur-breadcrumb a {
+      color: rgba(255, 255, 255, 0.94);
+      text-decoration: none;
+    }
+    .jur-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .jur-eyebrow {
+      display: inline-block;
+      background: #0d9488;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .jur-hero-title {
+      font-size: clamp(1.9rem, 3.3vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 640px;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+    .jur-hero-sub {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 620px;
+      margin-bottom: 0;
+    }
+
+    /* TOP WRAP */
+    .jur-top-wrap {
+      background: #ffffff;
+      padding: 1.75rem 0 1.25rem;
+    }
+    .jur-verify-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+      border-radius: 10px;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* MATCH BOX */
+    .jur-match-box {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      align-items: center;
+    }
+    .jur-match-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #2563eb;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+    .jur-match-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.55rem;
+    }
+    .jur-match-desc {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+    .jur-match-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .jur-match-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .jur-list-ic {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .jur-match-list strong {
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+    .jur-pill-mini {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      margin-left: 0.35rem;
+    }
+    .jur-match-list p {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin: 0.15rem 0 0;
+      line-height: 1.5;
+    }
+
+    .jur-match-right {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+    .jur-mini-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .jur-mini-img {
+      position: relative;
+      height: 140px;
+      overflow: hidden;
+    }
+    .jur-mini-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .jur-mini-badge {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.55rem;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .jur-mini-body {
+      padding: 0.85rem;
+    }
+    .jur-mini-body h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.3rem;
+    }
+    .jur-mini-body p {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* SUMMARY STRIP */
+    .jur-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    .jur-sum-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .jur-sum-ic {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .jur-sum-item small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.04em;
+    }
+    .jur-sum-item strong {
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+
+    /* LIST SECTION */
+    .jur-section {
+      padding: 2.25rem 0 3rem;
+      background: #f8fafc;
+    }
+    .jur-sec-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.35rem;
+    }
+    .jur-sec-desc {
+      font-size: 0.94rem;
+      color: #64748b;
+      margin-bottom: 1.25rem;
+    }
+
+    /* SEARCH & PILLS */
+    .jur-search-wrap {
+      margin-bottom: 1rem;
+    }
+    .jur-search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0 1rem;
+    }
+    .jur-search-input-box i {
+      color: #94a3b8;
+      margin-right: 0.65rem;
+    }
+    .jur-search-input-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 0.72rem 0;
+      font-size: 0.93rem;
+      background: transparent;
+      color: #0f172a;
+    }
+    .jur-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .jur-pill {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .jur-pill:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+    .jur-pill.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .jur-count-bar {
+      font-size: 0.86rem;
+      color: #64748b;
+      margin-bottom: 1.15rem;
+    }
+
+    /* 3x3 CARDS */
+    .jur-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .jur-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .jur-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+    }
+    .jur-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .jur-cat-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+    .badge-desain { background: #ede9fe; color: #6d28d9; }
+    .badge-tekno { background: #dbeafe; color: #1d4ed8; }
+    .badge-bisnis { background: #fef3c7; color: #b45309; }
+    .badge-grafika { background: #fce7f3; color: #be185d; }
+    .jur-factual-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #0d9488;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+    .jur-card-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+      margin-bottom: 0.35rem;
+    }
+    .jur-card-divisi {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #2563eb;
+      margin-bottom: 0.55rem;
+    }
+    .jur-card-desc {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #475569;
+      margin-bottom: 0.9rem;
+      flex-grow: 1;
+    }
+    .jur-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .jur-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .jur-card-btn {
+      display: block;
+      text-align: center;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .jur-card-btn:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .jur-empty {
+      text-align: center;
+      padding: 2rem;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      color: #64748b;
+      margin-top: 1rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 991.98px) {
+      .jur-match-box {
+        grid-template-columns: 1fr;
+      }
+      .jur-summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .jur-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 767.98px) {
+      .jur-hero {
+        padding: 2.4rem 0;
+      }
+      .jur-match-right {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 0.85rem;
+        padding-bottom: 0.5rem;
+      }
+      .jur-match-right > * {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+      }
+      .jur-filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.4rem;
+      }
+      .jur-pill {
+        white-space: nowrap;
+      }
+      .jur-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</BaseLayout>
