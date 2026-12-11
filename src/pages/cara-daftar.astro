@@ -1,16 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import StatusNotice from '../components/StatusNotice.astro';
 import FAQList from '../components/FAQList.astro';
 import CTASection from '../components/CTASection.astro';
-import RelatedLinks from '../components/RelatedLinks.astro';
 import { getPageByPath } from '../data/pklData';
 import { faqNode } from '../lib/schema';
-import { waLink } from '../data/site';
+import { SITE, waLink, mapsLink } from '../data/site';
 
 const page = getPageByPath('/cara-daftar/')!;
-const crumbs = [{ name: page.h1, path: page.path }];
+const crumbs = [
+  { name: 'Program PKL', path: '/program-pkl/' },
+  { name: 'Cara Daftar', path: page.path },
+];
+
+const waTemplate = `Halo Admin PKL di Saka Malang,\nSaya ingin mendaftar program PKL/Magang:\n- Nama: \n- Asal Sekolah/Kampus: \n- Jurusan: \n- Jumlah Peserta: \n- Rencana Periode PKL: \nMohon info jadwal interview. Terima kasih.`;
+
+const faqs = [
+  {
+    q: 'Apakah pendaftaran PKL di Saka dipungut biaya?',
+    a: 'Tidak. Pendaftaran hingga pelaksanaan PKL di Saka Malang 100% gratis tanpa biaya apa pun.',
+  },
+  {
+    q: 'Apa saja syarat utama untuk mendaftar PKL di Saka?',
+    a: 'Cukup menyiapkan Surat Pengantar Sekolah / Kampus dan datang untuk interview santai, disarankan membawa laptop pribadi, serta portofolio (opsional).',
+  },
+  {
+    q: 'Kapan sebaiknya mengajukan pendaftaran PKL?',
+    a: 'Sebaiknya 1 hingga 2 bulan sebelum periode PKL dimulai agar penjadwalan divisi dan penerbitan surat balasan resmi berjalan lancar.',
+  },
+  {
+    q: 'Apakah siswa luar Kota Malang boleh mendaftar?',
+    a: 'Boleh. Banyak peserta PKL di Saka berasal dari berbagai kota di Jawa Timur dan sekitarnya.',
+  },
+];
 ---
 
 <BaseLayout
@@ -18,339 +39,532 @@ const crumbs = [{ name: page.h1, path: page.path }];
   description={page.metaDescription}
   path={page.path}
   crumbs={crumbs}
-  schema={page.faqs ? [faqNode(page.path, page.faqs)] : []}
+  schema={[faqNode(page.path, faqs)]}
 >
-  <PageHero
-    eyebrow={page.groupName}
-    title={page.h1}
-    lead={page.summary}
-    crumbs={crumbs}
-    bgImage="/images/9.webp"
-  />
+  <!-- 1. HERO BANNER -->
+  <section class="daf-hero">
+    <div class="daf-hero-bg" style="background-image: url('/images/blog/laporan-pkl-bisnis-digital.webp');"></div>
+    <div class="daf-hero-overlay"></div>
+    <div class="container daf-container daf-hero-inner">
+      <nav aria-label="Breadcrumb" class="daf-breadcrumb mb-3">
+        <a href="/">Beranda</a>
+        <span>›</span>
+        <a href="/program-pkl/">Program PKL</a>
+        <span>›</span>
+        <span>Cara Daftar</span>
+      </nav>
+      <span class="daf-eyebrow">CARA DAFTAR PKL &amp; MAGANG</span>
+      <h1 class="daf-hero-title">Cara Daftar &amp; Persyaratan Magang PKL di Saka</h1>
+      <p class="daf-hero-sub">
+        Panduan lengkap pendaftaran PKL bagi siswa SMK dan mahasiswa di Kota Malang. Proses cepat, tanpa tes rumit, cukup surat pengantar sekolah/kampus dan datang untuk interview.
+      </p>
+      <div class="daf-hero-actions">
+        <a href={waLink(waTemplate)} target="_blank" rel="noopener noreferrer" class="btn btn-primary daf-btn-primary">
+          Daftar via WhatsApp <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+        <a href="/program-pkl/alur-seleksi/" class="btn btn-light daf-btn-light">
+          Lihat Alur Seleksi
+        </a>
+      </div>
+    </div>
+  </section>
 
-  <section class="content-section">
-    <div class="container">
-      <div class="row g-4 g-xl-5">
-        <div class="col-lg-8">
-          <StatusNotice
-            status={page.status}
-            targetDate={page.targetDate}
-            note="Pendaftaran gratis dan tidak dipungut biaya apapun. Hindari pihak-pihak yang meminta pungutan di luar prosedur resmi."
-          />
-
-          <article class="article-content">
-            <div class="article-summary-box">
-              <div class="article-summary-title">
-                <i class="bi bi-info-circle-fill me-1"></i>Ringkasan Prosedur Pendaftaran
-              </div>
-              <p class="article-summary-text">{page.summary}</p>
-            </div>
-
-            <!-- Feature Box Prosedur Pendaftaran -->
-            <div class="article-feature-box">
-              <div class="row g-3 align-items-center">
-                <div class="col-md-5">
-                  <div class="article-feature-img-wrap">
-                    <img
-                      src="/images/24.webp"
-                      alt="Siswa SMK menyerahkan berkas surat pengantar pendaftaran PKL kepada mentor Saka"
-                      loading="lazy"
-                      width="480"
-                      height="300"
-                    />
-                    <span class="article-feature-badge">
-                      <i class="bi bi-check2-all me-1"></i>Gratis 100%
-                    </span>
-                  </div>
-                </div>
-                <div class="col-md-7">
-                  <h3 class="h6 fw-bold text-primary mb-2">Tertib Administrasi & Transparan</h3>
-                  <p class="small text-muted mb-2">
-                    Seluruh proses penerimaan tidak dipungut biaya apapun. Pastikan berkas pengantar dari sekolah dipersiapkan secara resmi.
-                  </p>
-                  <div class="competency-item">
-                    <i class="bi bi-check-circle-fill"></i>
-                    <span><strong>Surat Pengantar Sekolah:</strong> Dokumen wajib bertanda tangan kepala sekolah/BKK.</span>
-                  </div>
-                  <div class="competency-item mb-0">
-                    <i class="bi bi-check-circle-fill"></i>
-                    <span><strong>Konfirmasi Resmi:</strong> Surat balasan dikirimkan dalam 2-4 hari kerja.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="article-body">
-              {page.sections.map((sec, idx) => (
-                <div id={`sec-${idx}`} class="mb-4 scroll-mt-header">
-                  <h2>{sec.heading}</h2>
-                  <div style="white-space: pre-line;">{sec.content}</div>
-                  {sec.bullets && (
-                    <ul class="mt-3">
-                      {sec.bullets.map((b) => (
-                        <li>{b}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-
-              <!-- Dokumentasi Foto Alur Penerimaan (Foto 3 & 4) -->
-              <div class="my-4 p-3 p-md-4 rounded-4 bg-light border">
-                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
-                  <div>
-                    <h3 class="h6 fw-bold text-dark mb-0">
-                      <i class="bi bi-camera-fill text-primary me-2"></i>Dokumentasi Alur Penerimaan & Suasana Onboarding
-                    </h3>
-                    <p class="small text-muted mb-0">Tahapan verifikasi berkas dan pengenalan ruang kerja di studio Saka.</p>
-                  </div>
-                  <span class="badge bg-white text-primary border shadow-xs">
-                    <i class="bi bi-images me-1"></i>Dokumentasi Nyata
-                  </span>
-                </div>
-
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <div class="bg-white rounded-3 overflow-hidden border shadow-xs h-100 d-flex flex-column">
-                      <div class="position-relative">
-                        <img
-                          src="/images/3.webp"
-                          alt="Verifikasi berkas surat pengantar dan wawancara pengenalan kompetensi di Saka"
-                          loading="lazy"
-                          class="w-100 object-fit-cover"
-                          style="height: 195px;"
-                        />
-                        <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-2">
-                          <i class="bi bi-check-circle me-1"></i>Verifikasi Berkas
-                        </span>
-                      </div>
-                      <div class="p-3 d-flex flex-column flex-grow-1">
-                        <div class="fw-bold small text-dark mb-1">Verifikasi Berkas & Wawancara Minat</div>
-                        <p class="small text-muted mb-0">Pemeriksaan legalitas surat pengantar sekolah dan diskusi ringan mengenai divisi minat serta ekspektasi belajar peserta.</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <div class="bg-white rounded-3 overflow-hidden border shadow-xs h-100 d-flex flex-column">
-                      <div class="position-relative">
-                        <img
-                          src="/images/22.webp"
-                          alt="Penyambutan dan orientasi ruang kerja peserta magang di Saka"
-                          loading="lazy"
-                          class="w-100 object-fit-cover"
-                          style="height: 195px;"
-                        />
-                        <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-2">
-                          <i class="bi bi-door-open me-1"></i>Hari Pertama
-                        </span>
-                      </div>
-                      <div class="p-3 d-flex flex-column flex-grow-1">
-                        <div class="fw-bold small text-dark mb-1">Hari Pertama & Pengenalan Mentor</div>
-                        <p class="small text-muted mb-0">Peserta yang diterima disambut hangat, diperkenalkan ke rekan satu tim, dan langsung mendapatkan penjelasan deskripsi proyek awal.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Checklist Kesiapan Hari Pertama Masuk PKL -->
-              <div class="my-4 p-3 p-md-4 rounded-4 bg-white border shadow-xs">
-                <h3 class="h6 fw-bold text-dark mb-2">
-                  <i class="bi bi-card-checklist text-primary me-2"></i>Checklist Masuk Kerja Hari Pertama
-                </h3>
-                <p class="small text-muted mb-3">Hal-hal yang perlu disiapkan peserta saat hadir di hari pertama magang:</p>
-                <div class="row g-2">
-                  <div class="col-sm-6">
-                    <div class="p-2.5 bg-light rounded-3 border h-100">
-                      <div class="fw-bold small text-dark">1. Pakaian & Kerapian</div>
-                      <div class="small text-muted" style="font-size: 0.8rem;">Seragam kejuruan sekolah / kemeja berkerah rapi, celana kain/gelap, dan sepatu tertutup.</div>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="p-2.5 bg-light rounded-3 border h-100">
-                      <div class="fw-bold small text-dark">2. Berkas Fisik Cetak</div>
-                      <div class="small text-muted" style="font-size: 0.8rem;">Membawa 1 rangkap fisik surat pengantar bertanda tangan basah dan buku jurnal/logbook sekolah.</div>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="p-2.5 bg-light rounded-3 border h-100">
-                      <div class="fw-bold small text-dark">3. Perangkat Pendukung</div>
-                      <div class="small text-muted" style="font-size: 0.8rem;">Laptop pribadi (disarankan untuk divisi RPL, DKV & Digital Marketing) beserta charger dan mouse.</div>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="p-2.5 bg-light rounded-3 border h-100">
-                      <div class="fw-bold small text-dark">4. Waktu Kehadiran</div>
-                      <div class="small text-muted" style="font-size: 0.8rem;">Hadir 15 menit sebelum pukul 08.00 WIB untuk absensi kedatangan dan briefing pagi bersama mentor.</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <h2 class="mt-4 mb-3">Tautan Berkas Pendukung</h2>
-              <div class="row g-3">
-                <div class="col-md-4">
-                  <a href="/dokumen-pkl/surat-pengantar/" class="p-3 border rounded text-decoration-none d-block bg-white hover-shadow">
-                    <div class="fw-bold text-primary"><i class="bi bi-file-earmark-check me-1"></i>Surat Pengantar</div>
-                    <div class="small text-muted">Format resmi dari pihak sekolah/BKK.</div>
-                  </a>
-                </div>
-                <div class="col-md-4">
-                  <a href="/dokumen-pkl/cv-magang/" class="p-3 border rounded text-decoration-none d-block bg-white hover-shadow">
-                    <div class="fw-bold text-primary"><i class="bi bi-person-badge me-1"></i>Format CV Magang</div>
-                    <div class="small text-muted">Contoh CV 1 halaman untuk pemula.</div>
-                  </a>
-                </div>
-                <div class="col-md-4">
-                  <a href="/dokumen-pkl/portofolio-dkv/" class="p-3 border rounded text-decoration-none d-block bg-white hover-shadow">
-                    <div class="fw-bold text-primary"><i class="bi bi-collection me-1"></i>Portofolio Desain</div>
-                    <div class="small text-muted">Khusus pendaftar DKV & Multimedia.</div>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Panduan & Artikel Pendukung Terkait -->
-              <div class="mt-5 p-3 p-md-4 rounded-4 bg-light border">
-                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
-                  <div>
-                    <h3 class="h6 fw-bold text-dark mb-0">
-                      <i class="bi bi-journal-richtext text-primary me-2"></i>Panduan & Tips Pendaftaran Terkait
-                    </h3>
-                    <p class="small text-muted mb-0">Edukasi komprehensif seputar tips mencari tempat PKL, panduan per jurusan, dan strategi seleksi.</p>
-                  </div>
-                  <a href="/blog/" class="btn btn-sm btn-outline-primary rounded-pill px-3">
-                    Lihat Semua Blog
-                  </a>
-                </div>
-
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <a href="/blog/cara-mencari-tempat-pkl-smk-malang/" class="p-3 bg-white rounded-3 border d-block text-decoration-none hover-shadow h-100">
-                      <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-0.5 mb-2 small" style="font-size: 0.72rem;">Panduan Lengkap</span>
-                      <div class="fw-bold small text-dark mb-1">Cara Mencari Tempat PKL untuk Siswa SMK di Malang</div>
-                      <p class="small text-muted mb-0" style="font-size: 0.8rem;">Tahapan pencarian, dokumen yang dibutuhkan, etika menghubungi narahubung resmi, dan contoh pesan.</p>
-                    </a>
-                  </div>
-                  <div class="col-md-6">
-                    <a href="/blog/tempat-pkl-di-malang/" class="p-3 bg-white rounded-3 border d-block text-decoration-none hover-shadow h-100">
-                      <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-0.5 mb-2 small" style="font-size: 0.72rem;">Rekomendasi Vokasi</span>
-                      <div class="fw-bold small text-dark mb-1">Tempat PKL di Malang untuk Siswa SMK dan Mahasiswa</div>
-                      <p class="small text-muted mb-0" style="font-size: 0.8rem;">Panduan memilih tempat magang terpercaya, pertimbangan lokasi, kesesuaian kurikulum, dan fasilitas kerja.</p>
-                    </a>
-                  </div>
-                  <div class="col-md-6">
-                    <a href="/blog/tempat-pkl-rpl-tkj-malang/" class="p-3 bg-white rounded-3 border d-block text-decoration-none hover-shadow h-100">
-                      <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-0.5 mb-2 small" style="font-size: 0.72rem;">Jurusan IT & Tech</span>
-                      <div class="fw-bold small text-dark mb-1">Tempat PKL Jurusan RPL dan TKJ di Malang</div>
-                      <p class="small text-muted mb-0" style="font-size: 0.8rem;">Spesifikasi penugasan web programming, database, jaringan LAN, dan persiapan portofolio teknis.</p>
-                    </a>
-                  </div>
-                  <div class="col-md-6">
-                    <a href="/blog/pkl-digital-marketing-desain-grafis-malang/" class="p-3 bg-white rounded-3 border d-block text-decoration-none hover-shadow h-100">
-                      <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-0.5 mb-2 small" style="font-size: 0.72rem;">Kreatif & Bisnis</span>
-                      <div class="fw-bold small text-dark mb-1">PKL Digital Marketing & Desain Grafis di Malang</div>
-                      <p class="small text-muted mb-0" style="font-size: 0.8rem;">Persiapan portofolio visual, riset SEO, copywriting konten, dan strategi pendaftaran divisi kreatif.</p>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <RelatedLinks urls={page.relatedUrls} />
-          </article>
+  <!-- 2. 4 KARTU HIGHLIGHT -->
+  <section class="daf-stats-wrap">
+    <div class="container daf-container">
+      <div class="daf-stats-grid">
+        <div class="daf-stat-card">
+          <div class="daf-stat-num">100% Gratis</div>
+          <div class="daf-stat-desc">Tanpa biaya pendaftaran</div>
         </div>
-
-        <!-- Sidebar Cara Daftar -->
-        <div class="col-lg-4">
-          <aside class="detail-sidebar">
-            <div class="sidebar-widget sidebar-cta-card">
-              <div class="d-inline-flex align-items-center gap-1.5 badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1 mb-2 font-monospace" style="font-size: 0.72rem;">
-                <i class="bi bi-send-fill text-primary"></i>
-                <span>Jalur Pengajuan Cepat</span>
-              </div>
-              <h3 class="h6 fw-bold text-dark mb-2">Kirim Berkas Pendaftaran</h3>
-              <p class="small text-muted mb-3" style="font-size: 0.85rem; line-height: 1.5;">
-                Sudah mengantongi surat rekomendasi sekolah? Langsung konfirmasi jadwal dan divisi Anda melalui WhatsApp resmi.
-              </p>
-              <a
-                href={waLink('Halo Admin PKL di Saka, saya ingin konsultasi pendaftaran magang.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary w-100 rounded-pill py-2 fw-semibold d-inline-flex align-items-center justify-content-center gap-2 shadow-sm"
-              >
-                <i class="bi bi-whatsapp"></i>
-                <span>Kirim via WhatsApp</span>
-              </a>
-              <div class="d-flex align-items-center justify-content-center gap-2 mt-2 text-muted" style="font-size: 0.74rem;">
-                <i class="bi bi-shield-check text-success"></i>
-                <span>Verifikasi Berkas Resmi & Bebas Biaya</span>
-              </div>
-            </div>
-
-            <div class="sidebar-widget">
-              <div class="sidebar-widget-title">
-                <i class="bi bi-check2-square text-primary"></i>
-                <span>Checklist Berkas Wajib</span>
-              </div>
-              <ul class="sidebar-toc-list">
-                <li class="sidebar-toc-link">
-                  <i class="bi bi-check-circle-fill text-success flex-shrink-0 mt-1"></i>
-                  <span>Surat Pengantar / Permohonan resmi dari Sekolah atau Kampus</span>
-                </li>
-                <li class="sidebar-toc-link">
-                  <i class="bi bi-check-circle-fill text-success flex-shrink-0 mt-1"></i>
-                  <span>Curriculum Vitae (CV) ringkas 1 halaman</span>
-                </li>
-                <li class="sidebar-toc-link">
-                  <i class="bi bi-check-circle-fill text-success flex-shrink-0 mt-1"></i>
-                  <span>Portofolio karya desain/proyek (khusus DKV/RPL)</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="sidebar-widget">
-              <div class="sidebar-widget-title">
-                <i class="bi bi-hourglass-split text-warning"></i>
-                <span>Tahapan Seleksi Cepat</span>
-              </div>
-              <div class="sidebar-facts-list">
-                <div class="sidebar-fact-item">
-                  <span class="fact-label">1. Kirim Berkas:</span>
-                  <span class="fact-val">Email / WA Resmi</span>
-                </div>
-                <div class="sidebar-fact-item">
-                  <span class="fact-label">2. Wawancara:</span>
-                  <span class="fact-val">Online / Tatap Muka</span>
-                </div>
-                <div class="sidebar-fact-item">
-                  <span class="fact-label">3. Surat Balasan:</span>
-                  <span class="fact-val text-primary">2 – 4 Hari Kerja</span>
-                </div>
-                <div class="sidebar-fact-item">
-                  <span class="fact-label">4. Orientasi:</span>
-                  <span class="fact-val">Hari Pertama PKL</span>
-                </div>
-              </div>
-            </div>
-          </aside>
+        <div class="daf-stat-card">
+          <div class="daf-stat-num">Tanpa Tes Rumit</div>
+          <div class="daf-stat-desc">Cukup interview santai</div>
+        </div>
+        <div class="daf-stat-card">
+          <div class="daf-stat-num">Respon Cepat</div>
+          <div class="daf-stat-desc">Konfirmasi langsung via WA</div>
+        </div>
+        <div class="daf-stat-card">
+          <div class="daf-stat-num">Surat Balasan Resmi</div>
+          <div class="daf-stat-desc">Untuk sekolah &amp; kampus</div>
         </div>
       </div>
     </div>
   </section>
 
-  {page.faqs && (
-    <FAQList
-      items={page.faqs}
-      id="faq-cara-daftar"
-      title="Pertanyaan Seputar Pendaftaran"
-    />
-  )}
+  <!-- 3. 4 LANGKAH CARA DAFTAR -->
+  <section class="daf-section daf-section-soft">
+    <div class="container daf-container">
+      <h2 class="daf-sec-title">4 Langkah Mudah Mendaftar PKL</h2>
+      <div class="daf-steps-grid">
+        <div class="daf-step-col">
+          <div class="daf-step-num">01</div>
+          <div class="daf-step-card">
+            <h3 class="daf-step-title">Hubungi Admin WhatsApp</h3>
+            <p class="daf-step-text">Kirim data asal sekolah/kampus, jurusan, jumlah peserta, dan rencana periode PKL ke admin Saka.</p>
+          </div>
+        </div>
+        <div class="daf-step-col">
+          <div class="daf-step-num">02</div>
+          <div class="daf-step-card">
+            <h3 class="daf-step-title">Siapkan Surat Pengantar</h3>
+            <p class="daf-step-text">Minta surat pengantar resmi dari pihak sekolah SMK atau kampus beserta portofolio karya (opsional).</p>
+          </div>
+        </div>
+        <div class="daf-step-col">
+          <div class="daf-step-num">03</div>
+          <div class="daf-step-card">
+            <h3 class="daf-step-title">Datang untuk Interview</h3>
+            <p class="daf-step-text">Datang ke kantor Saka Malang sesuai jadwal untuk sesi interview santai dan penempatan divisi.</p>
+          </div>
+        </div>
+        <div class="daf-step-col">
+          <div class="daf-step-num">04</div>
+          <div class="daf-step-card">
+            <h3 class="daf-step-title">Surat Balasan &amp; Mulai PKL</h3>
+            <p class="daf-step-text">Surat balasan resmi diterbitkan untuk sekolah/kampus dan peserta siap mulai orientasi hari pertama.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <CTASection
-    title="Sudah Siap dengan Berkas Anda?"
-    description="Kirimkan berkas permohonan PKL Anda via WhatsApp untuk pengecekan kuota awal."
-    primaryHref={waLink('Halo Admin PKL di Saka, saya sudah menyiapkan berkas pengajuan magang.')}
-    primaryText="Kirim Berkas via WhatsApp"
-  />
+  <!-- 4. PERSYARATAN, FORMAT CHAT WA & KONTAK -->
+  <section class="daf-section">
+    <div class="container daf-container">
+      <h2 class="daf-sec-title">Persyaratan, Format Chat &amp; Kontak</h2>
+      <div class="daf-grid-3">
+        <div class="daf-card">
+          <h3 class="daf-card-title mb-3">Syarat Berkas Pendaftaran</h3>
+          <ul class="daf-check-list">
+            <li><i class="bi bi-check-circle-fill text-primary"></i> Surat Pengantar Sekolah / Kampus dan datang untuk interview</li>
+            <li><i class="bi bi-check-circle-fill text-primary"></i> Laptop Pribadi (Disarankan)</li>
+            <li><i class="bi bi-check-circle-fill text-primary"></i> Portofolio (Opsional)</li>
+          </ul>
+        </div>
+
+        <div class="daf-card">
+          <h3 class="daf-card-title mb-2">Format Chat WhatsApp</h3>
+          <p class="daf-card-text mb-2">Gunakan format singkat berikut saat menghubungi admin:</p>
+          <div class="daf-wa-box mb-3">
+            Halo Admin PKL di Saka,<br />
+            • Nama &amp; Asal Sekolah/Kampus<br />
+            • Jurusan &amp; Jumlah Peserta<br />
+            • Rencana Periode PKL
+          </div>
+          <a href={waLink(waTemplate)} target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm w-100 fw-semibold">
+            Kirim Format via WhatsApp →
+          </a>
+        </div>
+
+        <div class="daf-card">
+          <h3 class="daf-card-title mb-2">Kontak &amp; Informasi</h3>
+          <p class="daf-card-text mb-3">Hubungi admin PKL untuk konfirmasi jadwal interview:</p>
+          <ul class="daf-info-list mb-3">
+            <li>
+              <i class="bi bi-whatsapp text-success"></i>
+              <div>
+                <strong>WhatsApp Admin</strong>
+                <a href={waLink(waTemplate)} target="_blank" rel="noopener noreferrer" class="daf-contact-link">{SITE.phoneDisplay}</a>
+              </div>
+            </li>
+            <li>
+              <i class="bi bi-geo-alt-fill text-primary"></i>
+              <div>
+                <strong>Lokasi Kantor</strong>
+                <a href={mapsLink} target="_blank" rel="noopener noreferrer" class="daf-contact-link">Buka Google Maps →</a>
+              </div>
+            </li>
+          </ul>
+          <a href={waLink(waTemplate)} target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm w-100 fw-semibold">
+            <i class="bi bi-whatsapp me-1"></i> Chat Admin via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DOKUMENTASI PENDAFTARAN & ORIENTASI -->
+  <section class="daf-section daf-section-soft">
+    <div class="container daf-container">
+      <h2 class="daf-sec-title">Dokumentasi Pendaftaran &amp; Orientasi</h2>
+      <div class="daf-grid-3">
+        <div class="daf-doc-card">
+          <div class="daf-doc-img">
+            <img src="/images/penyerahan-dokumen-pkl.webp" alt="Penyerahan surat pengantar PKL ke Saka Malang" loading="lazy" />
+          </div>
+          <div class="daf-media-body">
+            <h3 class="daf-card-title">Penyerahan Surat Pengantar</h3>
+            <p class="daf-card-text">Proses penyerahan berkas pengantar dari sekolah/kampus dan penerbitan surat balasan resmi.</p>
+          </div>
+        </div>
+
+        <div class="daf-doc-card">
+          <div class="daf-doc-img">
+            <img src="/images/wawancara-seleksi-magang.webp" alt="Interview santai dan penempatan divisi PKL" loading="lazy" />
+          </div>
+          <div class="daf-media-body">
+            <h3 class="daf-card-title">Interview Santai &amp; Penempatan</h3>
+            <p class="daf-card-text">Sesi perkenalan singkat untuk mencocokkan minat belajar peserta dengan divisi kerja.</p>
+          </div>
+        </div>
+
+        <div class="daf-doc-card">
+          <div class="daf-doc-img">
+            <img src="/images/blog/tujuan-pkl-bisnis-digital.webp" alt="Mulai praktik kerja bersama mentor di Saka" loading="lazy" />
+          </div>
+          <div class="daf-media-body">
+            <h3 class="daf-card-title">Mulai Praktik Bersama Mentor</h3>
+            <p class="daf-card-text">Orientasi hari pertama dan pengenalan proyek digital nyata bersama mentor praktisi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <FAQList items={faqs} id="faq-cara-daftar" title="Pertanyaan Seputar Pendaftaran PKL" />
+
+  <!-- 7. CTA -->
+  <CTASection />
+
+  <style>
+    .daf-container {
+      max-width: 1120px;
+    }
+
+    /* HERO */
+    .daf-hero {
+      position: relative;
+      background: #111827;
+      color: #ffffff;
+      padding: 3.25rem 0;
+      overflow: hidden;
+    }
+    .daf-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.88;
+    }
+    .daf-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 15, 18, 0.78) 0%, rgba(15, 15, 18, 0.52) 55%, rgba(15, 15, 18, 0.22) 100%);
+    }
+    .daf-hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .daf-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .daf-breadcrumb a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+    }
+    .daf-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .daf-eyebrow {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .daf-hero-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 640px;
+      margin-bottom: 0.9rem;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+    .daf-hero-sub {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 580px;
+      margin-bottom: 1.4rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+    }
+    .daf-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .daf-btn-primary,
+    .daf-btn-light {
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 8px;
+    }
+    .daf-btn-light {
+      color: #0f172a;
+    }
+
+    /* STATS */
+    .daf-stats-wrap {
+      background: #ffffff;
+      padding: 1.75rem 0 2rem;
+    }
+    .daf-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .daf-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.15rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .daf-stat-num {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+    .daf-stat-desc {
+      font-size: 0.84rem;
+      color: #64748b;
+    }
+
+    /* SECTIONS */
+    .daf-section {
+      padding: 2.75rem 0;
+      background: #ffffff;
+    }
+    .daf-section-soft {
+      background: #f8fafc;
+    }
+    .daf-sec-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 1.4rem;
+    }
+
+    /* GRIDS & CARDS */
+    .daf-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .daf-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .daf-card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+    .daf-card-text {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: #475569;
+      margin-bottom: 0;
+    }
+    .daf-wa-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    /* 4-STEP TIMELINE */
+    .daf-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+      position: relative;
+    }
+    .daf-steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 17px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: #cbd5e1;
+      z-index: 0;
+    }
+    .daf-step-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .daf-step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 0 0 4px #f8fafc;
+    }
+    .daf-step-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.15rem;
+      text-align: center;
+      height: 100%;
+      width: 100%;
+    }
+    .daf-step-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+    .daf-step-text {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #475569;
+      margin-bottom: 0;
+    }
+
+    /* LISTS */
+    .daf-info-list,
+    .daf-check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .daf-info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+    }
+    .daf-info-list li div {
+      display: flex;
+      flex-direction: column;
+    }
+    .daf-info-list li strong {
+      color: #0f172a;
+      font-size: 0.92rem;
+    }
+    .daf-contact-link {
+      color: #2563eb;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .daf-contact-link:hover {
+      text-decoration: underline;
+    }
+    .daf-check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .daf-check-list li i {
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    /* DOC CARDS */
+    .daf-doc-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .daf-doc-img {
+      height: 165px;
+      overflow: hidden;
+    }
+    .daf-doc-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .daf-media-body {
+      padding: 1.1rem 1.2rem;
+    }
+
+    /* RESPONSIVE — MODERN SWIPEABLE MOBILE */
+    @media (max-width: 991.98px) {
+      .daf-stats-grid,
+      .daf-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .daf-steps-grid::before {
+        display: none;
+      }
+      .daf-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 767.98px) {
+      .daf-hero {
+        padding: 2.5rem 0;
+      }
+      .daf-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+      .daf-stat-card {
+        padding: 0.9rem 0.75rem;
+      }
+      .daf-grid-3,
+      .daf-steps-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 0.9rem;
+        padding-bottom: 0.75rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+      .daf-grid-3 > *,
+      .daf-steps-grid > * {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
+      }
+    }
+  </style>
 </BaseLayout>
