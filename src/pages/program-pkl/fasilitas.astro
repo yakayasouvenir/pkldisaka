@@ -4,7 +4,7 @@ import FAQList from '../../components/FAQList.astro';
 import CTASection from '../../components/CTASection.astro';
 import { getPageByPath } from '../../data/pklData';
 import { faqNode } from '../../lib/schema';
-import { SITE, waLink } from '../../data/site';
+import { SITE, waLink, mapsLink } from '../../data/site';
 
 const page = getPageByPath('/program-pkl/fasilitas/')!;
 const crumbs = [
@@ -56,9 +56,6 @@ const faqs = [
         <a href="/dokumen-pkl/laporan-pkl/" class="btn btn-light fas-btn-light">
           Lihat Panduan PKL
         </a>
-      </div>
-      <div class="fas-hero-meta">
-        <i class="bi bi-people-fill"></i> Sisa Kuota: 12 Peserta • Periode Semester Ini
       </div>
     </div>
   </section>
@@ -202,24 +199,33 @@ const faqs = [
 
         <div class="fas-card">
           <h3 class="fas-card-title mb-2">Kontak &amp; Informasi</h3>
-          <p class="small text-muted mb-3">Hubungi admin PKL untuk konfirmasi kuota:</p>
+          <p class="fas-card-text mb-3">Hubungi admin PKL untuk konsultasi jadwal dan pendaftaran:</p>
           <ul class="fas-info-list mb-3">
             <li>
               <i class="bi bi-whatsapp text-success"></i>
               <div>
-                <strong>WhatsApp</strong>
-                <a href={waLink('Halo Admin Saka, saya ingin menanyakan kuota & fasilitas PKL.')} target="_blank" rel="noopener noreferrer" class="text-decoration-none">{SITE.whatsappDisplay}</a>
+                <strong>WhatsApp Admin</strong>
+                <a href={waLink('Halo Admin Saka, saya ingin menanyakan informasi & fasilitas PKL.')} target="_blank" rel="noopener noreferrer" class="fas-contact-link">{SITE.phoneDisplay}</a>
               </div>
             </li>
             <li>
               <i class="bi bi-envelope-fill text-primary"></i>
               <div>
-                <strong>Website</strong>
-                <span>pkldisaka.id</span>
+                <strong>Email Resmi</strong>
+                <a href={`mailto:${SITE.email}`} class="fas-contact-link">{SITE.email}</a>
+              </div>
+            </li>
+            <li>
+              <i class="bi bi-geo-alt-fill text-primary"></i>
+              <div>
+                <strong>Lokasi Kantor</strong>
+                <a href={mapsLink} target="_blank" rel="noopener noreferrer" class="fas-contact-link">Buka Google Maps →</a>
               </div>
             </li>
           </ul>
-          <div class="fas-quota-pill">Sisa Kuota: 12 Peserta</div>
+          <a href={waLink('Halo Admin Saka, saya ingin mendaftar PKL di Saka Malang.')} target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm w-100 fw-semibold">
+            <i class="bi bi-whatsapp me-1"></i> Chat Admin via WhatsApp
+          </a>
         </div>
       </div>
     </div>
@@ -329,7 +335,7 @@ const faqs = [
     /* HERO */
     .fas-hero {
       position: relative;
-      background: #0b162c;
+      background: #111827;
       color: #ffffff;
       padding: 3.5rem 0 4.5rem;
       overflow: hidden;
@@ -338,13 +344,13 @@ const faqs = [
       position: absolute;
       inset: 0;
       background-size: cover;
-      background-position: center right;
-      opacity: 0.65;
+      background-position: center;
+      opacity: 0.92;
     }
     .fas-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, #0b162c 0%, rgba(11, 22, 44, 0.92) 45%, rgba(11, 22, 44, 0.35) 100%);
+      background: linear-gradient(90deg, rgba(15, 15, 18, 0.78) 0%, rgba(15, 15, 18, 0.52) 52%, rgba(15, 15, 18, 0.22) 100%);
     }
     .fas-hero-inner {
       position: relative;
@@ -354,53 +360,47 @@ const faqs = [
       display: inline-block;
       background: #2563eb;
       color: #ffffff;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 0.3rem 0.8rem;
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
       margin-bottom: 1rem;
     }
     .fas-hero-title {
-      font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+      font-size: clamp(1.95rem, 3.4vw, 2.7rem);
       font-weight: 800;
       line-height: 1.2;
-      max-width: 560px;
-      margin-bottom: 0.85rem;
+      max-width: 600px;
+      margin-bottom: 0.95rem;
       color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
     .fas-hero-sub {
-      font-size: 0.94rem;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 520px;
-      margin-bottom: 1.35rem;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 560px;
+      margin-bottom: 1.45rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
     }
     .fas-hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-bottom: 1rem;
     }
     .fas-btn-primary {
       font-weight: 700;
-      font-size: 0.88rem;
-      padding: 0.6rem 1.2rem;
+      font-size: 0.94rem;
+      padding: 0.65rem 1.35rem;
       border-radius: 8px;
     }
     .fas-btn-light {
       font-weight: 700;
-      font-size: 0.88rem;
-      padding: 0.6rem 1.2rem;
+      font-size: 0.94rem;
+      padding: 0.65rem 1.35rem;
       border-radius: 8px;
       color: #0f172a;
-    }
-    .fas-hero-meta {
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.8);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
     }
 
     /* STATS & ALERT */
@@ -454,10 +454,10 @@ const faqs = [
       background: #f8fafc;
     }
     .fas-sec-title {
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: #0f172a;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.4rem;
     }
 
     /* GRIDS */
@@ -477,31 +477,31 @@ const faqs = [
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 1.25rem;
+      padding: 1.35rem;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
     .fas-icon-sq {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       background: #eff6ff;
       color: #2563eb;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
-      margin-bottom: 0.85rem;
+      font-size: 1.2rem;
+      margin-bottom: 0.9rem;
     }
     .fas-card-title {
-      font-size: 0.96rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: #0f172a;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
     .fas-card-text {
-      font-size: 0.84rem;
-      line-height: 1.55;
-      color: #64748b;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: #475569;
       margin-bottom: 0;
     }
 
@@ -553,15 +553,15 @@ const faqs = [
       width: 100%;
     }
     .fas-step-title {
-      font-size: 0.88rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: #0f172a;
       margin-bottom: 0.45rem;
     }
     .fas-step-text {
-      font-size: 0.78rem;
-      line-height: 1.5;
-      color: #64748b;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #475569;
       margin-bottom: 0;
     }
 
@@ -573,13 +573,13 @@ const faqs = [
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.8rem;
     }
     .fas-info-list li {
       display: flex;
       align-items: flex-start;
-      gap: 0.65rem;
-      font-size: 0.83rem;
+      gap: 0.7rem;
+      font-size: 0.92rem;
     }
     .fas-info-list li div {
       display: flex;
@@ -587,28 +587,27 @@ const faqs = [
     }
     .fas-info-list li strong {
       color: #0f172a;
-      font-size: 0.82rem;
+      font-size: 0.92rem;
     }
-    .fas-info-list li span,
-    .fas-info-list li a {
-      color: #64748b;
-      font-size: 0.8rem;
+    .fas-info-list li span {
+      color: #475569;
+      font-size: 0.88rem;
+    }
+    .fas-contact-link {
+      color: #2563eb;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .fas-contact-link:hover {
+      text-decoration: underline;
     }
     .fas-check-list li {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      font-size: 0.83rem;
+      gap: 0.65rem;
+      font-size: 0.92rem;
       color: #334155;
-    }
-    .fas-quota-pill {
-      display: inline-block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
     }
 
     /* MEDIA & DOC CARDS (STRICT COMPACT IMAGE HEIGHTS) */
@@ -654,7 +653,7 @@ const faqs = [
       padding: 1.1rem 1.2rem;
     }
 
-    /* RESPONSIVE */
+    /* RESPONSIVE — MODERN SWIPEABLE MOBILE LAYOUT */
     @media (max-width: 991.98px) {
       .fas-stats-grid,
       .fas-steps-grid {
@@ -668,13 +667,33 @@ const faqs = [
       }
     }
     @media (max-width: 767.98px) {
-      .fas-grid-2,
-      .fas-stats-grid,
-      .fas-steps-grid {
-        grid-template-columns: 1fr;
+      .fas-hero {
+        padding: 2.5rem 0 3rem;
       }
       .fas-stats-grid {
-        margin-top: 1rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        margin-top: -1.5rem;
+      }
+      .fas-stat-card {
+        padding: 0.9rem 0.75rem;
+      }
+      .fas-grid-2,
+      .fas-grid-3,
+      .fas-steps-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 0.9rem;
+        padding-bottom: 0.75rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+      .fas-grid-2 > *,
+      .fas-grid-3 > *,
+      .fas-steps-grid > * {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
       }
     }
   </style>
