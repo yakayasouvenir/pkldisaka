@@ -3,7 +3,7 @@ import DetailArticle from '../../components/DetailArticle.astro';
 import { getCategoryChildren, type PklPage } from '../../data/pklData';
 
 export function getStaticPaths() {
-  const children = getCategoryChildren('jurusan');
+  const children = getCategoryChildren('jurusan').filter((p) => p.slug !== 'tkj');
   return children.map((page) => ({
     params: { slug: page.slug },
     props: { page },

@@ -1,0 +1,776 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQList from '../../components/FAQList.astro';
+import CTASection from '../../components/CTASection.astro';
+import { getPageByPath } from '../../data/pklData';
+import { faqNode } from '../../lib/schema';
+import { waLink } from '../../data/site';
+
+const page = getPageByPath('/jurusan/tkj/')!;
+const crumbs = [
+  { name: 'Jurusan', path: '/jurusan/' },
+  { name: 'Praktik Kerja Lapangan Jurusan TKJ', path: page.path },
+];
+
+const faqs = [
+  {
+    q: 'Apakah PKL ini berbayar atau gratis?',
+    a: 'Program PKL di Saka tidak dipungut biaya pendaftaran (100% gratis sesuai ketentuan mitra sekolah/kampus).',
+  },
+  {
+    q: 'Apakah siswa dari luar Kota bisa mendaftar?',
+    a: 'Bisa. Banyak peserta PKL jurusan TKJ di Saka berasal dari berbagai kota di Jawa Timur dan sekitarnya.',
+  },
+  {
+    q: 'Dokumen apa saja yang perlu disiapkan untuk mendaftar?',
+    a: 'Cukup menyiapkan Surat Pengantar Sekolah / Kampus dan datang untuk interview santai, disarankan membawa laptop pribadi, serta portofolio (opsional).',
+  },
+];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.metaDescription}
+  path={page.path}
+  crumbs={crumbs}
+  schema={[faqNode(page.path, faqs)]}
+>
+  <!-- 1. HERO BANNER -->
+  <section class="tkj-hero">
+    <div class="tkj-hero-bg" style="background-image: url('/images/blog/praktik-jaringan-komputer-siswa-tkj.webp');"></div>
+    <div class="tkj-hero-overlay"></div>
+    <div class="container tkj-container tkj-hero-inner">
+      <nav aria-label="Breadcrumb" class="tkj-breadcrumb mb-3">
+        <a href="/">Beranda</a>
+        <span>›</span>
+        <a href="/jurusan/">Jurusan</a>
+        <span>›</span>
+        <span>Praktik Kerja Lapangan Jurusan TKJ</span>
+      </nav>
+
+      <div class="tkj-badges mb-3">
+        <span class="tkj-badge-blue">MAGANG / PKL</span>
+        <span class="tkj-badge-dark">JURUSAN</span>
+        <span class="tkj-badge-green"><i class="bi bi-check-circle-fill me-1"></i> MITRA RESMI TERVERIFIKASI</span>
+      </div>
+
+      <h1 class="tkj-hero-title">Praktik Kerja Lapangan (PKL) Jurusan TKJ</h1>
+      <p class="tkj-hero-sub">
+        Program PKL terstruktur di Saka! Kuasai pemeliharaan jaringan lokal, administrasi server, troubleshooting hardware, hingga infrastruktur IT bersama mentor ahli industri.
+      </p>
+
+      <div class="tkj-hero-stats">
+        <div class="tkj-hs-item">
+          <i class="bi bi-clock-fill"></i>
+          <div><strong>3 – 6 Bulan</strong><span>Durasi Fleksibel</span></div>
+        </div>
+        <div class="tkj-hs-item">
+          <i class="bi bi-briefcase-fill"></i>
+          <div><strong>100% Proyek Industri</strong><span>Riil di Lapangan</span></div>
+        </div>
+        <div class="tkj-hs-item">
+          <i class="bi bi-people-fill"></i>
+          <div><strong>Siswa SMK &amp; Mahasiswa</strong><span>Terbuka untuk PKL</span></div>
+        </div>
+        <div class="tkj-hs-item">
+          <i class="bi bi-award-fill"></i>
+          <div><strong>Sertifikat &amp; Nilai Resmi</strong><span>Dari Mitra</span></div>
+        </div>
+      </div>
+
+      <div class="tkj-hero-verify">
+        <i class="bi bi-check-circle-fill"></i>
+        <span><strong>Status Verifikasi: Mitra Resmi</strong> • Telah diverifikasi oleh pihak berwenang &amp; institusi pendidikan terkait.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT WRAP -->
+  <div class="tkj-main">
+    <div class="container tkj-container">
+
+      <!-- 2. RINGKASAN PROGRAM & KOMPETENSI UTAMA -->
+      <section class="tkj-card-box">
+        <div class="tkj-summary-top">
+          <div>
+            <h2 class="tkj-sec-title">Ringkasan Program &amp; Kompetensi Utama</h2>
+            <p class="tkj-sec-desc mb-0">
+              Program PKL terstruktur di Saka! Kuasai pemeliharaan jaringan lokal, administrasi server, troubleshooting hardware, hingga infrastruktur IT bersama mentor ahli industri.
+            </p>
+          </div>
+          <div class="tkj-summary-photo">
+            <img src="/images/blog/instalasi-jaringan-jurusan-tkj.webp" alt="Praktik instalasi jaringan siswa TKJ di Saka" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="tkj-grid-4 mt-4">
+          <div class="tkj-mini-card">
+            <div class="tkj-ic-sq"><i class="bi bi-laptop"></i></div>
+            <h3>Infrastruktur Jaringan</h3>
+            <p>LAN, WLAN, Routing, Switching, Monitoring Koneksi &amp; Firewall.</p>
+          </div>
+          <div class="tkj-mini-card">
+            <div class="tkj-ic-sq"><i class="bi bi-briefcase-fill"></i></div>
+            <h3>Administrasi Server</h3>
+            <p>Linux, Windows Server, Web Server, Database &amp; Backup.</p>
+          </div>
+          <div class="tkj-mini-card">
+            <div class="tkj-ic-sq"><i class="bi bi-check-circle-fill"></i></div>
+            <h3>Troubleshooting &amp; Hardware</h3>
+            <p>Perakitan hardware, diagnosa gangguan jaringan &amp; maintenance.</p>
+          </div>
+          <div class="tkj-mini-card">
+            <div class="tkj-ic-sq"><i class="bi bi-award-fill"></i></div>
+            <h3>Cloud &amp; Monitoring</h3>
+            <p>Setup layanan cloud sederhana, manajemen akses &amp; monitoring sistem.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RINCIAN & INFORMASI PELAKSANAAN -->
+      <section class="tkj-card-box">
+        <div class="tkj-info-header">
+          <div>
+            <h2 class="tkj-sec-title mb-1">Rincian &amp; Informasi Pelaksanaan</h2>
+            <p class="tkj-sec-desc mb-0">Akses Terbuka • Pendaftaran Berjalan Setiap Semester</p>
+          </div>
+          <a href="/dokumen-pkl/laporan-pkl/" class="btn btn-outline-secondary btn-sm fw-semibold">
+            Lihat Panduan / Dokumen
+          </a>
+        </div>
+
+        <div class="tkj-info-body">
+          <div class="tkj-info-cols">
+            <div class="tkj-info-item">
+              <i class="bi bi-geo-alt-fill text-primary"></i>
+              <div><strong>Lokasi</strong><span>Kota Malang (Offline / Hybrid)</span></div>
+            </div>
+            <div class="tkj-info-item">
+              <i class="bi bi-check-circle-fill text-primary"></i>
+              <div><strong>Biaya</strong><span>Gratis / Tanpa Biaya</span></div>
+            </div>
+            <div class="tkj-info-item">
+              <i class="bi bi-clock-fill text-primary"></i>
+              <div><strong>Durasi</strong><span>3 – 6 Bulan</span></div>
+            </div>
+            <div class="tkj-info-item">
+              <i class="bi bi-people-fill text-primary"></i>
+              <div><strong>Syarat</strong><span>Surat Pengantar &amp; Interview</span></div>
+            </div>
+          </div>
+          <div class="tkj-info-actions">
+            <a href="/cara-daftar/" class="btn btn-primary btn-sm fw-bold">Daftar PKL Sekarang</a>
+            <a href={waLink('Halo Admin Saka, saya siswa jurusan TKJ ingin mendaftar PKL.')} target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm fw-semibold">
+              <i class="bi bi-whatsapp me-1"></i> Hubungi via WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FOKUS PENUGASAN SISWA TKJ -->
+      <section class="tkj-card-box">
+        <h2 class="tkj-sec-title mb-3">Fokus Penugasan Siswa TKJ</h2>
+        <div class="tkj-grid-3">
+          <div class="tkj-task-card">
+            <div class="tkj-ic-sq"><i class="bi bi-laptop"></i></div>
+            <h3>Konfigurasi Jaringan</h3>
+            <ul>
+              <li>Routing &amp; Switching</li>
+              <li>Setup WLAN &amp; Access Point</li>
+              <li>Bandwidth Management</li>
+              <li>Firewall Security Dasar</li>
+            </ul>
+          </div>
+          <div class="tkj-task-card">
+            <div class="tkj-ic-sq"><i class="bi bi-briefcase-fill"></i></div>
+            <h3>Pengelolaan Server</h3>
+            <ul>
+              <li>Instalasi OS Server</li>
+              <li>Konfigurasi Web Server</li>
+              <li>Manajemen Database</li>
+              <li>Backup &amp; Restore Data</li>
+            </ul>
+          </div>
+          <div class="tkj-task-card">
+            <div class="tkj-ic-sq"><i class="bi bi-check-circle-fill"></i></div>
+            <h3>Troubleshooting &amp; Perangkat</h3>
+            <ul>
+              <li>Diagnosa Gangguan Jaringan</li>
+              <li>Crimping &amp; Instalasi Kabel LAN</li>
+              <li>Pemeliharaan Fisik Perangkat</li>
+              <li>Optimasi Performa Komputer</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. UJI KOMPETENSI & FASILITAS PRAKTIK TERLENGKAP -->
+      <section class="tkj-card-box">
+        <span class="tkj-mini-eyebrow">FASILITAS &amp; SARANA</span>
+        <h2 class="tkj-sec-title mb-1">Uji Kompetensi &amp; Fasilitas Praktik Terlengkap</h2>
+        <p class="tkj-sec-desc mb-3">Suasana dan kerja nyata dengan peralatan berstandar industri.</p>
+        <div class="tkj-grid-2">
+          <div class="tkj-media-card">
+            <div class="tkj-media-img">
+              <img src="/images/blog/lingkungan-kerja-pkl-tkj.webp" alt="Lab Jaringan dan Server Room PKL TKJ" loading="lazy" />
+            </div>
+            <div class="tkj-media-body">
+              <h3>Lab Jaringan &amp; Ruang Praktik</h3>
+              <p>Ruang kerja dan perangkat untuk praktik konfigurasi jaringan &amp; troubleshooting secara nyata.</p>
+            </div>
+          </div>
+          <div class="tkj-media-card">
+            <div class="tkj-media-img">
+              <img src="/images/blog/praktik-konfigurasi-jaringan-tkj.webp" alt="Workshop dan Praktik Lapangan TKJ" loading="lazy" />
+            </div>
+            <div class="tkj-media-body">
+              <h3>Workshop &amp; Praktik Lapangan</h3>
+              <p>Praktik langsung instalasi infrastruktur, router, cabling, &amp; pemeliharaan sistem kantor.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ALUR PELAKSANAAN PKL TKJ (6 LANGKAH) -->
+      <section class="tkj-card-box">
+        <span class="tkj-mini-eyebrow">TAHAPAN KEGIATAN</span>
+        <h2 class="tkj-sec-title mb-4">Alur Pelaksanaan PKL TKJ</h2>
+        <div class="tkj-steps-6">
+          <div class="tkj-step">
+            <div class="tkj-step-num">01</div>
+            <h4>Pendaftaran &amp; Seleksi Berkas</h4>
+            <p>Kirim surat pengantar &amp; konfirmasi jadwal.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">02</div>
+            <h4>Pembekalan &amp; Wawancara</h4>
+            <p>Interview santai &amp; penempatan divisi.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">03</div>
+            <h4>Pengenalan Materi IT</h4>
+            <p>Pengenalan SOP jaringan &amp; perangkat.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">04</div>
+            <h4>Praktik &amp; Pendampingan</h4>
+            <p>Pengerjaan tugas riil bersama mentor.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">05</div>
+            <h4>Evaluasi &amp; Laporan Akhir</h4>
+            <p>Penyusunan laporan &amp; review berkala.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">06</div>
+            <h4>Ujian &amp; Sertifikasi</h4>
+            <p>Presentasi hasil &amp; penyerahan sertifikat.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SISTEM PENILAIAN & INDIKATOR KELULUSAN -->
+      <section class="tkj-card-box">
+        <h2 class="tkj-sec-title mb-3">Sistem Penilaian &amp; Indikator Kelulusan</h2>
+        <div class="tkj-grid-2">
+          <div class="tkj-score-card">
+            <div class="tkj-score-ring">40%</div>
+            <div>
+              <h3>Kemampuan Teknis</h3>
+              <p>Kompetensi jaringan, server &amp; troubleshooting hardware.</p>
+            </div>
+          </div>
+          <div class="tkj-score-card">
+            <div class="tkj-score-ring">20%</div>
+            <div>
+              <h3>Laporan &amp; Presentasi</h3>
+              <p>Dokumentasi jurnal harian &amp; ujian akhir PKL.</p>
+            </div>
+          </div>
+          <div class="tkj-score-card">
+            <div class="tkj-score-ring">20%</div>
+            <div>
+              <h3>Kedisiplinan &amp; Etika</h3>
+              <p>Kehadiran, ketepatan waktu &amp; sikap kerja profesional.</p>
+            </div>
+          </div>
+          <div class="tkj-score-card">
+            <div class="tkj-score-ring">20%</div>
+            <div>
+              <h3>Kerja Tim &amp; Inisiatif</h3>
+              <p>Kolaborasi tim &amp; kecepatan problem solving.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tkj-score-note mt-3">
+          <i class="bi bi-info-circle-fill text-primary"></i>
+          <span>Standar penilaian disesuaikan dengan rubrik kompetensi industri &amp; format nilai sekolah/kampus.</span>
+        </div>
+      </section>
+
+      <!-- 8. PENDAMPINGAN MENTOR LAPANGAN -->
+      <section class="tkj-card-box tkj-mentor-box">
+        <div>
+          <h2 class="tkj-sec-title mb-1">Pendampingan Mentor Lapangan</h2>
+          <p class="tkj-sec-desc mb-0">
+            Setiap siswa dibimbing langsung oleh mentor &amp; praktisi ahli bidang IT &amp; jaringan, memastikan bimbingan teknis intensif, evaluasi mingguan, dan pendampingan penuh.
+          </p>
+        </div>
+        <div class="tkj-mentor-avatars">
+          <img src="/images/penulis-evan.webp" alt="Mentor IT dan Jaringan Saka Malang" loading="lazy" />
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 9. FAQ -->
+  <FAQList items={faqs} id="faq-tkj" title="Pertanyaan yang Sering Diajukan (FAQ)" />
+
+  <!-- 10. CTA -->
+  <CTASection />
+
+  <style>
+    .tkj-container {
+      max-width: 1120px;
+    }
+
+    /* HERO */
+    .tkj-hero {
+      position: relative;
+      background: #111827;
+      color: #ffffff;
+      padding: 3rem 0 2.5rem;
+      overflow: hidden;
+    }
+    .tkj-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.85;
+    }
+    .tkj-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 15, 18, 0.84) 0%, rgba(15, 15, 18, 0.62) 55%, rgba(15, 15, 18, 0.3) 100%);
+    }
+    .tkj-hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .tkj-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .tkj-breadcrumb a {
+      color: rgba(255, 255, 255, 0.94);
+      text-decoration: none;
+    }
+    .tkj-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tkj-badge-blue,
+    .tkj-badge-dark,
+    .tkj-badge-green {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+    }
+    .tkj-badge-blue { background: #2563eb; color: #ffffff; }
+    .tkj-badge-dark { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .tkj-badge-green { background: #059669; color: #ffffff; }
+
+    .tkj-hero-title {
+      font-size: clamp(1.9rem, 3.3vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 640px;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+    .tkj-hero-sub {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 620px;
+      margin-bottom: 1.5rem;
+    }
+    .tkj-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+    .tkj-hs-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .tkj-hs-item i {
+      font-size: 1.1rem;
+      color: #60a5fa;
+    }
+    .tkj-hs-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+    .tkj-hs-item span {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .tkj-hero-verify {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(5, 150, 105, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #ecfdf5;
+      font-size: 0.8rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    /* MAIN */
+    .tkj-main {
+      background: #f8fafc;
+      padding: 2rem 0 2.5rem;
+    }
+    .tkj-card-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .tkj-mini-eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    .tkj-sec-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+    .tkj-sec-desc {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    /* SUMMARY TOP */
+    .tkj-summary-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .tkj-summary-photo {
+      height: 155px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .tkj-summary-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* GRIDS */
+    .tkj-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .tkj-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
+    .tkj-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; }
+
+    .tkj-mini-card,
+    .tkj-task-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+    .tkj-ic-sq {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.7rem;
+    }
+    .tkj-mini-card h3,
+    .tkj-task-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+    .tkj-mini-card p {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #475569;
+      margin: 0;
+    }
+    .tkj-task-card ul {
+      padding-left: 1.1rem;
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #475569;
+    }
+
+    /* INFO BOX */
+    .tkj-info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 1rem;
+    }
+    .tkj-info-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .tkj-info-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      flex: 1;
+    }
+    .tkj-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+    .tkj-info-item strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #0f172a;
+    }
+    .tkj-info-item span {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+    .tkj-info-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 190px;
+    }
+
+    /* MEDIA CARDS */
+    .tkj-media-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .tkj-media-img {
+      height: 185px;
+      overflow: hidden;
+    }
+    .tkj-media-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .tkj-media-body {
+      padding: 1rem 1.15rem;
+    }
+    .tkj-media-body h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.3rem;
+    }
+    .tkj-media-body p {
+      font-size: 0.86rem;
+      color: #475569;
+      margin: 0;
+    }
+
+    /* 6-STEP TIMELINE */
+    .tkj-steps-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.85rem;
+      position: relative;
+    }
+    .tkj-steps-6::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: #cbd5e1;
+      z-index: 0;
+    }
+    .tkj-step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .tkj-step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.65rem;
+      box-shadow: 0 0 0 4px #ffffff;
+    }
+    .tkj-step h4 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+    .tkj-step p {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* SCORE CARDS */
+    .tkj-score-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .tkj-score-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid #2563eb;
+      color: #2563eb;
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+    .tkj-score-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.2rem;
+    }
+    .tkj-score-card p {
+      font-size: 0.84rem;
+      color: #475569;
+      margin: 0;
+    }
+    .tkj-score-note {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      font-size: 0.84rem;
+      color: #1e40af;
+    }
+
+    /* MENTOR BOX */
+    .tkj-mentor-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .tkj-mentor-avatars img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #eff6ff;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 991.98px) {
+      .tkj-hero-stats,
+      .tkj-grid-4,
+      .tkj-info-cols {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tkj-summary-top,
+      .tkj-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .tkj-steps-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .tkj-steps-6::before {
+        display: none;
+      }
+    }
+    @media (max-width: 767.98px) {
+      .tkj-grid-2,
+      .tkj-grid-3,
+      .tkj-grid-4,
+      .tkj-steps-6 {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 0.85rem;
+        padding-bottom: 0.6rem;
+      }
+      .tkj-grid-2 > *,
+      .tkj-grid-3 > *,
+      .tkj-grid-4 > *,
+      .tkj-steps-6 > * {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+      }
+      .tkj-mentor-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</BaseLayout>
