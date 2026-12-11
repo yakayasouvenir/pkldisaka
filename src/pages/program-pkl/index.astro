@@ -66,7 +66,10 @@ const crumbs = [{ name: page.h1, path: page.path }];
       <div class="prog-curriculum-grid">
         <div class="prog-curriculum-photo">
           <span class="prog-photo-badge">Kegiatan Mentoring &amp; Presentasi Proyek</span>
-          <img src="/images/10.webp" alt="Kegiatan Mentoring dan Presentasi Proyek PKL di Saka" loading="lazy" />
+          <img src="/images/10.webp" alt="Kegiatan mentoring dan praktik kerja lapangan di Saka" loading="lazy" />
+          <img src="/images/11.webp" alt="Kolaborasi siswa magang mengerjakan proyek digital" loading="lazy" />
+          <img src="/images/12.webp" alt="Pendampingan harian peserta PKL di ruang kerja Saka" loading="lazy" />
+          <img src="/images/14.webp" alt="Presentasi dan evaluasi berkala proyek PKL di Saka" loading="lazy" />
         </div>
         <div class="prog-pillars-box">
           <h3 class="h6 fw-bold text-dark mb-3">Pilar Pendampingan &amp; Kurikulum Praktik Saka</h3>
@@ -407,6 +410,10 @@ const crumbs = [{ name: page.h1, path: page.path }];
 
     .prog-curriculum-photo {
       position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 6px;
       height: 100%;
       border-radius: 0;
       overflow: hidden;
@@ -414,13 +421,15 @@ const crumbs = [{ name: page.h1, path: page.path }];
     .prog-curriculum-photo img {
       width: 100%;
       height: 100%;
+      min-height: 150px;
       object-fit: cover;
       display: block;
     }
     .prog-photo-badge {
       position: absolute;
-      top: 0.85rem;
-      left: 0.85rem;
+      z-index: 2;
+      top: 0.75rem;
+      left: 0.75rem;
       background: rgba(15, 23, 42, 0.78);
       color: #ffffff;
       font-size: 0.72rem;
