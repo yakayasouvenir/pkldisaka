@@ -1,9 +1,497 @@
 ---
-import CategoryHub from '../../components/CategoryHub.astro';
-import { getPageByPath, getCategoryChildren } from '../../data/pklData';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQList from '../../components/FAQList.astro';
+import CTASection from '../../components/CTASection.astro';
+import { getPageByPath } from '../../data/pklData';
+import { faqNode } from '../../lib/schema';
 
 const page = getPageByPath('/divisi/')!;
-const childrenPages = getCategoryChildren('divisi');
+const crumbs = [{ name: 'Daftar Divisi Praktik Kerja di Saka', path: page.path }];
+
+const divisiList = [
+  {
+    href: '/divisi/digital-marketing/',
+    category: 'digital',
+    badge: 'Digital Marketing • Panduan Faktual',
+    img: '/images/blog/kegiatan-pkl-digital-marketing.webp',
+    title: 'Praktik Kerja di Divisi Digital Marketing',
+    desc: 'Fokus pada strategi kampanye, optimasi konversi, iklan, dan analisis performa bisnis online.',
+    tags: ['Market Research', 'Digital Ads', 'Analytics'],
+  },
+  {
+    href: '/divisi/seo-website/',
+    category: 'digital',
+    badge: 'SEO & Web • Panduan Faktual',
+    img: '/images/blog/evaluasi-seo-pkl.webp',
+    title: 'Praktik Kerja di Divisi SEO & Website',
+    desc: 'Optimasi mesin pencari, audit SEO on-page/off-page, riset kata kunci, dan manajemen website.',
+    tags: ['SEO Audit', 'Keyword Research', 'Google Search Console'],
+  },
+  {
+    href: '/divisi/social-media/',
+    category: 'kreatif',
+    badge: 'Social Media • Panduan Faktual',
+    img: '/images/blog/aktivitas-promosi-siswa-pemasaran.webp',
+    title: 'Praktik Kerja di Divisi Social Media',
+    desc: 'Pengelolaan kalender editorial, pembuatan caption persuasif, engagement audiens, dan laporan insight.',
+    tags: ['Content Strategy', 'Copywriting', 'Engagement'],
+  },
+  {
+    href: '/divisi/foto-video-produk/',
+    category: 'kreatif',
+    badge: 'Media Kreatif • Panduan Faktual',
+    img: '/images/pkl-foto-video.jpg',
+    title: 'Praktik Kerja di Divisi Foto & Video Produk',
+    desc: 'Produksi katalog visual komersial, teknik lighting, komposisi produk, dan editing video promosi.',
+    tags: ['Product Photography', 'Videography', 'Color Grading'],
+  },
+  {
+    href: '/divisi/content-creator/',
+    category: 'kreatif',
+    badge: 'Kreator • Panduan Faktual',
+    img: '/images/blog/kolaborasi-kreatif-siswa-dkv.webp',
+    title: 'Praktik Kerja di Divisi Content Creator',
+    desc: 'Pengembangan ide kreatif, penulisan naskah video pendek, produksi Reels/TikTok, dan storytelling brand.',
+    tags: ['Video Pendek', 'Storytelling', 'Riset Tren Media'],
+  },
+  {
+    href: '/divisi/desain-grafis/',
+    category: 'kreatif',
+    badge: 'Desain Visual • Panduan Faktual',
+    img: '/images/blog/kegiatan-pkl-dkv-desain-grafis.webp',
+    title: 'Praktik Kerja di Divisi Desain Grafis',
+    desc: 'Desain komunikasi visual, pembuatan materi promosi, identitas brand, dan layout katalog produk.',
+    tags: ['Visual Asset', 'Typography', 'Brand Guideline'],
+  },
+  {
+    href: '/divisi/produksi-souvenir/',
+    category: 'produksi',
+    badge: 'Produksi • Panduan Faktual',
+    img: '/images/pkl-produksi-merchandise.jpg',
+    title: 'Praktik Kerja di Divisi Produksi Souvenir',
+    desc: 'Proses produksi merchandise corporate, pengenalan bahan cetak, sablon/grafir, dan quality control produk.',
+    tags: ['Workflow Produksi', 'Quality Control', 'Finishing'],
+  },
+  {
+    href: '/divisi/packaging/',
+    category: 'produksi',
+    badge: 'Kemasan • Panduan Faktual',
+    img: '/images/blog/katalog-online-hampers.webp',
+    title: 'Praktik Kerja di Divisi Packaging & Kemasan',
+    desc: 'Teknik pengemasan eksklusif hampers corporate, perakitan hardbox, pemilihan material, dan standar pengiriman.',
+    tags: ['Struktur Kemasan', 'Hardbox', 'Standard QC'],
+  },
+];
+
+const slides = [
+  {
+    img: '/images/blog/kolaborasi-kreatif-siswa-dkv.webp',
+    title: 'Operasional Kerja Tim',
+    desc: 'Pemetaan alur kerja harian bersama mentor dalam menyelesaikan proyek klien secara kolaboratif.',
+  },
+  {
+    img: '/images/blog/bimbingan-mentor-pkl-di-saka.webp',
+    title: 'Mentoring & Review Proyek',
+    desc: 'Pendampingan langsung dari praktisi industri untuk memastikan standar kualitas hasil kerja.',
+  },
+  {
+    img: '/images/blog/rpl-presentasi-proyek.webp',
+    title: 'Presentasi & Evaluasi Hasil',
+    desc: 'Sesi pemaparan capaian proyek antar divisi sebagai bekal portofolio dan laporan akhir PKL.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Apakah peserta hanya ditempatkan di satu divisi saja?',
+    a: 'Peserta difokuskan pada satu divisi utama sesuai jurusan dan minatnya agar menguasai keterampilan secara mendalam, namun tetap berkolaborasi lintas divisi saat mengerjakan proyek tim.',
+  },
+  {
+    q: 'Bagaimana pembagian tugas harian di divisi ini?',
+    a: 'Setiap pagi peserta mengikuti briefing singkat bersama mentor untuk menerima target tugas harian, mengerjakannya secara terukur, lalu melakukan review progres sebelum pulang.',
+  },
+  {
+    q: 'Apakah ada evaluasi hasil kerja secara berkala?',
+    a: 'Ya. Mentor melakukan evaluasi mingguan dan bulanan untuk memantau perkembangan keterampilan teknis, kedisiplinan, serta kelengkapan dokumentasi jurnal harian PKL.',
+  },
+];
 ---
 
-<CategoryHub page={page} childrenPages={childrenPages} />
+<BaseLayout
+  title={page.title}
+  description={page.metaDescription}
+  path={page.path}
+  crumbs={crumbs}
+  schema={[faqNode(page.path, faqs)]}
+>
+  <!-- 1. HERO BANNER -->
+  <section class="div-hero">
+    <div class="div-hero-bg" style="background-image: url('/images/blog/tujuan-pkl-bisnis-digital.webp');"></div>
+    <div class="div-hero-overlay"></div>
+    <div class="container div-container div-hero-inner">
+      <nav aria-label="Breadcrumb" class="div-breadcrumb mb-3">
+        <a href="/">Beranda</a>
+        <span>›</span>
+        <span>Daftar Divisi Praktik Kerja di Saka</span>
+      </nav>
+      <span class="div-eyebrow">DIVISI PRAKTIK</span>
+      <h1 class="div-hero-title">Daftar Divisi Praktik Kerja di Saka</h1>
+      <p class="div-hero-sub">
+        Setiap divisi di Saka memiliki kurikulum dan workflow kerja nyata tersendiri untuk menjamin peserta mendapatkan pendampingan terfokus sesuai bidang.
+      </p>
+      <div class="div-hero-verify">
+        <i class="bi bi-check-circle-fill"></i>
+        <div>
+          <strong>Status Verifikasi: Panduan Faktual</strong>
+          <span>Seluruh divisi kerja telah diverifikasi dengan standar kurikulum PKL.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 4-COLUMN SUMMARY STRIP -->
+  <section class="div-top-wrap">
+    <div class="container div-container">
+      <div class="div-summary-strip">
+        <div class="div-sum-item">
+          <span class="div-sum-ic"><i class="bi bi-briefcase-fill"></i></span>
+          <div>
+            <strong>8 Sub-Materi</strong>
+            <small>Cakupan Topik</small>
+          </div>
+        </div>
+        <div class="div-sum-item">
+          <span class="div-sum-ic"><i class="bi bi-laptop"></i></span>
+          <div>
+            <strong>Proyek Nyata 100%</strong>
+            <small>Metode Praktik</small>
+          </div>
+        </div>
+        <div class="div-sum-item">
+          <span class="div-sum-ic"><i class="bi bi-people-fill"></i></span>
+          <div>
+            <strong>Mentor Praktisi</strong>
+            <small>Pendampingan</small>
+          </div>
+        </div>
+        <div class="div-sum-item">
+          <span class="div-sum-ic"><i class="bi bi-award-fill"></i></span>
+          <div>
+            <strong>Nilai &amp; Sertifikat</strong>
+            <small>Hasil Akhir</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. KOLABORASI ANTAR DIVISI INDUSTRI -->
+      <div class="div-collab-grid">
+        <div class="div-collab-left">
+          <span class="div-mini-eyebrow">PEMBELAJARAN NYATA</span>
+          <h2 class="div-sec-title">Kolaborasi Antar Divisi Industri</h2>
+          <p class="div-sec-desc mb-3">
+            Dalam lingkungan kerja agensi digital modern, tidak ada divisi yang berdiri sendiri. Peserta praktik belajar memahami alur kerja lintas tim dari konsep kreatif, produksi, hingga pemasaran digital secara terintegrasi.
+          </p>
+          <ul class="div-collab-list">
+            <li>
+              <i class="bi bi-check-circle-fill text-primary"></i>
+              <div>
+                <strong>Relevansi Praktik</strong>
+                <span>Alur kerja nyata sesuai kebutuhan proyek klien industri.</span>
+              </div>
+            </li>
+            <li>
+              <i class="bi bi-people-fill text-primary"></i>
+              <div>
+                <strong>Bimbingan Praktisi</strong>
+                <span>Didampingi langsung oleh mentor berpengalaman di setiap divisi.</span>
+              </div>
+            </li>
+            <li>
+              <i class="bi bi-award-fill text-primary"></i>
+              <div>
+                <strong>Portofolio Otentik</strong>
+                <span>Hasil karya nyata dapat dijadikan portofolio profesional.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- INTERACTIVE CAROUSEL CARD -->
+        <div class="div-carousel-card">
+          <div class="div-carousel-img-wrap">
+            <span class="div-slide-counter" id="divSlideCounter">1 / 3</span>
+            <button type="button" class="div-car-btn div-car-prev" id="divCarPrev" aria-label="Slide sebelumnya">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <button type="button" class="div-car-btn div-car-next" id="divCarNext" aria-label="Slide berikutnya">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+            <img id="divSlideImg" src={slides[0].img} alt={slides[0].title} />
+          </div>
+          <div class="div-carousel-body">
+            <h3 id="divSlideTitle">{slides[0].title}</h3>
+            <p id="divSlideDesc">{slides[0].desc}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DAFTAR LENGKAP SUB-HALAMAN DIVISI -->
+  <section class="div-section">
+    <div class="container div-container">
+      <div class="div-list-eyebrow">EKSPLORASI SUB-HALAMAN</div>
+      <h2 class="div-sec-title mb-1">Daftar Lengkap Sub-Halaman Divisi</h2>
+      <p class="div-sec-desc mb-3">Pilih salah satu topik di bawah untuk melihat rincian panduan, alur kerja, tugas, dan materi pembelajaran.</p>
+
+      <div class="div-filter-pills" id="divFilterPills">
+        <button type="button" class="div-pill active" data-filter="all">Semua Divisi (8)</button>
+        <button type="button" class="div-pill" data-filter="digital">Digital &amp; Pemasaran</button>
+        <button type="button" class="div-pill" data-filter="kreatif">Kreatif &amp; Media</button>
+        <button type="button" class="div-pill" data-filter="produksi">Produksi &amp; Kemasan</button>
+      </div>
+
+      <div class="div-grid-2" id="divCardGrid">
+        {divisiList.map((item) => (
+          <article class="div-card" data-category={item.category}>
+            <div class="div-card-img">
+              <img src={item.img} alt={item.title} loading="lazy" />
+            </div>
+            <div class="div-card-body">
+              <span class="div-card-badge">{item.badge}</span>
+              <h3 class="div-card-title">{item.title}</h3>
+              <p class="div-card-desc">{item.desc}</p>
+              <div class="div-card-tags">
+                {item.tags.map((tag) => <span class="div-tag">{tag}</span>)}
+              </div>
+              <a href={item.href} class="btn btn-primary div-card-btn">
+                Baca Panduan <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <FAQList items={faqs} id="faq-divisi" title="Tanya Jawab Seputar Divisi" />
+
+  <!-- 6. CTA -->
+  <CTASection />
+
+  <script define:vars={{ slides }}>
+    // Filter pills
+    const pills = document.querySelectorAll('#divFilterPills .div-pill');
+    const cards = document.querySelectorAll('#divCardGrid .div-card');
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter') || 'all';
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.style.display = filter === 'all' || cat === filter ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Collab carousel
+    let idx = 0;
+    const imgEl = document.getElementById('divSlideImg');
+    const titleEl = document.getElementById('divSlideTitle');
+    const descEl = document.getElementById('divSlideDesc');
+    const counterEl = document.getElementById('divSlideCounter');
+
+    function renderSlide() {
+      const s = slides[idx];
+      if (imgEl) { imgEl.setAttribute('src', s.img); imgEl.setAttribute('alt', s.title); }
+      if (titleEl) titleEl.textContent = s.title;
+      if (descEl) descEl.textContent = s.desc;
+      if (counterEl) counterEl.textContent = `${idx + 1} / ${slides.length}`;
+    }
+
+    document.getElementById('divCarPrev')?.addEventListener('click', () => {
+      idx = (idx - 1 + slides.length) % slides.length;
+      renderSlide();
+    });
+    document.getElementById('divCarNext')?.addEventListener('click', () => {
+      idx = (idx + 1) % slides.length;
+      renderSlide();
+    });
+  </script>
+
+  <style>
+    .div-container { max-width: 1120px; }
+
+    /* HERO */
+    .div-hero {
+      position: relative;
+      background: #111827;
+      color: #ffffff;
+      padding: 3.25rem 0;
+      overflow: hidden;
+    }
+    .div-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.85;
+    }
+    .div-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 15, 18, 0.82) 0%, rgba(15, 15, 18, 0.56) 55%, rgba(15, 15, 18, 0.25) 100%);
+    }
+    .div-hero-inner { position: relative; z-index: 2; }
+    .div-breadcrumb {
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      font-size: 0.82rem; color: rgba(255, 255, 255, 0.84);
+    }
+    .div-breadcrumb a { color: rgba(255, 255, 255, 0.94); text-decoration: none; }
+    .div-eyebrow {
+      display: inline-block; background: #2563eb; color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+      padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 0.9rem;
+    }
+    .div-hero-title {
+      font-size: clamp(1.9rem, 3.3vw, 2.55rem);
+      font-weight: 800; line-height: 1.2; max-width: 620px;
+      margin-bottom: 0.85rem; color: #ffffff;
+    }
+    .div-hero-sub {
+      font-size: 1rem; line-height: 1.65; color: rgba(255, 255, 255, 0.94);
+      max-width: 600px; margin-bottom: 1.25rem;
+    }
+    .div-hero-verify {
+      display: inline-flex; align-items: flex-start; gap: 0.65rem;
+      background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px); border-radius: 10px; padding: 0.7rem 1rem;
+      max-width: 520px;
+    }
+    .div-hero-verify i { color: #34d399; margin-top: 2px; }
+    .div-hero-verify strong { display: block; font-size: 0.84rem; color: #ffffff; }
+    .div-hero-verify span { font-size: 0.78rem; color: rgba(255, 255, 255, 0.84); }
+
+    /* TOP WRAP */
+    .div-top-wrap { background: #ffffff; padding: 1.75rem 0 2.5rem; }
+    .div-summary-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 1rem 1.25rem; margin-bottom: 2rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .div-sum-item { display: flex; align-items: center; gap: 0.75rem; }
+    .div-sum-ic {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: #eff6ff; color: #2563eb;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; flex-shrink: 0;
+    }
+    .div-sum-item strong { display: block; font-size: 0.92rem; color: #0f172a; }
+    .div-sum-item small { font-size: 0.76rem; color: #64748b; }
+
+    /* COLLAB GRID */
+    .div-collab-grid {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: center;
+    }
+    .div-mini-eyebrow {
+      display: inline-block; font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.06em; color: #2563eb; background: #eff6ff;
+      padding: 0.22rem 0.65rem; border-radius: 999px; margin-bottom: 0.6rem;
+    }
+    .div-sec-title { font-size: 1.45rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem; }
+    .div-sec-desc { font-size: 0.94rem; line-height: 1.65; color: #475569; }
+    .div-collab-list {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .div-collab-list li { display: flex; align-items: flex-start; gap: 0.7rem; }
+    .div-collab-list li i { margin-top: 3px; flex-shrink: 0; }
+    .div-collab-list strong { display: block; font-size: 0.92rem; color: #0f172a; }
+    .div-collab-list span { font-size: 0.86rem; color: #64748b; }
+
+    /* CAROUSEL CARD */
+    .div-carousel-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+      overflow: hidden; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .div-carousel-img-wrap {
+      position: relative; height: 210px; overflow: hidden; background: #0f172a;
+    }
+    .div-carousel-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .div-slide-counter {
+      position: absolute; top: 0.7rem; right: 0.7rem; z-index: 2;
+      background: rgba(15, 23, 42, 0.78); color: #ffffff;
+      font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px;
+    }
+    .div-car-btn {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.92); color: #0f172a;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .div-car-prev { left: 0.75rem; }
+    .div-car-next { right: 0.75rem; }
+    .div-carousel-body { padding: 1.1rem 1.25rem; }
+    .div-carousel-body h3 { font-size: 1.02rem; font-weight: 800; color: #0f172a; margin-bottom: 0.3rem; }
+    .div-carousel-body p { font-size: 0.88rem; color: #475569; margin: 0; line-height: 1.55; }
+
+    /* LIST SECTION */
+    .div-section { background: #f8fafc; padding: 2.5rem 0 3rem; }
+    .div-list-eyebrow {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+      color: #64748b; margin-bottom: 0.3rem;
+    }
+    .div-filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+    .div-pill {
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+      font-size: 0.84rem; font-weight: 600; padding: 0.42rem 0.95rem;
+      border-radius: 999px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .div-pill:hover { border-color: #2563eb; color: #2563eb; }
+    .div-pill.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+
+    /* 2x4 GRID */
+    .div-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.35rem; }
+    .div-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .div-card:hover { transform: translateY(-3px); border-color: #93c5fd; }
+    .div-card-img { height: 185px; overflow: hidden; }
+    .div-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .div-card-body { padding: 1.2rem 1.3rem 1.3rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .div-card-badge {
+      display: inline-block; align-self: flex-start;
+      font-size: 0.72rem; font-weight: 700; color: #2563eb;
+      background: #eff6ff; padding: 0.22rem 0.65rem; border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .div-card-title { font-size: 1.08rem; font-weight: 800; color: #0f172a; margin-bottom: 0.4rem; }
+    .div-card-desc { font-size: 0.9rem; line-height: 1.55; color: #475569; margin-bottom: 0.9rem; flex-grow: 1; }
+    .div-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .div-tag {
+      font-size: 0.74rem; font-weight: 600; color: #475569;
+      background: #f1f5f9; padding: 0.2rem 0.55rem; border-radius: 6px;
+    }
+    .div-card-btn { width: 100%; font-weight: 700; font-size: 0.88rem; padding: 0.55rem 1rem; border-radius: 8px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 991.98px) {
+      .div-summary-strip { grid-template-columns: repeat(2, 1fr); }
+      .div-collab-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767.98px) {
+      .div-hero { padding: 2.4rem 0; }
+      .div-filter-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.4rem; }
+      .div-pill { white-space: nowrap; }
+      .div-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</BaseLayout>
