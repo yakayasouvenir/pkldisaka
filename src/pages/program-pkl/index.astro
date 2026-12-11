@@ -211,7 +211,7 @@ const crumbs = [{ name: page.h1, path: page.path }];
       <div class="row g-4">
         <div class="col-md-6">
           <a href="/program-pkl/alur-seleksi/" class="prog-sub-card">
-            <div class="prog-icon-sq mb-3"><i class="bi bi-signpost-split-fill"></i></div>
+            <div class="prog-icon-sq mb-3"><i class="bi bi-check-circle-fill"></i></div>
             <h3 class="h6 fw-bold text-dark mb-1">Alur Seleksi &amp; Penerimaan</h3>
             <p class="small text-muted mb-3">Tahapan pendaftaran mulai dari pengajuan berkas, tes kompetensi hingga pengumuman penerimaan.</p>
             <span class="small fw-bold text-primary">Lihat Alur Seleksi →</span>
@@ -219,7 +219,7 @@ const crumbs = [{ name: page.h1, path: page.path }];
         </div>
         <div class="col-md-6">
           <a href="/program-pkl/fasilitas/" class="prog-sub-card">
-            <div class="prog-icon-sq mb-3"><i class="bi bi-building-check"></i></div>
+            <div class="prog-icon-sq mb-3"><i class="bi bi-laptop"></i></div>
             <h3 class="h6 fw-bold text-dark mb-1">Fasilitas &amp; Ruang Kerja</h3>
             <p class="small text-muted mb-3">Berbagai fasilitas penunjang seperti coworking space, koneksi internet cepat, dan ruang diskusi.</p>
             <span class="small fw-bold text-primary">Lihat Fasilitas →</span>
@@ -287,12 +287,12 @@ const crumbs = [{ name: page.h1, path: page.path }];
       inset: 0;
       background-size: cover;
       background-position: center;
-      opacity: 0.45;
+      opacity: 0.85;
     }
     .prog-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.58) 0%, rgba(15, 23, 42, 0.72) 100%);
+      background: rgba(0, 0, 0, 0.38);
     }
     .prog-hero-inner {
       position: relative;
@@ -408,10 +408,8 @@ const crumbs = [{ name: page.h1, path: page.path }];
     .prog-curriculum-photo {
       position: relative;
       height: 100%;
-      max-height: 280px;
-      border-radius: 16px;
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
     }
     .prog-curriculum-photo img {
       width: 100%;
