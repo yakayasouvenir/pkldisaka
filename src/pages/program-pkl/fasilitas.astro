@@ -189,11 +189,9 @@ const faqs = [
         <div class="fas-card">
           <h3 class="fas-card-title mb-3">Syarat Berkas Pendaftaran</h3>
           <ul class="fas-check-list">
-            <li><i class="bi bi-check-circle-fill text-primary"></i> Surat Pengantar Sekolah / Kampus</li>
-            <li><i class="bi bi-check-circle-fill text-primary"></i> CV / Resume Terbaru</li>
-            <li><i class="bi bi-check-circle-fill text-primary"></i> Fotokopi / Scan Identitas</li>
-            <li><i class="bi bi-check-circle-fill text-primary"></i> Portofolio (Opsional)</li>
+            <li><i class="bi bi-check-circle-fill text-primary"></i> Surat Pengantar Sekolah / Kampus dan datang untuk interview</li>
             <li><i class="bi bi-check-circle-fill text-primary"></i> Laptop Pribadi (Disarankan)</li>
+            <li><i class="bi bi-check-circle-fill text-primary"></i> Portofolio (Opsional)</li>
           </ul>
         </div>
 
@@ -206,13 +204,6 @@ const faqs = [
               <div>
                 <strong>WhatsApp Admin</strong>
                 <a href={waLink('Halo Admin Saka, saya ingin menanyakan informasi & fasilitas PKL.')} target="_blank" rel="noopener noreferrer" class="fas-contact-link">{SITE.phoneDisplay}</a>
-              </div>
-            </li>
-            <li>
-              <i class="bi bi-envelope-fill text-primary"></i>
-              <div>
-                <strong>Email Resmi</strong>
-                <a href={`mailto:${SITE.email}`} class="fas-contact-link">{SITE.email}</a>
               </div>
             </li>
             <li>
@@ -239,7 +230,7 @@ const faqs = [
         <div class="fas-media-card">
           <div class="fas-media-img">
             <span class="fas-media-badge">Fasilitas Utama</span>
-            <img src="/images/blog/contoh-bab-1-laporan-pkl.webp" alt="Ruang Kerja dan Lab Komputer PKL di Saka" loading="lazy" />
+            <img src="/images/blog/tempat-pkl-jurusan-rpl-fasilitas.webp" alt="Ruang Kerja dan Lab Komputer PKL di Saka" loading="lazy" />
           </div>
           <div class="fas-media-body">
             <h3 class="fas-card-title">Ruang Kerja &amp; Lab Komputer</h3>
@@ -250,7 +241,7 @@ const faqs = [
         <div class="fas-media-card">
           <div class="fas-media-img">
             <span class="fas-media-badge">Konektivitas</span>
-            <img src="/images/blog/evaluasi-seo-pkl.webp" alt="Akses Internet Cepat untuk kegiatan PKL" loading="lazy" />
+            <img src="/images/blog/instalasi-jaringan-jurusan-tkj.webp" alt="Akses Internet Cepat untuk kegiatan PKL" loading="lazy" />
           </div>
           <div class="fas-media-body">
             <h3 class="fas-card-title">Akses Internet Cepat</h3>
@@ -261,7 +252,7 @@ const faqs = [
         <div class="fas-media-card">
           <div class="fas-media-img">
             <span class="fas-media-badge">Kenyamanan</span>
-            <img src="/images/blog/latar-belakang-pkl.webp" alt="Konsumsi dan Area Istirahat peserta PKL" loading="lazy" />
+            <img src="/images/blog/lingkungan-kerja-pkl-malang.webp" alt="Lingkungan Kerja Nyaman dan Area Istirahat peserta PKL" loading="lazy" />
           </div>
           <div class="fas-media-body">
             <h3 class="fas-card-title">Konsumsi &amp; Area Istirahat</h3>
@@ -272,7 +263,7 @@ const faqs = [
         <div class="fas-media-card">
           <div class="fas-media-img">
             <span class="fas-media-badge">Alat &amp; Lisensi</span>
-            <img src="/images/blog/laporan-pkl-bisnis-digital.webp" alt="Perangkat Pendukung dan Lisensi tools kerja" loading="lazy" />
+            <img src="/images/blog/tools-desain-kreatif-dkv.webp" alt="Perangkat Pendukung dan Lisensi tools kerja" loading="lazy" />
           </div>
           <div class="fas-media-body">
             <h3 class="fas-card-title">Perangkat Pendukung &amp; Lisensi</h3>
@@ -300,17 +291,17 @@ const faqs = [
 
         <div class="fas-doc-card">
           <div class="fas-doc-img">
-            <img src="/images/11.webp" alt="Kolaborasi dan Kerja Tim Peserta PKL" loading="lazy" />
+            <img src="/images/blog/kolaborasi-kreatif-siswa-dkv.webp" alt="Kolaborasi dan Kerja Tim Peserta PKL" loading="lazy" />
           </div>
           <div class="fas-media-body">
             <h3 class="fas-card-title">Kolaborasi &amp; Kerja Tim</h3>
-            <p class="fas-card-text">Aksi kolaborasi peserta PKL dalam menyelesaikan proyek nyata di PT Saka.</p>
+            <p class="fas-card-text">Aksi kolaborasi peserta PKL dalam menyelesaikan proyek nyata di Saka Malang.</p>
           </div>
         </div>
 
         <div class="fas-doc-card">
           <div class="fas-doc-img">
-            <img src="/images/14.webp" alt="Presentasi Hasil Kegiatan PKL" loading="lazy" />
+            <img src="/images/blog/rpl-presentasi-proyek.webp" alt="Presentasi Hasil Kegiatan PKL" loading="lazy" />
           </div>
           <div class="fas-media-body">
             <h3 class="fas-card-title">Presentasi Hasil Kegiatan PKL</h3>
@@ -337,7 +328,7 @@ const faqs = [
       position: relative;
       background: #111827;
       color: #ffffff;
-      padding: 3.5rem 0 4.5rem;
+      padding: 3.25rem 0;
       overflow: hidden;
     }
     .fas-hero-bg {
@@ -412,7 +403,7 @@ const faqs = [
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
-      margin-top: -2.25rem;
+      margin-top: 1.75rem;
       position: relative;
       z-index: 3;
       margin-bottom: 1.75rem;
@@ -673,7 +664,7 @@ const faqs = [
       .fas-stats-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 0.75rem;
-        margin-top: -1.5rem;
+        margin-top: 1.25rem;
       }
       .fas-stat-card {
         padding: 0.9rem 0.75rem;
