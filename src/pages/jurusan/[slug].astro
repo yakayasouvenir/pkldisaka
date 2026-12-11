@@ -1,6 +1,10 @@
 ---
-import DetailArticle from '../../components/DetailArticle.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQList from '../../components/FAQList.astro';
+import CTASection from '../../components/CTASection.astro';
 import { getCategoryChildren, type PklPage } from '../../data/pklData';
+import { faqNode } from '../../lib/schema';
+import { waLink } from '../../data/site';
 
 export function getStaticPaths() {
   const children = getCategoryChildren('jurusan').filter((p) => p.slug !== 'tkj');
@@ -15,6 +19,711 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const crumbs = [
+  { name: 'Jurusan', path: '/jurusan/' },
+  { name: page.h1, path: page.path },
+];
+
+type JurusanConfig = {
+  shortName: string;
+  heroImg: string;
+  summaryImg: string;
+  fac1Img: string;
+  fac1Title: string;
+  fac1Desc: string;
+  fac2Img: string;
+  fac2Title: string;
+  fac2Desc: string;
+  subtitle: string;
+  competencies: { icon: string; title: string; desc: string }[];
+  tasks: { icon: string; title: string; items: string[] }[];
+};
+
+const CONFIGS: Record<string, JurusanConfig> = {
+  dkv: {
+    shortName: 'DKV',
+    heroImg: '/images/blog/kegiatan-pkl-dkv-desain-grafis.webp',
+    summaryImg: '/images/blog/kolaborasi-kreatif-siswa-dkv.webp',
+    fac1Img: '/images/blog/tools-desain-kreatif-dkv.webp',
+    fac1Title: 'Studio Desain & Perangkat Kreatif',
+    fac1Desc: 'Ruang kerja kreatif dengan software desain standar industri untuk produksi konten visual.',
+    fac2Img: '/images/blog/evaluasi-desain-anak-dkv.webp',
+    fac2Title: 'Review Karya & Produksi Brand',
+    fac2Desc: 'Sesi evaluasi desain berkala bersama mentor untuk menghasilkan portofolio komersial.',
+    subtitle: 'Program PKL terstruktur di Saka! Kuasai desain grafis, branding visual, konten media sosial, hingga desain kemasan bersama mentor kreatif industri.',
+    competencies: [
+      { icon: 'bi-laptop', title: 'Desain Grafis & Brand', desc: 'Layout, tipografi, warna, dan identitas visual brand.' },
+      { icon: 'bi-briefcase-fill', title: 'Konten Media Sosial', desc: 'Feed Instagram, carousel edukasi, dan materi promosi.' },
+      { icon: 'bi-check-circle-fill', title: 'Desain Kemasan', desc: 'Mockup packaging hampers, souvenir, dan pra-cetak.' },
+      { icon: 'bi-award-fill', title: 'Portofolio Kreatif', desc: 'Kurasi karya nyata siap pakai untuk karier desain.' },
+    ],
+    tasks: [
+      { icon: 'bi-laptop', title: 'Desain Konten Digital', items: ['Feed & Story Instagram', 'Banner Website & Katalog', 'Poster Promosi Kampanye', 'Adaptasi Brand Guideline'] },
+      { icon: 'bi-briefcase-fill', title: 'Branding & Packaging', items: ['Mockup Kemasan Produk', 'Layout Stiker & Label', 'Desain Kartu Ucapan', 'Persiapan File Siap Cetak'] },
+      { icon: 'bi-check-circle-fill', title: 'Dokumentasi & Evaluasi', items: ['Foto Produk Sederhana', 'Revisi Berdasarkan Brief', 'Pengarsipan Aset Desain', 'Presentasi Portofolio'] },
+    ],
+  },
+  rpl: {
+    shortName: 'RPL',
+    heroImg: '/images/blog/tempat-pkl-jurusan-rpl-fasilitas.webp',
+    summaryImg: '/images/blog/pekerjaan-rpl-desain-ui-figma.webp',
+    fac1Img: '/images/blog/pekerjaan-rpl-testing-debugging.webp',
+    fac1Title: 'Ruang Coding & Testing Web',
+    fac1Desc: 'Lingkungan kerja modern dengan internet cepat untuk pengembangan dan uji coba aplikasi web.',
+    fac2Img: '/images/blog/rpl-presentasi-proyek.webp',
+    fac2Title: 'Code Review & Demo Proyek',
+    fac2Desc: 'Sesi review kode dan presentasi hasil pengembangan website bersama mentor developer.',
+    subtitle: 'Program PKL terstruktur di Saka! Kuasai pengembangan website modern, UI/UX, frontend, SEO teknis, hingga deployment proyek nyata bersama mentor industri.',
+    competencies: [
+      { icon: 'bi-laptop', title: 'Frontend & Web Modern', desc: 'HTML, CSS, JavaScript, Astro, dan responsivitas mobile.' },
+      { icon: 'bi-briefcase-fill', title: 'UI/UX & Landing Page', desc: 'Perancangan antarmuka web katalog dan halaman konversi.' },
+      { icon: 'bi-check-circle-fill', title: 'Testing & Optimasi', desc: 'Debugging, optimasi kecepatan, dan perbaikan tampilan.' },
+      { icon: 'bi-award-fill', title: 'Deployment & Git', desc: 'Alur kerja Git, manajemen konten, dan publikasi web.' },
+    ],
+    tasks: [
+      { icon: 'bi-laptop', title: 'Pengembangan Website', items: ['Slicing UI ke HTML/CSS', 'Komponen Responsif Mobile', 'Landing Page & Katalog', 'Integrasi Form & WhatsApp'] },
+      { icon: 'bi-briefcase-fill', title: 'Optimasi & Maintenance', items: ['Perbaikan Bug Tampilan', 'Optimasi Gambar WebP', 'SEO On-Page & Struktur', 'Update Konten Berkala'] },
+      { icon: 'bi-check-circle-fill', title: 'Kolaborasi & Dokumentasi', items: ['Version Control Git', 'Dokumentasi Fitur Web', 'Pengujian Cross-Device', 'Presentasi Proyek Akhir'] },
+    ],
+  },
+  'bisnis-digital': {
+    shortName: 'Bisnis Digital',
+    heroImg: '/images/blog/laporan-pkl-bisnis-digital.webp',
+    summaryImg: '/images/blog/kegiatan-pkl-digital-marketing.webp',
+    fac1Img: '/images/blog/evaluasi-seo-pkl.webp',
+    fac1Title: 'Ruang Riset & Analitik SEO',
+    fac1Desc: 'Praktik riset kata kunci, optimasi website, dan pembacaan performa pencarian organik.',
+    fac2Img: '/images/blog/katalog-online-hampers.webp',
+    fac2Title: 'Pengelolaan Katalog & E-Commerce',
+    fac2Desc: 'Pengelolaan katalog produk digital, copywriting, dan alur komunikasi pelanggan online.',
+    subtitle: 'Program PKL terstruktur di Saka! Kuasai pengelolaan katalog online, digital marketing, penulisan artikel SEO, hingga komunikasi pelanggan bersama mentor industri.',
+    competencies: [
+      { icon: 'bi-laptop', title: 'Katalog & Website', desc: 'Pengelolaan produk online, deskripsi, dan kategori.' },
+      { icon: 'bi-briefcase-fill', title: 'Content & SEO', desc: 'Riset keyword, penulisan artikel SEO, dan optimasi halaman.' },
+      { icon: 'bi-check-circle-fill', title: 'Media Sosial', desc: 'Perencanaan kalender konten, caption, dan evaluasi.' },
+      { icon: 'bi-award-fill', title: 'Customer Service', desc: 'Alur konsultasi pelanggan B2B & WhatsApp Business.' },
+    ],
+    tasks: [
+      { icon: 'bi-laptop', title: 'Pengelolaan Bisnis Online', items: ['Update Katalog Produk', 'Optimasi Deskripsi Produk', 'Riset Kebutuhan Pasar', 'Rekap Data Aktivitas'] },
+      { icon: 'bi-briefcase-fill', title: 'SEO & Content Marketing', items: ['Riset Kata Kunci Google', 'Penulisan Artikel Blog SEO', 'Internal Linking Halaman', 'Monitoring Search Console'] },
+      { icon: 'bi-check-circle-fill', title: 'Promosi & Komunikasi', items: ['Ide & Copywriting Konten', 'Alur Respon Pelanggan', 'Dokumentasi Hasil Kerja', 'Laporan Evaluasi Bulanan'] },
+    ],
+  },
+  pemasaran: {
+    shortName: 'Pemasaran',
+    heroImg: '/images/blog/peluang-kerja-dan-kegiatan-pkl-jurusan-pemasaran.webp',
+    summaryImg: '/images/blog/aktivitas-promosi-siswa-pemasaran.webp',
+    fac1Img: '/images/blog/katalog-online-hampers.webp',
+    fac1Title: 'Praktik Promosi & Katalog',
+    fac1Desc: 'Penyusunan materi penawaran produk, katalog digital, dan strategi promosi online.',
+    fac2Img: '/images/blog/kegiatan-pkl-digital-marketing.webp',
+    fac2Title: 'Mentoring Digital Marketing',
+    fac2Desc: 'Pendampingan langsung menyusun copywriting, konten promosi, dan pelayanan pelanggan.',
+    subtitle: 'Program PKL terstruktur di Saka! Kuasai strategi promosi digital, copywriting, pengelolaan katalog, dan pelayanan pelanggan B2B bersama mentor praktisi.',
+    competencies: [
+      { icon: 'bi-laptop', title: 'Promosi Digital', desc: 'Kampanye media sosial, katalog online, dan materi iklan.' },
+      { icon: 'bi-briefcase-fill', title: 'Copywriting & Konten', desc: 'Penulisan caption persuasif dan deskripsi produk.' },
+      { icon: 'bi-check-circle-fill', title: 'Pelayanan Pelanggan', desc: 'Komunikasi konsultatif dan penanganan pertanyaan klien.' },
+      { icon: 'bi-award-fill', title: 'Analisis Pasar', desc: 'Riset tren produk, kompetitor, dan evaluasi promosi.' },
+    ],
+    tasks: [
+      { icon: 'bi-laptop', title: 'Materi Promosi', items: ['Caption & Script Konten', 'Deskripsi Katalog Produk', 'Ide Kampanye Musiman', 'Publikasi Media Sosial'] },
+      { icon: 'bi-briefcase-fill', title: 'Pelayanan & Penjualan', items: ['Memahami Product Knowledge', 'Alur Konsultasi WhatsApp', 'Pencatatan Kebutuhan Klien', 'Follow-Up Penawaran'] },
+      { icon: 'bi-check-circle-fill', title: 'Evaluasi Pemasaran', items: ['Rekap Aktivitas Promosi', 'Riset Keyword Pelanggan', 'Dokumentasi Laporan PKL', 'Presentasi Hasil Kerja'] },
+    ],
+  },
+  'teknik-grafika': {
+    shortName: 'Teknik Grafika',
+    heroImg: '/images/blog/katalog-online-hampers.webp',
+    summaryImg: '/images/blog/tools-desain-kreatif-dkv.webp',
+    fac1Img: '/images/blog/kegiatan-pkl-dkv-desain-grafis.webp',
+    fac1Title: 'Area Pra-Cetak & Desain',
+    fac1Desc: 'Persiapan file siap cetak, layout kemasan, dan pengecekan warna sesuai standar produksi.',
+    fac2Img: '/images/blog/kolaborasi-kreatif-siswa-dkv.webp',
+    fac2Title: 'Workshop Produksi & Finishing',
+    fac2Desc: 'Pengenalan proses finishing packaging, hardbox, souvenir, dan quality control hasil cetak.',
+    subtitle: 'Program PKL terstruktur di Saka! Kuasai pra-cetak, desain kemasan, cetak digital, hingga finishing packaging dan quality control bersama tim produksi.',
+    competencies: [
+      { icon: 'bi-laptop', title: 'Pra-Cetak Digital', desc: 'Setting layout, bleed, CMYK, dan kesiapan file cetak.' },
+      { icon: 'bi-briefcase-fill', title: 'Desain Packaging', desc: 'Pola kemasan, label produk, dan branding souvenir.' },
+      { icon: 'bi-check-circle-fill', title: 'Finishing & QC', desc: 'Pengecekan kualitas cetak, potong, dan pengemasan.' },
+      { icon: 'bi-award-fill', title: 'Workflow Produksi', desc: 'Alur kerja dari brief klien hingga produk siap kirim.' },
+    ],
+    tasks: [
+      { icon: 'bi-laptop', title: 'Persiapan File Cetak', items: ['Setting Ukuran & Bleed', 'Konversi Warna CMYK', 'Layout Stiker & Label', 'Proofing Sebelum Cetak'] },
+      { icon: 'bi-briefcase-fill', title: 'Produksi & Packaging', items: ['Perakitan Hardbox & Kemasan', 'Finishing Label & Pita', 'Pengecekan Kualitas Fisik', 'Pengemasan Pesanan'] },
+      { icon: 'bi-check-circle-fill', title: 'Dokumentasi Produksi', items: ['Pencatatan Alur Produksi', 'Foto Hasil Jadi Produk', 'Arsip File Master Cetak', 'Laporan Akhir PKL'] },
+    ],
+  },
+  'teknik-informatika': {
+    shortName: 'Teknik Informatika',
+    heroImg: '/images/blog/pekerjaan-anak-magang-informatika-malang.webp',
+    summaryImg: '/images/blog/mentor-magang-informatika.webp',
+    fac1Img: '/images/blog/tempat-pkl-jurusan-rpl-fasilitas.webp',
+    fac1Title: 'Workspace Engineering Modern',
+    fac1Desc: 'Ruang kerja nyaman dengan koneksi cepat untuk pengembangan sistem web dan aplikasi.',
+    fac2Img: '/images/blog/rpl-presentasi-proyek.webp',
+    fac2Title: 'Mentoring & Presentasi Sistem',
+    fac2Desc: 'Diskusi arsitektur web, review kode, dan presentasi hasil proyek bersama praktisi IT.',
+    subtitle: 'Program magang terstruktur di Saka! Kuasai pengembangan sistem web, optimasi performa, manajemen data, dan workflow engineering bersama mentor IT.',
+    competencies: [
+      { icon: 'bi-laptop', title: 'Web Engineering', desc: 'Pengembangan aplikasi web modern & responsif.' },
+      { icon: 'bi-briefcase-fill', title: 'Database & Konten', desc: 'Struktur data, CMS, dan manajemen konten digital.' },
+      { icon: 'bi-check-circle-fill', title: 'Performance & SEO', desc: 'Optimasi Core Web Vitals, aset, dan teknis SEO.' },
+      { icon: 'bi-award-fill', title: 'Team Workflow', desc: 'Kolaborasi Git, dokumentasi teknis, dan QA testing.' },
+    ],
+    tasks: [
+      { icon: 'bi-laptop', title: 'Pengembangan Sistem', items: ['Pembuatan Halaman Web', 'Komponen UI Interaktif', 'Integrasi Data & API', 'Optimasi Mobile View'] },
+      { icon: 'bi-briefcase-fill', title: 'Quality Assurance', items: ['Testing Fungsionalitas', 'Audit PageSpeed & SEO', 'Perbaikan Bug & Error', 'Optimasi Aset Media'] },
+      { icon: 'bi-check-circle-fill', title: 'Dokumentasi Teknis', items: ['Penggunaan Git Workflow', 'Catatan Perubahan Sistem', 'Penyusunan Laporan Magang', 'Demo Hasil Proyek'] },
+    ],
+  },
+  manajemen: {
+    shortName: 'Manajemen',
+    heroImg: '/images/blog/contoh-bab-1-laporan-pkl.webp',
+    summaryImg: '/images/blog/contoh-jurnal-harian-pkl.webp',
+    fac1Img: '/images/blog/lingkungan-kerja-pkl-malang.webp',
+    fac1Title: 'Ruang Kerja Administrasi & Tim',
+    fac1Desc: 'Lingkungan kerja profesional untuk praktik manajemen operasional dan administrasi digital.',
+    fac2Img: '/images/blog/tujuan-pkl-bisnis-digital.webp',
+    fac2Title: 'Koordinasi & Evaluasi Proyek',
+    fac2Desc: 'Pendampingan langsung pengelolaan jadwal, dokumen, dan koordinasi antar divisi.',
+    subtitle: 'Program PKL terstruktur di Saka! Kuasai administrasi digital, manajemen operasional, koordinasi proyek, dan pengelolaan dokumen bersama tim profesional.',
+    competencies: [
+      { icon: 'bi-laptop', title: 'Administrasi Digital', desc: 'Pengarsipan dokumen, spreadsheet, dan rekap data.' },
+      { icon: 'bi-briefcase-fill', title: 'Operasional Bisnis', desc: 'Alur pemesanan, penjadwalan, dan koordinasi tim.' },
+      { icon: 'bi-check-circle-fill', title: 'Komunikasi Klien', desc: 'Pencatatan kebutuhan pelanggan dan laporan berkala.' },
+      { icon: 'bi-award-fill', title: 'Evaluasi Kinerja', desc: 'Penyusunan rekap capaian dan laporan operasional.' },
+    ],
+    tasks: [
+      { icon: 'bi-laptop', title: 'Pengelolaan Dokumen', items: ['Arsip File & Data Digital', 'Rekap Data Operasional', 'Pembuatan Format Laporan', 'Pengelolaan Inventaris'] },
+      { icon: 'bi-briefcase-fill', title: 'Koordinasi Operasional', items: ['Penjadwalan Aktivitas Tim', 'Monitoring Progres Tugas', 'Dukungan Administrasi Klien', 'Evaluasi Alur Kerja'] },
+      { icon: 'bi-check-circle-fill', title: 'Pelaporan & Presentasi', items: ['Rekap Jurnal Harian', 'Analisis Kendala & Solusi', 'Laporan Akhir Magang', 'Presentasi Evaluasi'] },
+    ],
+  },
+  informatika: {
+    shortName: 'Informatika',
+    heroImg: '/images/blog/pekerjaan-magang-informatika.webp',
+    summaryImg: '/images/blog/mentoring-web-developer.webp',
+    fac1Img: '/images/blog/tempat-pkl-jurusan-rpl-fasilitas.webp',
+    fac1Title: 'Ruang Praktik IT & Development',
+    fac1Desc: 'Fasilitas kerja nyaman dengan internet cepat untuk pengembangan web dan sistem digital.',
+    fac2Img: '/images/blog/pekerjaan-rpl-testing-debugging.webp',
+    fac2Title: 'Testing, Debugging & Review',
+    fac2Desc: 'Pendampingan pengujian sistem, optimasi performa, dan evaluasi proyek bersama mentor.',
+    subtitle: 'Program PKL terstruktur di Saka! Kuasai rekayasa web, optimasi sistem digital, manajemen konten, dan praktik kolaborasi tim IT bersama mentor industri.',
+    competencies: [
+      { icon: 'bi-laptop', title: 'Pengembangan Web', desc: 'Frontend modern, layout responsif, dan struktur komponen.' },
+      { icon: 'bi-briefcase-fill', title: 'Sistem & Konten', desc: 'Pengelolaan data web, CMS, dan struktur informasi.' },
+      { icon: 'bi-check-circle-fill', title: 'Testing & Optimasi', desc: 'Debugging, audit performa, dan optimasi teknis.' },
+      { icon: 'bi-award-fill', title: 'Kolaborasi IT', desc: 'Alur kerja Git, dokumentasi, dan presentasi teknis.' },
+    ],
+    tasks: [
+      { icon: 'bi-laptop', title: 'Implementasi Web', items: ['Bangun Halaman Responsif', 'Perbaikan UI & Layout', 'Integrasi Navigasi & Form', 'Optimasi Mobile'] },
+      { icon: 'bi-briefcase-fill', title: 'Optimasi & Keamanan', items: ['Audit Kecepatan Halaman', 'Optimasi Gambar & Aset', 'Pengecekan Link & Route', 'Backup & Pemeliharaan'] },
+      { icon: 'bi-check-circle-fill', title: 'Dokumentasi & Evaluasi', items: ['Log Perubahan Kode', 'Dokumentasi Proyek', 'Penyusunan Laporan PKL', 'Demo Hasil Kerja'] },
+    ],
+  },
+};
+
+const cfg = CONFIGS[page.slug] || CONFIGS.rpl;
+
+const faqs = [
+  {
+    q: `Apakah PKL jurusan ${cfg.shortName} di Saka berbayar atau gratis?`,
+    a: 'Program PKL di Saka tidak dipungut biaya pendaftaran (100% gratis sesuai ketentuan mitra sekolah/kampus).',
+  },
+  {
+    q: 'Apakah siswa atau mahasiswa dari luar Kota Malang bisa mendaftar?',
+    a: `Bisa. Banyak peserta PKL jurusan ${cfg.shortName} di Saka berasal dari berbagai kota di Jawa Timur dan sekitarnya.`,
+  },
+  {
+    q: 'Dokumen apa saja yang perlu disiapkan untuk mendaftar?',
+    a: 'Cukup menyiapkan Surat Pengantar Sekolah / Kampus dan datang untuk interview santai, disarankan membawa laptop pribadi, serta portofolio (opsional).',
+  },
+];
 ---
 
-<DetailArticle page={page} />
+<BaseLayout
+  title={page.title}
+  description={page.metaDescription}
+  path={page.path}
+  crumbs={crumbs}
+  schema={[faqNode(page.path, faqs)]}
+>
+  <!-- 1. HERO BANNER -->
+  <section class="tkj-hero">
+    <div class="tkj-hero-bg" style={`background-image: url('${cfg.heroImg}');`}></div>
+    <div class="tkj-hero-overlay"></div>
+    <div class="container tkj-container tkj-hero-inner">
+      <nav aria-label="Breadcrumb" class="tkj-breadcrumb mb-3">
+        <a href="/">Beranda</a>
+        <span>›</span>
+        <a href="/jurusan/">Jurusan</a>
+        <span>›</span>
+        <span>{page.h1}</span>
+      </nav>
+
+      <div class="tkj-badges mb-3">
+        <span class="tkj-badge-blue">MAGANG / PKL</span>
+        <span class="tkj-badge-dark">JURUSAN {cfg.shortName.toUpperCase()}</span>
+        <span class="tkj-badge-green"><i class="bi bi-check-circle-fill me-1"></i> MITRA RESMI TERVERIFIKASI</span>
+      </div>
+
+      <h1 class="tkj-hero-title">{page.h1}</h1>
+      <p class="tkj-hero-sub">{cfg.subtitle}</p>
+
+      <div class="tkj-hero-stats">
+        <div class="tkj-hs-item">
+          <i class="bi bi-clock-fill"></i>
+          <div><strong>3 – 6 Bulan</strong><span>Durasi Fleksibel</span></div>
+        </div>
+        <div class="tkj-hs-item">
+          <i class="bi bi-briefcase-fill"></i>
+          <div><strong>100% Proyek Industri</strong><span>Riil di Lapangan</span></div>
+        </div>
+        <div class="tkj-hs-item">
+          <i class="bi bi-people-fill"></i>
+          <div><strong>Siswa SMK &amp; Mahasiswa</strong><span>Terbuka untuk PKL</span></div>
+        </div>
+        <div class="tkj-hs-item">
+          <i class="bi bi-award-fill"></i>
+          <div><strong>Sertifikat &amp; Nilai Resmi</strong><span>Dari Mitra</span></div>
+        </div>
+      </div>
+
+      <div class="tkj-hero-verify">
+        <i class="bi bi-check-circle-fill"></i>
+        <span><strong>Status Verifikasi: Mitra Resmi</strong> • Telah diverifikasi oleh pihak berwenang &amp; institusi pendidikan terkait.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT WRAP -->
+  <div class="tkj-main">
+    <div class="container tkj-container">
+
+      <!-- 2. RINGKASAN PROGRAM & KOMPETENSI UTAMA -->
+      <section class="tkj-card-box">
+        <div class="tkj-summary-top">
+          <div>
+            <h2 class="tkj-sec-title">Ringkasan Program &amp; Kompetensi Utama</h2>
+            <p class="tkj-sec-desc mb-0">{cfg.subtitle}</p>
+          </div>
+          <div class="tkj-summary-photo">
+            <img src={cfg.summaryImg} alt={`Kegiatan praktik peserta PKL jurusan ${cfg.shortName} di Saka`} loading="lazy" />
+          </div>
+        </div>
+
+        <div class="tkj-grid-4 mt-4">
+          {cfg.competencies.map((comp) => (
+            <div class="tkj-mini-card">
+              <div class="tkj-ic-sq"><i class={`bi ${comp.icon}`}></i></div>
+              <h3>{comp.title}</h3>
+              <p>{comp.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 3. RINCIAN & INFORMASI PELAKSANAAN -->
+      <section class="tkj-card-box">
+        <div class="tkj-info-header">
+          <div>
+            <h2 class="tkj-sec-title mb-1">Rincian &amp; Informasi Pelaksanaan</h2>
+            <p class="tkj-sec-desc mb-0">Akses Terbuka • Pendaftaran Berjalan Setiap Semester</p>
+          </div>
+          <a href="/dokumen-pkl/laporan-pkl/" class="btn btn-outline-secondary btn-sm fw-semibold">
+            Lihat Panduan / Dokumen
+          </a>
+        </div>
+
+        <div class="tkj-info-body">
+          <div class="tkj-info-cols">
+            <div class="tkj-info-item">
+              <i class="bi bi-geo-alt-fill text-primary"></i>
+              <div><strong>Lokasi</strong><span>Kota Malang (Offline / Hybrid)</span></div>
+            </div>
+            <div class="tkj-info-item">
+              <i class="bi bi-check-circle-fill text-primary"></i>
+              <div><strong>Biaya</strong><span>Gratis / Tanpa Biaya</span></div>
+            </div>
+            <div class="tkj-info-item">
+              <i class="bi bi-clock-fill text-primary"></i>
+              <div><strong>Durasi</strong><span>3 – 6 Bulan</span></div>
+            </div>
+            <div class="tkj-info-item">
+              <i class="bi bi-people-fill text-primary"></i>
+              <div><strong>Syarat</strong><span>Surat Pengantar &amp; Interview</span></div>
+            </div>
+          </div>
+          <div class="tkj-info-actions">
+            <a href="/cara-daftar/" class="btn btn-primary btn-sm fw-bold">Daftar PKL Sekarang</a>
+            <a href={waLink(`Halo Admin Saka, saya peserta jurusan ${cfg.shortName} ingin mendaftar PKL.`)} target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm fw-semibold">
+              <i class="bi bi-whatsapp me-1"></i> Hubungi via WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FOKUS PENUGASAN -->
+      <section class="tkj-card-box">
+        <h2 class="tkj-sec-title mb-3">Fokus Penugasan Jurusan {cfg.shortName}</h2>
+        <div class="tkj-grid-3">
+          {cfg.tasks.map((task) => (
+            <div class="tkj-task-card">
+              <div class="tkj-ic-sq"><i class={`bi ${task.icon}`}></i></div>
+              <h3>{task.title}</h3>
+              <ul>
+                {task.items.map((it) => <li>{it}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. UJI KOMPETENSI & FASILITAS PRAKTIK -->
+      <section class="tkj-card-box">
+        <span class="tkj-mini-eyebrow">FASILITAS &amp; SARANA</span>
+        <h2 class="tkj-sec-title mb-1">Uji Kompetensi &amp; Fasilitas Praktik Terlengkap</h2>
+        <p class="tkj-sec-desc mb-3">Suasana dan kerja nyata dengan peralatan berstandar industri.</p>
+        <div class="tkj-grid-2">
+          <div class="tkj-media-card">
+            <div class="tkj-media-img">
+              <img src={cfg.fac1Img} alt={cfg.fac1Title} loading="lazy" />
+            </div>
+            <div class="tkj-media-body">
+              <h3>{cfg.fac1Title}</h3>
+              <p>{cfg.fac1Desc}</p>
+            </div>
+          </div>
+          <div class="tkj-media-card">
+            <div class="tkj-media-img">
+              <img src={cfg.fac2Img} alt={cfg.fac2Title} loading="lazy" />
+            </div>
+            <div class="tkj-media-body">
+              <h3>{cfg.fac2Title}</h3>
+              <p>{cfg.fac2Desc}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ALUR PELAKSANAAN (6 LANGKAH) -->
+      <section class="tkj-card-box">
+        <span class="tkj-mini-eyebrow">TAHAPAN KEGIATAN</span>
+        <h2 class="tkj-sec-title mb-4">Alur Pelaksanaan PKL {cfg.shortName}</h2>
+        <div class="tkj-steps-6">
+          <div class="tkj-step">
+            <div class="tkj-step-num">01</div>
+            <h4>Pendaftaran &amp; Berkas</h4>
+            <p>Kirim surat pengantar &amp; konfirmasi jadwal.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">02</div>
+            <h4>Pembekalan &amp; Wawancara</h4>
+            <p>Interview santai &amp; penempatan divisi.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">03</div>
+            <h4>Pengenalan SOP &amp; Tools</h4>
+            <p>Pengenalan alur kerja &amp; perangkat.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">04</div>
+            <h4>Praktik &amp; Pendampingan</h4>
+            <p>Pengerjaan proyek riil bersama mentor.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">05</div>
+            <h4>Evaluasi &amp; Laporan Akhir</h4>
+            <p>Penyusunan laporan &amp; review berkala.</p>
+          </div>
+          <div class="tkj-step">
+            <div class="tkj-step-num">06</div>
+            <h4>Ujian &amp; Sertifikasi</h4>
+            <p>Presentasi hasil &amp; penyerahan sertifikat.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SISTEM PENILAIAN -->
+      <section class="tkj-card-box">
+        <h2 class="tkj-sec-title mb-3">Sistem Penilaian &amp; Indikator Kelulusan</h2>
+        <div class="tkj-grid-2">
+          <div class="tkj-score-card">
+            <div class="tkj-score-ring">40%</div>
+            <div>
+              <h3>Kemampuan Teknis</h3>
+              <p>Kompetensi praktik utama sesuai bidang {cfg.shortName}.</p>
+            </div>
+          </div>
+          <div class="tkj-score-card">
+            <div class="tkj-score-ring">20%</div>
+            <div>
+              <h3>Laporan &amp; Presentasi</h3>
+              <p>Dokumentasi jurnal harian &amp; ujian akhir PKL.</p>
+            </div>
+          </div>
+          <div class="tkj-score-card">
+            <div class="tkj-score-ring">20%</div>
+            <div>
+              <h3>Kedisiplinan &amp; Etika</h3>
+              <p>Kehadiran, ketepatan waktu &amp; sikap kerja profesional.</p>
+            </div>
+          </div>
+          <div class="tkj-score-card">
+            <div class="tkj-score-ring">20%</div>
+            <div>
+              <h3>Kerja Tim &amp; Inisiatif</h3>
+              <p>Kolaborasi tim &amp; kecepatan problem solving.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tkj-score-note mt-3">
+          <i class="bi bi-info-circle-fill text-primary"></i>
+          <span>Standar penilaian disesuaikan dengan rubrik kompetensi industri &amp; format nilai sekolah/kampus.</span>
+        </div>
+      </section>
+
+      <!-- 8. PENDAMPINGAN MENTOR -->
+      <section class="tkj-card-box tkj-mentor-box">
+        <div>
+          <h2 class="tkj-sec-title mb-1">Pendampingan Mentor Lapangan</h2>
+          <p class="tkj-sec-desc mb-0">
+            Setiap peserta dibimbing langsung oleh mentor &amp; praktisi ahli di bidangnya, memastikan bimbingan teknis intensif, evaluasi mingguan, dan pendampingan penuh.
+          </p>
+        </div>
+        <div class="tkj-mentor-avatars">
+          <img src="/images/penulis-evan.webp" alt="Mentor Praktisi Saka Malang" loading="lazy" />
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 9. FAQ -->
+  <FAQList items={faqs} id={`faq-${page.slug}`} title="Pertanyaan yang Sering Diajukan (FAQ)" />
+
+  <!-- 10. CTA -->
+  <CTASection />
+
+  <style>
+    .tkj-container { max-width: 1120px; }
+
+    /* HERO */
+    .tkj-hero {
+      position: relative;
+      background: #111827;
+      color: #ffffff;
+      padding: 3rem 0 2.5rem;
+      overflow: hidden;
+    }
+    .tkj-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.85;
+    }
+    .tkj-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 15, 18, 0.84) 0%, rgba(15, 15, 18, 0.62) 55%, rgba(15, 15, 18, 0.3) 100%);
+    }
+    .tkj-hero-inner { position: relative; z-index: 2; }
+    .tkj-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .tkj-breadcrumb a { color: rgba(255, 255, 255, 0.94); text-decoration: none; }
+    .tkj-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tkj-badge-blue, .tkj-badge-dark, .tkj-badge-green {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+    }
+    .tkj-badge-blue { background: #2563eb; color: #ffffff; }
+    .tkj-badge-dark { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .tkj-badge-green { background: #059669; color: #ffffff; }
+
+    .tkj-hero-title {
+      font-size: clamp(1.9rem, 3.3vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 680px;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+    .tkj-hero-sub {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 640px;
+      margin-bottom: 1.5rem;
+    }
+    .tkj-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+    .tkj-hs-item { display: flex; align-items: center; gap: 0.65rem; }
+    .tkj-hs-item i { font-size: 1.1rem; color: #60a5fa; }
+    .tkj-hs-item strong { display: block; font-size: 0.88rem; color: #ffffff; }
+    .tkj-hs-item span { font-size: 0.76rem; color: rgba(255, 255, 255, 0.78); }
+    .tkj-hero-verify {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(5, 150, 105, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #ecfdf5;
+      font-size: 0.8rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    /* MAIN */
+    .tkj-main { background: #f8fafc; padding: 2rem 0 2.5rem; }
+    .tkj-card-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .tkj-mini-eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    .tkj-sec-title { font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-bottom: 0.45rem; }
+    .tkj-sec-desc { font-size: 0.93rem; line-height: 1.6; color: #475569; }
+
+    /* SUMMARY TOP */
+    .tkj-summary-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: center; }
+    .tkj-summary-photo { height: 155px; border-radius: 10px; overflow: hidden; }
+    .tkj-summary-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* GRIDS */
+    .tkj-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .tkj-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
+    .tkj-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; }
+
+    .tkj-mini-card, .tkj-task-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+    .tkj-ic-sq {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: #eff6ff; color: #2563eb;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 0.7rem;
+    }
+    .tkj-mini-card h3, .tkj-task-card h3 { font-size: 0.96rem; font-weight: 700; color: #0f172a; margin-bottom: 0.4rem; }
+    .tkj-mini-card p { font-size: 0.85rem; line-height: 1.55; color: #475569; margin: 0; }
+    .tkj-task-card ul { padding-left: 1.1rem; margin: 0; font-size: 0.88rem; line-height: 1.65; color: #475569; }
+
+    /* INFO BOX */
+    .tkj-info-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem;
+      padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; margin-bottom: 1rem;
+    }
+    .tkj-info-body { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
+    .tkj-info-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; flex: 1; }
+    .tkj-info-item { display: flex; align-items: flex-start; gap: 0.55rem; }
+    .tkj-info-item strong { display: block; font-size: 0.86rem; color: #0f172a; }
+    .tkj-info-item span { font-size: 0.82rem; color: #64748b; }
+    .tkj-info-actions { display: flex; flex-direction: column; gap: 0.5rem; min-width: 190px; }
+
+    /* MEDIA CARDS */
+    .tkj-media-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+    .tkj-media-img { height: 185px; overflow: hidden; }
+    .tkj-media-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tkj-media-body { padding: 1rem 1.15rem; }
+    .tkj-media-body h3 { font-size: 0.98rem; font-weight: 700; color: #0f172a; margin-bottom: 0.3rem; }
+    .tkj-media-body p { font-size: 0.86rem; color: #475569; margin: 0; }
+
+    /* 6-STEP TIMELINE */
+    .tkj-steps-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.85rem; position: relative; }
+    .tkj-steps-6::before {
+      content: ''; position: absolute; top: 16px; left: 8%; right: 8%;
+      height: 2px; background: #cbd5e1; z-index: 0;
+    }
+    .tkj-step { text-align: center; position: relative; z-index: 1; }
+    .tkj-step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #2563eb; color: #ffffff; font-weight: 800; font-size: 0.78rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 0.65rem; box-shadow: 0 0 0 4px #ffffff;
+    }
+    .tkj-step h4 { font-size: 0.84rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+    .tkj-step p { font-size: 0.78rem; color: #64748b; margin: 0; line-height: 1.45; }
+
+    /* SCORE CARDS */
+    .tkj-score-card {
+      display: flex; align-items: center; gap: 1rem;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.15rem;
+    }
+    .tkj-score-ring {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 3px solid #2563eb; color: #2563eb; font-weight: 800; font-size: 0.84rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #ffffff;
+    }
+    .tkj-score-card h3 { font-size: 0.96rem; font-weight: 700; color: #0f172a; margin-bottom: 0.2rem; }
+    .tkj-score-card p { font-size: 0.84rem; color: #475569; margin: 0; }
+    .tkj-score-note {
+      display: flex; align-items: center; gap: 0.55rem;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+      padding: 0.65rem 1rem; font-size: 0.84rem; color: #1e40af;
+    }
+
+    /* MENTOR BOX */
+    .tkj-mentor-box { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .tkj-mentor-avatars img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid #eff6ff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 991.98px) {
+      .tkj-hero-stats, .tkj-grid-4, .tkj-info-cols { grid-template-columns: repeat(2, 1fr); }
+      .tkj-summary-top, .tkj-grid-3 { grid-template-columns: 1fr; }
+      .tkj-steps-6 { grid-template-columns: repeat(3, 1fr); }
+      .tkj-steps-6::before { display: none; }
+    }
+    @media (max-width: 767.98px) {
+      .tkj-card-box { padding: 1.15rem; }
+      .tkj-hero-stats { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; padding: 0.85rem; }
+      .tkj-info-body { flex-direction: column; align-items: stretch; }
+      .tkj-info-cols { grid-template-columns: repeat(2, 1fr); width: 100%; gap: 0.85rem; }
+      .tkj-info-actions { width: 100%; min-width: 0; }
+      .tkj-grid-2, .tkj-grid-3, .tkj-grid-4, .tkj-steps-6 {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        gap: 0.85rem; padding-bottom: 0.6rem;
+      }
+      .tkj-grid-2 > *, .tkj-grid-3 > *, .tkj-grid-4 > *, .tkj-steps-6 > * {
+        flex: 0 0 82%; scroll-snap-align: start;
+      }
+      .tkj-mentor-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</BaseLayout>
