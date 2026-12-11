@@ -14,7 +14,7 @@ const {
   title,
   lead,
   crumbs = [],
-  bgImage = '/images/13.webp',
+  bgImage = '/images/blog/tujuan-pkl-bisnis-digital.webp',
 } = Astro.props;
 ---
 
@@ -23,10 +23,66 @@ const {
   style={bgImage ? `--hero-bg: url('${bgImage}');` : undefined}
 >
   {bgImage && <div class="page-hero-overlay" aria-hidden="true" />}
-  <div class="container position-relative" style="z-index: 2;">
+  <div class="container page-hero-container position-relative" style="z-index: 2;">
     {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
     {eyebrow && <span class="page-badge">{eyebrow}</span>}
     <h1 class="page-hero-title">{title}</h1>
     {lead && <p class="page-hero-lead">{lead}</p>}
   </div>
 </header>
+
+<style>
+  .page-hero {
+    position: relative;
+    background-color: #111827;
+    background-image: var(--hero-bg);
+    background-size: cover;
+    background-position: center;
+    padding: 3.25rem 0;
+    color: #ffffff;
+    overflow: hidden;
+  }
+  .page-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 15, 18, 0.78) 0%, rgba(15, 15, 18, 0.52) 55%, rgba(15, 15, 18, 0.24) 100%) !important;
+    z-index: 1;
+  }
+  .page-hero-container {
+    max-width: 1120px;
+  }
+  .page-badge {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+  }
+  .page-hero-title {
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.22;
+    color: #ffffff;
+    max-width: 720px;
+    margin-bottom: 0.85rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  .page-hero-lead {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 660px;
+    margin-bottom: 0;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  }
+  @media (max-width: 767.98px) {
+    .page-hero {
+      padding: 2.4rem 0;
+    }
+  }
+</style>
