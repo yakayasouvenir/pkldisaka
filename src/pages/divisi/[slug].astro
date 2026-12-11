@@ -1,6 +1,9 @@
 ---
-import DetailArticle from '../../components/DetailArticle.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQList from '../../components/FAQList.astro';
+import CTASection from '../../components/CTASection.astro';
 import { getCategoryChildren, type PklPage } from '../../data/pklData';
+import { faqNode } from '../../lib/schema';
 
 export function getStaticPaths() {
   const children = getCategoryChildren('divisi');
@@ -15,6 +18,661 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const crumbs = [
+  { name: 'Divisi', path: '/divisi/' },
+  { name: page.h1, path: page.path },
+];
+
+type DivisiConfig = {
+  shortName: string;
+  heroImg: string;
+  summaryImg: string;
+  subtitle: string;
+  skills: { icon: string; title: string; desc: string; tags: string[] }[];
+  docs: { img: string; title: string; desc: string }[];
+  sops: { title: string; desc: string }[];
+  mentorTip: string;
+  related: { href: string; label: string }[];
+};
+
+const CONFIGS: Record<string, DivisiConfig> = {
+  'seo-website': {
+    shortName: 'SEO & Website',
+    heroImg: '/images/blog/evaluasi-seo-pkl.webp',
+    summaryImg: '/images/blog/tempat-pkl-jurusan-rpl-fasilitas.webp',
+    subtitle: 'Tugas peserta PKL di divisi SEO & Website meliputi riset kata kunci, optimasi on-page/off-page, audit SEO, hingga analisis performa dan pengelolaan web.',
+    skills: [
+      { icon: 'bi-search', title: 'Riset Kata Kunci & Kompetitor', desc: 'Search intent, keyword mapping, dan analisis peluang topik.', tags: ['Keyword Research', 'SEO Tools'] },
+      { icon: 'bi-laptop', title: 'Optimasi On-Page SEO', desc: 'Meta tags, heading hierarchy, internal link, dan struktur artikel.', tags: ['On-Page', 'AEO/GEO'] },
+      { icon: 'bi-check-circle-fill', title: 'SEO Teknis & Audit Website', desc: 'Crawlability, sitemap, Core Web Vitals, dan optimasi aset.', tags: ['Technical SEO', 'Site Audit'] },
+      { icon: 'bi-briefcase-fill', title: 'Analisis Performa & Reporting', desc: 'Google Search Console, monitoring impresi, dan laporan bulanan.', tags: ['Analytics', 'Reporting'] },
+    ],
+    docs: [
+      { img: '/images/blog/evaluasi-seo-pkl.webp', title: 'Riset Kata Kunci & Audit Web', desc: 'Siswa menganalisis query pencarian dan struktur halaman website.' },
+      { img: '/images/blog/tempat-pkl-jurusan-rpl-fasilitas.webp', title: 'Optimasi Konten & On-Page', desc: 'Penerapan struktur heading, meta tag, dan internal link.' },
+      { img: '/images/blog/bimbingan-mentor-pkl-di-saka.webp', title: 'Diskusi Bersama Mentor SEO', desc: 'Review mingguan progres optimasi dan performa pencarian.' },
+    ],
+    sops: [
+      { title: 'Orientasi & Pengenalan Budaya Kerja', desc: 'Onboarding, pengenalan target website, dan alur kerja divisi.' },
+      { title: 'Riset Kata Kunci & Audit Teknis', desc: 'Pemetaan kata kunci potensial dan audit teknis halaman.' },
+      { title: 'Optimasi Konten & On-Page SEO', desc: 'Implementasi perbaikan konten, struktur heading, dan internal link.' },
+      { title: 'Evaluasi & Analisis Performa', desc: 'Monitoring trafik organik, audit berkala, dan pelaporan hasil.' },
+    ],
+    mentorTip: 'Fokus pada riset kata kunci yang relevan dengan kebutuhan pembaca dan evaluasi performa secara konsisten di Google Search Console.',
+    related: [
+      { href: '/jurusan/rpl/', label: 'Praktik Kerja Lapangan Jurusan RPL' },
+      { href: '/divisi/digital-marketing/', label: 'Praktik Kerja di Divisi Digital Marketing' },
+      { href: '/blog/contoh-laporan-pkl-bisnis-digital/', label: 'Contoh Laporan PKL Bisnis Digital Lengkap' },
+    ],
+  },
+  'digital-marketing': {
+    shortName: 'Digital Marketing',
+    heroImg: '/images/blog/kegiatan-pkl-digital-marketing.webp',
+    summaryImg: '/images/blog/laporan-pkl-bisnis-digital.webp',
+    subtitle: 'Pelajari strategi kampanye pemasaran online, riset pasar, copywriting, pengelolaan katalog produk, hingga analisis performa promosi digital.',
+    skills: [
+      { icon: 'bi-search', title: 'Riset Pasar & Audiens', desc: 'Pemetaan target pelanggan, tren produk, dan analisis kompetitor.', tags: ['Market Research', 'Buyer Persona'] },
+      { icon: 'bi-laptop', title: 'Strategi Kampanye Digital', desc: 'Perencanaan promosi media sosial, katalog online, dan funnel.', tags: ['Campaign', 'Funnel'] },
+      { icon: 'bi-check-circle-fill', title: 'Copywriting & Penawaran', desc: 'Menulis deskripsi produk dan materi promosi yang persuasif.', tags: ['Copywriting', 'Conversion'] },
+      { icon: 'bi-briefcase-fill', title: 'Evaluasi & Reporting', desc: 'Rekap capaian kampanye dan evaluasi performa pemasaran.', tags: ['Analytics', 'Reporting'] },
+    ],
+    docs: [
+      { img: '/images/blog/kegiatan-pkl-digital-marketing.webp', title: 'Perencanaan Kampanye Digital', desc: 'Menyusun rencana konten dan promosi produk secara terstruktur.' },
+      { img: '/images/blog/katalog-online-hampers.webp', title: 'Pengelolaan Katalog Produk', desc: 'Memperbarui informasi dan penawaran produk di website.' },
+      { img: '/images/blog/tujuan-pkl-bisnis-digital.webp', title: 'Evaluasi Bersama Mentor', desc: 'Review mingguan hasil kampanye dan strategi optimasi.' },
+    ],
+    sops: [
+      { title: 'Orientasi & Product Knowledge', desc: 'Memahami keunggulan produk, target pasar, dan standar komunikasi brand.' },
+      { title: 'Riset Pasar & Perencanaan', desc: 'Menyusun ide kampanye dan jadwal publikasi promosi.' },
+      { title: 'Eksekusi Promosi & Katalog', desc: 'Publikasi materi promosi, update katalog, dan komunikasi pelanggan.' },
+      { title: 'Evaluasi & Pelaporan', desc: 'Merekap hasil aktivitas promosi dan menyusun laporan berkala.' },
+    ],
+    mentorTip: 'Pahami masalah utama calon pelanggan sebelum menulis materi promosi agar pesan pemasaran terasa natural dan tepat sasaran.',
+    related: [
+      { href: '/jurusan/bisnis-digital/', label: 'Praktik Kerja Lapangan Jurusan Bisnis Digital' },
+      { href: '/divisi/seo-website/', label: 'Praktik Kerja di Divisi SEO & Website' },
+      { href: '/divisi/social-media/', label: 'Praktik Kerja di Divisi Social Media' },
+    ],
+  },
+  'social-media': {
+    shortName: 'Social Media',
+    heroImg: '/images/blog/aktivitas-promosi-siswa-pemasaran.webp',
+    summaryImg: '/images/blog/kolaborasi-kreatif-siswa-dkv.webp',
+    subtitle: 'Kuasai pengelolaan akun media sosial bisnis mulai dari kalender editorial, penulisan caption, interaksi audiens, hingga analisis insight.',
+    skills: [
+      { icon: 'bi-laptop', title: 'Content Calendar & Planning', desc: 'Menyusun jadwal posting rutin dan tema konten bulanan.', tags: ['Editorial Plan', 'Scheduling'] },
+      { icon: 'bi-check-circle-fill', title: 'Caption & Storytelling', desc: 'Menulis caption menarik, hook, CTA, dan riset hashtag.', tags: ['Copywriting', 'Hashtag'] },
+      { icon: 'bi-people-fill', title: 'Community & Engagement', desc: 'Menjaga interaksi komentar, DM, dan respons audiens.', tags: ['Engagement', 'Admin Sosmed'] },
+      { icon: 'bi-briefcase-fill', title: 'Social Media Insight', desc: 'Membaca jangkauan, interaksi, dan evaluasi performa konten.', tags: ['Insights', 'Reporting'] },
+    ],
+    docs: [
+      { img: '/images/blog/aktivitas-promosi-siswa-pemasaran.webp', title: 'Perencanaan Kalender Konten', desc: 'Menyusun ide dan jadwal publikasi Instagram & TikTok.' },
+      { img: '/images/blog/kolaborasi-kreatif-siswa-dkv.webp', title: 'Kolaborasi Desain & Caption', desc: 'Bekerja sama dengan tim desain untuk materi visual siap tayang.' },
+      { img: '/images/blog/tujuan-pkl-bisnis-digital.webp', title: 'Review Insight Mingguan', desc: 'Evaluasi performa konten bersama mentor media sosial.' },
+    ],
+    sops: [
+      { title: 'Orientasi Brand & Tone of Voice', desc: 'Memahami karakter audiens dan gaya bahasa akun bisnis.' },
+      { title: 'Penyusunan Kalender Konten', desc: 'Riset tren dan penjadwalan topik konten mingguan.' },
+      { title: 'Produksi & Publikasi', desc: 'Koordinasi visual, penulisan caption, dan unggah terjadwal.' },
+      { title: 'Evaluasi Insight', desc: 'Merekap jangkauan dan interaksi untuk optimasi minggu berikutnya.' },
+    ],
+    mentorTip: 'Konsistensi jadwal tayang dan kualitas hook di 3 detik pertama sangat menentukan performa konten media sosial.',
+    related: [
+      { href: '/divisi/content-creator/', label: 'Praktik Kerja di Divisi Content Creator' },
+      { href: '/divisi/desain-grafis/', label: 'Praktik Kerja di Divisi Desain Grafis' },
+      { href: '/jurusan/pemasaran/', label: 'Praktik Kerja Lapangan Jurusan Pemasaran' },
+    ],
+  },
+  'foto-video-produk': {
+    shortName: 'Foto & Video Produk',
+    heroImg: '/images/pkl-foto-video.jpg',
+    summaryImg: '/images/blog/kegiatan-pkl-dkv-desain-grafis.webp',
+    subtitle: 'Praktik langsung memproduksi katalog visual komersial, pengaturan pencahayaan studio, komposisi produk, hingga editing foto dan video promosi.',
+    skills: [
+      { icon: 'bi-laptop', title: 'Fotografi Produk Komersial', desc: 'Komposisi, angle, properti foto, dan pencahayaan studio.', tags: ['Product Photo', 'Lighting'] },
+      { icon: 'bi-briefcase-fill', title: 'Videografi Promosi', desc: 'Pengambilan video b-roll produk untuk katalog dan Reels.', tags: ['Videography', 'B-Roll'] },
+      { icon: 'bi-check-circle-fill', title: 'Editing & Color Grading', desc: 'Retouching foto produk dan penyelarasan warna visual.', tags: ['Retouching', 'Color Grading'] },
+      { icon: 'bi-award-fill', title: 'Manajemen Aset Visual', desc: 'Pengarsipan file foto/video siap pakai untuk katalog web.', tags: ['Asset Library', 'Katalog'] },
+    ],
+    docs: [
+      { img: '/images/pkl-foto-video.jpg', title: 'Pemotretan Produk Studio', desc: 'Pengaturan lighting dan komposisi foto produk hampers.' },
+      { img: '/images/blog/tools-desain-kreatif-dkv.webp', title: 'Editing & Retouching', desc: 'Proses seleksi foto, color grading, dan ekspor aset.' },
+      { img: '/images/blog/evaluasi-desain-anak-dkv.webp', title: 'Review Hasil Visual', desc: 'Evaluasi kualitas foto dan video bersama mentor kreatif.' },
+    ],
+    sops: [
+      { title: 'Brief Produk & Referensi Visual', desc: 'Memahami konsep foto dan moodboard yang dibutuhkan.' },
+      { title: 'Setup Pencahayaan & Properti', desc: 'Menyiapkan background, lighting, dan tata letak produk.' },
+      { title: 'Pengambilan Foto & Video', desc: 'Eksekusi pemotretan berbagai angle dan video detail produk.' },
+      { title: 'Editing & Pengarsipan', desc: 'Retouching, ekspor format web, dan penyimpanan folder rapi.' },
+    ],
+    mentorTip: 'Kebersihan produk dan pencahayaan yang rapi saat pemotretan akan menghemat banyak waktu saat proses editing.',
+    related: [
+      { href: '/jurusan/dkv/', label: 'Praktik Kerja Lapangan Jurusan DKV' },
+      { href: '/divisi/content-creator/', label: 'Praktik Kerja di Divisi Content Creator' },
+      { href: '/divisi/desain-grafis/', label: 'Praktik Kerja di Divisi Desain Grafis' },
+    ],
+  },
+  'content-creator': {
+    shortName: 'Content Creator',
+    heroImg: '/images/blog/kolaborasi-kreatif-siswa-dkv.webp',
+    summaryImg: '/images/blog/aktivitas-promosi-siswa-pemasaran.webp',
+    subtitle: 'Kembangkan ide konten kreatif, penulisan naskah video pendek, produksi Reels/TikTok, dan storytelling brand yang menarik perhatian audiens.',
+    skills: [
+      { icon: 'bi-search', title: 'Riset Tren & Ide Konten', desc: 'Mengamati format video viral dan adaptasi untuk produk.', tags: ['Trend Research', 'Ideation'] },
+      { icon: 'bi-laptop', title: 'Scriptwriting & Storyboard', desc: 'Menyusun hook, alur cerita singkat, dan call-to-action.', tags: ['Scriptwriting', 'Hook'] },
+      { icon: 'bi-check-circle-fill', title: 'Produksi Video Pendek', desc: 'Pengambilan video menggunakan smartphone/kamera dan audio.', tags: ['Reels', 'TikTok'] },
+      { icon: 'bi-briefcase-fill', title: 'Editing Video Cepat', desc: 'Cut-to-cut, subtitle, transisi rapi, dan backsound.', tags: ['Video Editing', 'CapCut'] },
+    ],
+    docs: [
+      { img: '/images/blog/kolaborasi-kreatif-siswa-dkv.webp', title: 'Brainstorming Ide Konten', desc: 'Diskusi konsep video pendek bersama tim kreatif.' },
+      { img: '/images/pkl-foto-video.jpg', title: 'Produksi Video Reels', desc: 'Pengambilan gambar produk dan behind-the-scenes.' },
+      { img: '/images/blog/evaluasi-desain-anak-dkv.webp', title: 'Review & Publikasi', desc: 'Pengecekan alur editing sebelum diunggah ke media sosial.' },
+    ],
+    sops: [
+      { title: 'Riset Tren & Brief Konten', desc: 'Mencari referensi konten relevan sesuai target audiens.' },
+      { title: 'Penulisan Script & Hook', desc: 'Menyusun naskah singkat dan daftar shot video.' },
+      { title: 'Shooting & Editing', desc: 'Pengambilan video, editing, penambahan teks, dan audio.' },
+      { title: 'Review & Evaluasi', desc: 'Revisi bersama mentor dan pemantauan performa tayang.' },
+    ],
+    mentorTip: 'Buat konten yang memberi manfaat atau menjawab rasa penasaran audiens, bukan sekadar hard-selling.',
+    related: [
+      { href: '/divisi/social-media/', label: 'Praktik Kerja di Divisi Social Media' },
+      { href: '/divisi/foto-video-produk/', label: 'Praktik Kerja di Divisi Foto & Video Produk' },
+      { href: '/jurusan/dkv/', label: 'Praktik Kerja Lapangan Jurusan DKV' },
+    ],
+  },
+  'desain-grafis': {
+    shortName: 'Desain Grafis',
+    heroImg: '/images/blog/kegiatan-pkl-dkv-desain-grafis.webp',
+    summaryImg: '/images/blog/tools-desain-kreatif-dkv.webp',
+    subtitle: 'Asah kemampuan desain komunikasi visual melalui pengerjaan materi promosi, feed media sosial, identitas brand, hingga layout katalog dan kemasan.',
+    skills: [
+      { icon: 'bi-laptop', title: 'Desain Promosi & Sosmed', desc: 'Feed, carousel, banner website, dan poster kampanye.', tags: ['Visual Design', 'Layout'] },
+      { icon: 'bi-briefcase-fill', title: 'Branding & Identitas', desc: 'Penerapan warna, tipografi, dan konsistensi brand.', tags: ['Brand Identity', 'Typography'] },
+      { icon: 'bi-check-circle-fill', title: 'Mockup & Pra-Cetak', desc: 'Desain label, stiker, kartu ucapan, dan kemasan.', tags: ['Mockup', 'Print Ready'] },
+      { icon: 'bi-award-fill', title: 'Kurasi Portofolio', desc: 'Menyusun karya terbaik menjadi portofolio profesional.', tags: ['Portfolio', 'Case Study'] },
+    ],
+    docs: [
+      { img: '/images/blog/kegiatan-pkl-dkv-desain-grafis.webp', title: 'Perancangan Desain Visual', desc: 'Eksekusi brief desain promosi menggunakan software grafis.' },
+      { img: '/images/blog/tools-desain-kreatif-dkv.webp', title: 'Eksplorasi Layout & Warna', desc: 'Penyesuaian tipografi dan hirarki informasi desain.' },
+      { img: '/images/blog/evaluasi-desain-anak-dkv.webp', title: 'Review Karya Bersama Mentor', desc: 'Diskusi revisi dan penyempurnaan sebelum finalisasi.' },
+    ],
+    sops: [
+      { title: 'Memahami Brief & Referensi', desc: 'Membaca tujuan desain, ukuran, dan identitas brand.' },
+      { title: 'Sketsa & Konsep Layout', desc: 'Menyusun hirarki teks, visual, dan komposisi warna.' },
+      { title: 'Eksekusi & Revisi', desc: 'Pembuatan desain digital dan perbaikan sesuai masukan mentor.' },
+      { title: 'Ekspor & Pengarsipan', desc: 'Menyiapkan file final siap unggah atau siap cetak.' },
+    ],
+    mentorTip: 'Desain yang baik bukan yang paling ramai, melainkan yang pesannya paling cepat terbaca dalam sekali lihat.',
+    related: [
+      { href: '/jurusan/dkv/', label: 'Praktik Kerja Lapangan Jurusan DKV' },
+      { href: '/divisi/packaging/', label: 'Praktik Kerja di Divisi Packaging & Kemasan' },
+      { href: '/divisi/social-media/', label: 'Praktik Kerja di Divisi Social Media' },
+    ],
+  },
+  'produksi-souvenir': {
+    shortName: 'Produksi Souvenir',
+    heroImg: '/images/pkl-produksi-merchandise.jpg',
+    summaryImg: '/images/blog/katalog-online-hampers.webp',
+    subtitle: 'Pelajari alur kerja produksi merchandise dan souvenir corporate mulai dari pengenalan material, persiapan cetak, finishing, hingga quality control.',
+    skills: [
+      { icon: 'bi-briefcase-fill', title: 'Pengenalan Material & Produk', desc: 'Memahami jenis souvenir, tumbler, notebook, dan bahan cetak.', tags: ['Merchandise', 'Material'] },
+      { icon: 'bi-laptop', title: 'Persiapan Desain Produksi', desc: 'Pengecekan ukuran logo, posisi cetak, dan kelayakan file.', tags: ['Pre-Press', 'Custom Logo'] },
+      { icon: 'bi-check-circle-fill', title: 'Finishing & Quality Control', desc: 'Pemeriksaan kerapian hasil cetak dan kelengkapan produk.', tags: ['Quality Control', 'Finishing'] },
+      { icon: 'bi-award-fill', title: 'Alur Kerja Pesanan B2B', desc: 'Manajemen waktu produksi untuk pesanan instansi/perusahaan.', tags: ['B2B Workflow', 'Produksi'] },
+    ],
+    docs: [
+      { img: '/images/pkl-produksi-merchandise.jpg', title: 'Proses Produksi Merchandise', desc: 'Penyiapan produk custom sesuai spesifikasi pesanan klien.' },
+      { img: '/images/blog/katalog-online-hampers.webp', title: 'Quality Control Produk', desc: 'Pemeriksaan detail hasil cetak sebelum tahap pengemasan.' },
+      { img: '/images/blog/lingkungan-kerja-pkl-malang.webp', title: 'Koordinasi Tim Produksi', desc: 'Sinkronisasi jadwal pengerjaan dengan tim desain & packaging.' },
+    ],
+    sops: [
+      { title: 'Cek Work Order & Spesifikasi', desc: 'Memastikan jumlah, warna, dan detail custom pesanan.' },
+      { title: 'Persiapan Bahan & File', desc: 'Menyiapkan material produk dan validasi layout logo.' },
+      { title: 'Proses Produksi & Finishing', desc: 'Pelaksanaan produksi sesuai standar kerapian perusahaan.' },
+      { title: 'Quality Control & Serah Terima', desc: 'Pengecekan akhir sebelum diteruskan ke divisi packaging.' },
+    ],
+    mentorTip: 'Ketelitian pada tahap quality control adalah kunci kepuasan klien corporate pada setiap pesanan souvenir.',
+    related: [
+      { href: '/divisi/packaging/', label: 'Praktik Kerja di Divisi Packaging & Kemasan' },
+      { href: '/jurusan/teknik-grafika/', label: 'Praktik Kerja Lapangan Jurusan Teknik Grafika' },
+      { href: '/divisi/desain-grafis/', label: 'Praktik Kerja di Divisi Desain Grafis' },
+    ],
+  },
+  packaging: {
+    shortName: 'Packaging & Kemasan',
+    heroImg: '/images/blog/katalog-online-hampers.webp',
+    summaryImg: '/images/pkl-produksi-merchandise.jpg',
+    subtitle: 'Kuasai teknik pengemasan eksklusif hampers corporate, perakitan hardbox, pemilihan material pelindung, dan standar kerapian pengiriman.',
+    skills: [
+      { icon: 'bi-briefcase-fill', title: 'Struktur & Perakitan Box', desc: 'Teknik merakit hardbox, sleeve, dan tata letak isi hampers.', tags: ['Hardbox', 'Packaging'] },
+      { icon: 'bi-check-circle-fill', title: 'Estetika & Finishing', desc: 'Pemasangan pita, kartu ucapan, segel, dan detail visual.', tags: ['Finishing', 'Estetika'] },
+      { icon: 'bi-laptop', title: 'Keamanan Pengiriman', desc: 'Standar pengemasan aman untuk pengiriman dalam & luar kota.', tags: ['Safe Packing', 'QC'] },
+      { icon: 'bi-award-fill', title: 'Manajemen Inventaris', desc: 'Pencatatan stok bahan kemasan dan kerapian area kerja.', tags: ['Inventory', 'SOP'] },
+    ],
+    docs: [
+      { img: '/images/blog/katalog-online-hampers.webp', title: 'Penataan Hampers Corporate', desc: 'Menyusun produk ke dalam hardbox dengan standar estetika tinggi.' },
+      { img: '/images/pkl-produksi-merchandise.jpg', title: 'Finishing & Pengecekan', desc: 'Memastikan kelengkapan kartu, pita, dan kondisi kemasan.' },
+      { img: '/images/blog/lingkungan-kerja-pkl-malang.webp', title: 'Koordinasi Pengiriman', desc: 'Pengelompokan paket siap kirim sesuai daftar pesanan.' },
+    ],
+    sops: [
+      { title: 'Pengecekan Kelengkapan Isi', desc: 'Memastikan seluruh item hampers sesuai daftar pesanan.' },
+      { title: 'Perakitan & Penataan Kemasan', desc: 'Menata produk dengan rapi, simetris, dan aman.' },
+      { title: 'Finishing Visual', desc: 'Pemasangan kartu ucapan, stiker segel, dan aksesoris kemasan.' },
+      { title: 'QC Akhir & Packing Kirim', desc: 'Pemeriksaan akhir dan pengemasan pelindung untuk pengiriman.' },
+    ],
+    mentorTip: 'Kemasan adalah kesan pertama yang dilihat penerima—kerapian setiap lipatan dan detail sangat menentukan nilai produk.',
+    related: [
+      { href: '/divisi/produksi-souvenir/', label: 'Praktik Kerja di Divisi Produksi Souvenir' },
+      { href: '/jurusan/teknik-grafika/', label: 'Praktik Kerja Lapangan Jurusan Teknik Grafika' },
+      { href: '/divisi/desain-grafis/', label: 'Praktik Kerja di Divisi Desain Grafis' },
+    ],
+  },
+};
+
+const cfg = CONFIGS[page.slug] || CONFIGS['seo-website'];
+
+const faqs = [
+  {
+    q: `Apakah ada syarat khusus untuk masuk divisi ${cfg.shortName}?`,
+    a: `Tidak ada syarat yang rumit. Peserta cukup memiliki minat belajar di bidang ${cfg.shortName}, menyiapkan surat pengantar sekolah/kampus, dan mengikuti interview santai untuk penempatan.`,
+  },
+  {
+    q: 'Bagaimana pembagian tugas harian di divisi ini?',
+    a: 'Setiap pagi mentor memberikan briefing target harian, peserta mengerjakan proyek nyata secara terarah, lalu dilakukan review hasil kerja secara rutin.',
+  },
+  {
+    q: 'Apakah ada evaluasi performa kerja secara berkala?',
+    a: 'Ya. Mentor melakukan evaluasi mingguan dan bulanan mencakup kemampuan teknis, kedisiplinan, kerja tim, serta kelengkapan jurnal harian PKL.',
+  },
+];
 ---
 
-<DetailArticle page={page} />
+<BaseLayout
+  title={page.title}
+  description={page.metaDescription}
+  path={page.path}
+  crumbs={crumbs}
+  schema={[faqNode(page.path, faqs)]}
+>
+  <!-- 1. HERO BANNER -->
+  <section class="dv-hero">
+    <div class="dv-hero-bg" style={`background-image: url('${cfg.heroImg}');`}></div>
+    <div class="dv-hero-overlay"></div>
+    <div class="container dv-container dv-hero-inner">
+      <nav aria-label="Breadcrumb" class="dv-breadcrumb mb-3">
+        <a href="/">Beranda</a>
+        <span>›</span>
+        <a href="/divisi/">Divisi</a>
+        <span>›</span>
+        <span>{page.h1}</span>
+      </nav>
+
+      <div class="dv-badges mb-3">
+        <span class="dv-badge-blue">MAGANG</span>
+        <span class="dv-badge-dark">DIVISI PRAKTIK</span>
+        <span class="dv-badge-green"><i class="bi bi-check-circle-fill me-1"></i> MITRA RESMI TERVERIFIKASI</span>
+      </div>
+
+      <h1 class="dv-hero-title">{page.h1}</h1>
+      <p class="dv-hero-sub">{cfg.subtitle}</p>
+
+      <div class="dv-hero-verify">
+        <i class="bi bi-check-circle-fill"></i>
+        <span><strong>Status Verifikasi: Panduan Faktual</strong> • Seluruh materi dan aktivitas disesuaikan dengan standar industri.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 4-COLUMN WHITE SUMMARY BAR -->
+  <section class="dv-stats-wrap">
+    <div class="container dv-container">
+      <div class="dv-stats-bar">
+        <div class="dv-stat-item">
+          <i class="bi bi-clock-fill text-primary"></i>
+          <strong>3 – 6 Bulan</strong>
+          <span>Durasi Praktik</span>
+        </div>
+        <div class="dv-stat-item">
+          <i class="bi bi-laptop text-primary"></i>
+          <strong>100% Praktik Industri</strong>
+          <span>Metode Belajar</span>
+        </div>
+        <div class="dv-stat-item">
+          <i class="bi bi-people-fill text-primary"></i>
+          <strong>Siswa SMK &amp; Mahasiswa</strong>
+          <span>Terbuka untuk PKL</span>
+        </div>
+        <div class="dv-stat-item">
+          <i class="bi bi-award-fill text-primary"></i>
+          <strong>Sertifikat &amp; Nilai Resmi</strong>
+          <span>Dari Mitra</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MAIN CARD BODY -->
+  <div class="dv-main">
+    <div class="container dv-container">
+      <div class="dv-sheet">
+
+        <!-- A. RINGKASAN PROGRAM & KOMPETENSI UTAMA -->
+        <section class="dv-block">
+          <h2 class="dv-sec-title">Ringkasan Program &amp; Kompetensi Utama</h2>
+          <div class="dv-summary-box">
+            <div class="dv-summary-img">
+              <img src={cfg.summaryImg} alt={`Praktik peserta di Divisi ${cfg.shortName}`} loading="lazy" />
+            </div>
+            <div class="dv-summary-list">
+              <div class="dv-sum-row">
+                <span class="dv-ic-sm"><i class="bi bi-people-fill"></i></span>
+                <div>
+                  <strong>Bimbingan Praktisi</strong>
+                  <p>Belajar langsung dari praktisi {cfg.shortName} berpengalaman di proyek nyata.</p>
+                </div>
+              </div>
+              <div class="dv-sum-row">
+                <span class="dv-ic-sm"><i class="bi bi-briefcase-fill"></i></span>
+                <div>
+                  <strong>Portofolio Otentik</strong>
+                  <p>Bangun portofolio karya nyata dari proyek komersial dan studi kasus industri.</p>
+                </div>
+              </div>
+              <div class="dv-sum-row">
+                <span class="dv-ic-sm"><i class="bi bi-award-fill"></i></span>
+                <div>
+                  <strong>Pengakuan Industri</strong>
+                  <p>Sertifikat kompetensi kerja resmi dan penilaian terstruktur dari mitra.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. KEAHLIAN YANG DIPELAJARI -->
+        <section class="dv-block">
+          <div class="dv-eyebrow-sm">KURIKULUM &amp; MATERI</div>
+          <h2 class="dv-sec-title">Keahlian yang Dipelajari</h2>
+          <div class="dv-grid-2">
+            {cfg.skills.map((s) => (
+              <div class="dv-skill-card">
+                <div class="dv-skill-ic"><i class={`bi ${s.icon}`}></i></div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+                <div class="dv-tags">
+                  {s.tags.map((t) => <span>{t}</span>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- C. DOKUMENTASI AKTIVITAS & FASILITAS PRAKTIK -->
+        <section class="dv-block">
+          <h2 class="dv-sec-title">Dokumentasi Aktivitas &amp; Fasilitas Praktik</h2>
+          <div class="dv-grid-3">
+            {cfg.docs.map((d) => (
+              <div class="dv-doc-card">
+                <div class="dv-doc-img">
+                  <img src={d.img} alt={d.title} loading="lazy" />
+                </div>
+                <div class="dv-doc-body">
+                  <h3>{d.title}</h3>
+                  <p>{d.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- D. ALUR SOP INDUSTRI (4 LANGKAH VERTIKAL) -->
+        <section class="dv-block">
+          <h2 class="dv-sec-title">Alur Standar Operasional Prosedur (SOP) Industri</h2>
+          <div class="dv-sop-list">
+            {cfg.sops.map((step, i) => (
+              <div class="dv-sop-item">
+                <span class="dv-sop-num">{`0${i + 1}`}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- E. SISTEM PENILAIAN & INDIKATOR KELULUSAN -->
+        <section class="dv-block">
+          <h2 class="dv-sec-title">Sistem Penilaian &amp; Indikator Kelulusan</h2>
+          <div class="dv-score-grid">
+            <div class="dv-score-card">
+              <div class="dv-score-ring">50%</div>
+              <h3>Kemampuan Teknis</h3>
+              <p>Penguasaan skill, produktivitas, &amp; kualitas hasil kerja.</p>
+            </div>
+            <div class="dv-score-card">
+              <div class="dv-score-ring">25%</div>
+              <h3>Kehadiran &amp; Etika</h3>
+              <p>Kedisiplinan, ketepatan waktu, &amp; sikap profesional.</p>
+            </div>
+            <div class="dv-score-card">
+              <div class="dv-score-ring">25%</div>
+              <h3>Kerja Tim &amp; Inisiatif</h3>
+              <p>Kolaborasi tim &amp; kontribusi penyelesaian proyek.</p>
+            </div>
+          </div>
+
+          <div class="dv-mentor-tip mt-3">
+            <img src="/images/penulis-evan.webp" alt="Mentor Lapangan Saka" loading="lazy" />
+            <div>
+              <strong>Tips &amp; Pendampingan Mentor Lapangan</strong>
+              <p>{cfg.mentorTip}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- F. PANDUAN & TOPIK TERKAIT -->
+        <section class="dv-block mb-0">
+          <div class="dv-related-box">
+            <h3 class="dv-related-title"><i class="bi bi-book me-2 text-primary"></i>Panduan &amp; Topik Terkait</h3>
+            <ul>
+              {cfg.related.map((r) => (
+                <li>
+                  <a href={r.href}>
+                    <i class="bi bi-arrow-right text-primary"></i>
+                    <span>{r.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. FAQ -->
+  <FAQList items={faqs} id={`faq-divisi-${page.slug}`} title="Pertanyaan yang Sering Diajukan (FAQ)" />
+
+  <!-- 5. CTA -->
+  <CTASection />
+
+  <style>
+    .dv-container { max-width: 1040px; }
+
+    /* HERO */
+    .dv-hero {
+      position: relative; background: #111827; color: #ffffff;
+      padding: 3rem 0 2.5rem; overflow: hidden;
+    }
+    .dv-hero-bg {
+      position: absolute; inset: 0; background-size: cover;
+      background-position: center; opacity: 0.85;
+    }
+    .dv-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(15, 15, 18, 0.84) 0%, rgba(15, 15, 18, 0.58) 55%, rgba(15, 15, 18, 0.28) 100%);
+    }
+    .dv-hero-inner { position: relative; z-index: 2; }
+    .dv-breadcrumb { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.82rem; color: rgba(255, 255, 255, 0.84); }
+    .dv-breadcrumb a { color: rgba(255, 255, 255, 0.94); text-decoration: none; }
+    .dv-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .dv-badge-blue, .dv-badge-dark, .dv-badge-green {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em;
+      padding: 0.28rem 0.75rem; border-radius: 999px;
+    }
+    .dv-badge-blue { background: #2563eb; color: #ffffff; }
+    .dv-badge-dark { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .dv-badge-green { background: #059669; color: #ffffff; }
+
+    .dv-hero-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem); font-weight: 800; line-height: 1.2;
+      max-width: 660px; margin-bottom: 0.8rem; color: #ffffff;
+    }
+    .dv-hero-sub {
+      font-size: 0.98rem; line-height: 1.65; color: rgba(255, 255, 255, 0.92);
+      max-width: 620px; margin-bottom: 1.2rem;
+    }
+    .dv-hero-verify {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(5, 150, 105, 0.22); border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #ecfdf5; font-size: 0.8rem; padding: 0.45rem 0.9rem; border-radius: 8px;
+    }
+
+    /* STATS BAR */
+    .dv-stats-wrap { background: #f8fafc; padding: 1.5rem 0 0; }
+    .dv-stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 1.1rem 1rem; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .dv-stat-item { text-align: center; }
+    .dv-stat-item i { font-size: 1.25rem; display: block; margin-bottom: 0.35rem; }
+    .dv-stat-item strong { display: block; font-size: 0.92rem; color: #0f172a; }
+    .dv-stat-item span { font-size: 0.78rem; color: #64748b; }
+
+    /* MAIN SHEET */
+    .dv-main { background: #f8fafc; padding: 1.5rem 0 2.5rem; }
+    .dv-sheet {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 2rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+    .dv-block { margin-bottom: 2.25rem; }
+    .dv-eyebrow-sm { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; color: #64748b; margin-bottom: 0.25rem; }
+    .dv-sec-title { font-size: 1.32rem; font-weight: 800; color: #0f172a; margin-bottom: 1rem; }
+
+    /* SUMMARY BOX */
+    .dv-summary-box {
+      display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 1.15rem; align-items: center;
+    }
+    .dv-summary-img { height: 175px; border-radius: 10px; overflow: hidden; }
+    .dv-summary-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dv-summary-list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .dv-sum-row { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .dv-ic-sm {
+      width: 34px; height: 34px; border-radius: 8px; background: #eff6ff; color: #2563eb;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .dv-sum-row strong { display: block; font-size: 0.94rem; color: #0f172a; }
+    .dv-sum-row p { font-size: 0.86rem; color: #475569; margin: 0.15rem 0 0; line-height: 1.5; }
+
+    /* SKILLS 2x2 */
+    .dv-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; }
+    .dv-skill-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem;
+    }
+    .dv-skill-ic {
+      width: 36px; height: 36px; border-radius: 9px; background: #2563eb; color: #ffffff;
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;
+    }
+    .dv-skill-card h3 { font-size: 0.98rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem; }
+    .dv-skill-card p { font-size: 0.88rem; color: #475569; line-height: 1.55; margin-bottom: 0.75rem; }
+    .dv-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .dv-tags span {
+      font-size: 0.72rem; font-weight: 600; color: #475569;
+      background: #f1f5f9; padding: 0.18rem 0.55rem; border-radius: 6px;
+    }
+
+    /* DOCS 3-COL */
+    .dv-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .dv-doc-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;
+    }
+    .dv-doc-img { height: 145px; overflow: hidden; }
+    .dv-doc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dv-doc-body { padding: 0.9rem 1rem; }
+    .dv-doc-body h3 { font-size: 0.92rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+    .dv-doc-body p { font-size: 0.82rem; color: #475569; margin: 0; line-height: 1.5; }
+
+    /* SOP 4-STEP VERTICAL */
+    .dv-sop-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .dv-sop-item {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem 1.1rem;
+    }
+    .dv-sop-num {
+      width: 30px; height: 30px; border-radius: 8px; background: #2563eb; color: #ffffff;
+      font-weight: 800; font-size: 0.8rem; display: inline-flex; align-items: center;
+      justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .dv-sop-item h3 { font-size: 0.94rem; font-weight: 700; color: #0f172a; margin-bottom: 0.15rem; }
+    .dv-sop-item p { font-size: 0.86rem; color: #475569; margin: 0; }
+
+    /* SCORES 3-COL */
+    .dv-score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .dv-score-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 1.25rem 1rem; text-align: center;
+    }
+    .dv-score-ring {
+      width: 54px; height: 54px; border-radius: 50%; border: 3px solid #2563eb;
+      color: #2563eb; font-weight: 800; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.65rem;
+    }
+    .dv-score-card h3 { font-size: 0.94rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+    .dv-score-card p { font-size: 0.82rem; color: #64748b; margin: 0; }
+
+    .dv-mentor-tip {
+      display: flex; align-items: center; gap: 1rem;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 1rem 1.15rem;
+    }
+    .dv-mentor-tip img {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    }
+    .dv-mentor-tip strong { display: block; font-size: 0.92rem; color: #1e3a8a; margin-bottom: 0.15rem; }
+    .dv-mentor-tip p { font-size: 0.86rem; color: #1e40af; margin: 0; line-height: 1.5; }
+
+    /* RELATED */
+    .dv-related-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem 1.35rem;
+    }
+    .dv-related-title { font-size: 0.98rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; }
+    .dv-related-box ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+    .dv-related-box a {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.9rem; font-weight: 600; color: #0f172a; text-decoration: none;
+    }
+    .dv-related-box a:hover { color: #2563eb; }
+
+    /* RESPONSIVE */
+    @media (max-width: 991.98px) {
+      .dv-stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .dv-summary-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767.98px) {
+      .dv-sheet { padding: 1.25rem; }
+      .dv-grid-2, .dv-grid-3, .dv-score-grid {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        gap: 0.85rem; padding-bottom: 0.6rem;
+      }
+      .dv-grid-2 > *, .dv-grid-3 > *, .dv-score-grid > * {
+        flex: 0 0 84%; scroll-snap-align: start;
+      }
+      .dv-mentor-tip { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</BaseLayout>
