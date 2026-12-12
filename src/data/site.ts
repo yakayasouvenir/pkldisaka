@@ -27,8 +27,8 @@ export const SITE = {
   geo: { lat: -7.9907882, lng: 112.6804587 },
   hours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '16:00' },
   social: {
-    instagram: 'https://www.instagram.com/pkldisaka',
-    tiktok: 'https://www.tiktok.com/@pkldisaka',
+    instagram: 'https://www.instagram.com/sakagroup_/',
+    tiktok: 'https://www.tiktok.com/@sakagroup_',
     youtube: 'https://www.youtube.com/@pkldisaka',
     linkedin: 'https://www.linkedin.com/company/pkldisaka',
   },
