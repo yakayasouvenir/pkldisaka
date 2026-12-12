@@ -51,19 +51,6 @@ const crumbs = [{ name: page.h1, path: page.path }];
               </div>
             </div>
 
-            <div class="d-flex align-items-start gap-3 mb-3">
-              <div class="saka-card-icon mb-0 flex-shrink-0" style="width: 40px; height: 40px;">
-                <i class="bi bi-envelope text-primary"></i>
-              </div>
-              <div>
-                <div class="fw-bold">Email Koordinasi Berkas</div>
-                <div class="small text-muted">{SITE.email}</div>
-                <a href={`mailto:${SITE.email}`} class="btn btn-sm btn-outline-primary mt-2 rounded-pill">
-                  Kirim Email
-                </a>
-              </div>
-            </div>
-
             <div class="d-flex align-items-start gap-3">
               <div class="saka-card-icon mb-0 flex-shrink-0" style="width: 40px; height: 40px;">
                 <i class="bi bi-geo-alt text-danger"></i>
@@ -90,7 +77,7 @@ const crumbs = [{ name: page.h1, path: page.path }];
               Kirimkan pesan Anda secara langsung. Seluruh data identitas hanya digunakan untuk keperluan koordinasi administrasi magang.
             </p>
 
-            <form id="contactForm" onsubmit="event.preventDefault(); alert('Terima kasih. Pesan Anda telah dicatat, tim kami akan merespons melalui email/WhatsApp yang dicantumkan.');">
+            <form id="contactForm" onsubmit="event.preventDefault(); alert('Terima kasih. Pesan Anda telah dicatat, tim kami akan merespons melalui WhatsApp yang dicantumkan.');">
               <div class="mb-3">
                 <label for="fullName" class="form-label small fw-semibold">Nama Lengkap *</label>
                 <input type="text" id="fullName" class="form-control form-control-sm" required placeholder="Contoh: Budi Santoso" />
@@ -102,8 +89,8 @@ const crumbs = [{ name: page.h1, path: page.path }];
               </div>
 
               <div class="mb-3">
-                <label for="contactInfo" class="form-label small fw-semibold">Nomor WhatsApp / Email Aktif *</label>
-                <input type="text" id="contactInfo" class="form-control form-control-sm" required placeholder="08xxxxxxxxxx atau email@gmail.com" />
+                <label for="contactInfo" class="form-label small fw-semibold">Nomor WhatsApp Aktif *</label>
+                <input type="text" id="contactInfo" class="form-control form-control-sm" required placeholder="Contoh: 0812xxxxxxxx" />
               </div>
 
               <div class="mb-3">
@@ -213,12 +200,12 @@ const crumbs = [{ name: page.h1, path: page.path }];
               <i class="bi bi-box-arrow-up-right me-1"></i>Buka Rute Navigasi
             </a>
           </div>
-          <div class="ratio ratio-21x9 rounded-3 overflow-hidden border" style="min-height: 350px;">
+          <div class="rounded-3 overflow-hidden border" style="height: 380px;">
             <iframe
               src={mapsEmbedUrl}
               width="100%"
               height="100%"
-              style="border:0;"
+              style="border:0; width:100%; height:100%; display:block;"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
