@@ -118,10 +118,6 @@ Lokasi kegiatan PKL di Saka berada di Cemorokandang, Kecamatan Kedungkandang, Ko
 
 Lokasi tersebut dapat menjadi pertimbangan bagi siswa dari berbagai wilayah Malang Raya, terutama ketika menghitung waktu perjalanan harian.
 
-<blockquote>
-  <p><strong>Baca Juga:</strong> <a href="/blog/tempat-pkl-di-kedungkandang-malang/" target="_blank" rel="noopener noreferrer"><strong>Tempat PKL di Kedungkandang Malang dan Panduan Akses Lokasi</strong></a> serta <a href="/blog/memilih-tempat-pkl-berdasarkan-jurusan-smk-malang/" target="_blank" rel="noopener noreferrer"><strong>Memilih Tempat PKL Berdasarkan Jurusan SMK di Malang</strong></a>.</p>
-</blockquote>
-
 ### Wilayah yang Perlu Mempertimbangkan Akses
 
 Beberapa wilayah asal siswa yang dapat dipertimbangkan antara lain:
@@ -147,6 +143,10 @@ Penyelenggara PKL di Saka mencantumkan jadwal operasional Senin sampai Jumat puk
 Pengajuan PKL SMK dilakukan dengan menghubungi pengelola, menyiapkan surat pengantar sekolah, mengikuti proses wawancara, dan menunggu konfirmasi penempatan.
 
 Berikut empat langkah yang dapat dilakukan siswa dan guru pembimbing.
+
+<blockquote>
+  <p><strong>Baca Juga:</strong> <a href="/blog/tempat-pkl-di-kedungkandang-malang/" target="_blank" rel="noopener noreferrer"><strong>Tempat PKL di Kedungkandang Malang dan Panduan Akses Lokasi</strong></a> serta <a href="/blog/memilih-tempat-pkl-berdasarkan-jurusan-smk-malang/" target="_blank" rel="noopener noreferrer"><strong>Memilih Tempat PKL Berdasarkan Jurusan SMK di Malang</strong></a>.</p>
+</blockquote>
 
 ### 1. Siapkan Data Siswa dari Sekolah
 
