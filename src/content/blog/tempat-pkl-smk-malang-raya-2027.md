@@ -80,11 +80,7 @@ PKL di Saka menyediakan beberapa bidang praktik untuk siswa SMK, mulai dari desa
 Berdasarkan halaman jurusan dan divisi resmi PKL di Saka, terdapat tujuh kelompok kompetensi yang dapat dipertimbangkan.
 
 <blockquote>
-  <p><strong>Baca Juga:</strong></p>
-  <ul style="margin-bottom: 0;">
-    <li><a href="/blog/rekomendasi-tempat-pkl-di-malang/" target="_blank" rel="noopener noreferrer"><strong>Rekomendasi Tempat PKL di Malang untuk SMK dan Mahasiswa</strong></a></li>
-    <li><a href="/blog/cara-mencari-tempat-pkl-smk-malang/" target="_blank" rel="noopener noreferrer"><strong>Cara Mencari Tempat PKL SMK di Malang</strong></a></li>
-  </ul>
+  <p style="margin-bottom: 0 !important;"><strong>Baca Juga:</strong> <a href="/blog/rekomendasi-tempat-pkl-di-malang/" target="_blank" rel="noopener noreferrer"><strong>Rekomendasi Tempat PKL di Malang untuk SMK dan Mahasiswa</strong></a></p>
 </blockquote>
 
 ### 7 Jurusan yang Relevan dengan Program PKL di Saka
@@ -149,11 +145,7 @@ Pengajuan PKL SMK dilakukan dengan menghubungi pengelola, menyiapkan surat penga
 Berikut empat langkah yang dapat dilakukan siswa dan guru pembimbing.
 
 <blockquote>
-  <p><strong>Baca Juga:</strong></p>
-  <ul style="margin-bottom: 0;">
-    <li><a href="/blog/tempat-pkl-di-kedungkandang-malang/" target="_blank" rel="noopener noreferrer"><strong>Tempat PKL di Kedungkandang Malang dan Panduan Akses Lokasi</strong></a></li>
-    <li><a href="/blog/memilih-tempat-pkl-berdasarkan-jurusan-smk-malang/" target="_blank" rel="noopener noreferrer"><strong>Memilih Tempat PKL Berdasarkan Jurusan SMK di Malang</strong></a></li>
-  </ul>
+  <p style="margin-bottom: 0 !important;"><strong>Baca Juga:</strong> <a href="/blog/cara-mencari-tempat-pkl-smk-malang/" target="_blank" rel="noopener noreferrer"><strong>Cara Mencari Tempat PKL SMK di Malang</strong></a></p>
 </blockquote>
 
 ### 1. Siapkan Data Siswa dari Sekolah
