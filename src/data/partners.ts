@@ -167,7 +167,7 @@ export const SCHOOL_PARTNERS: SchoolPartner[] = [
     name: 'SMK Negeri 2 Trenggalek',
     type: 'SMK Negeri',
     city: 'Kabupaten Trenggalek',
-    focusDepartments: ['Desain Komunikasi Visual (DKV)', 'Rekayasa Perangkat Lunak', 'TKJ'],
+    focusDepartments: ['Rekayasa Perangkat Lunak'],
     partnershipType: 'Praktik Kerja Industri & Pembinaan Karir Vokasi',
     badge: 'Mitra Vokasi Daerah',
     description: 'Eksplorasi pembuatan identitas merek visual, perancangan prototipe UI/UX, dan penyusunan aset kampanye digital marketing.',
