@@ -163,15 +163,15 @@ export const SCHOOL_PARTNERS: SchoolPartner[] = [
     logo: '/images/schools/smkn-1-purwosari.webp',
   },
   {
-    id: 'smkn-1-trenggalek',
-    name: 'SMK Negeri 1 Trenggalek',
+    id: 'smkn-2-trenggalek',
+    name: 'SMK Negeri 2 Trenggalek',
     type: 'SMK Negeri',
     city: 'Kabupaten Trenggalek',
     focusDepartments: ['Desain Komunikasi Visual (DKV)', 'Rekayasa Perangkat Lunak', 'TKJ'],
     partnershipType: 'Praktik Kerja Industri & Pembinaan Karir Vokasi',
     badge: 'Mitra Vokasi Daerah',
     description: 'Eksplorasi pembuatan identitas merek visual, perancangan prototipe UI/UX, dan penyusunan aset kampanye digital marketing.',
-    logo: '/images/schools/smkn-1-trenggalek.webp',
+    logo: '/images/schools/smkn-2-trenggalek.webp',
   },
   {
     id: 'smkn-2-mataram',
