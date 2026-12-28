@@ -205,3 +205,4 @@ Memilih tempat PKL santai membantu siswa SMK beradaptasi di dunia kerja dengan n
     <a href="https://wa.me/6281334321383?text=Halo%20Admin%20PKL%20di%20Saka%2C%20saya%20ingin%20bertanya%20kuota%20dan%20cara%20daftar%20PKL." target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #2457A7; color: #ffffff; padding: 8pt 16pt; border-radius: 9999px; text-decoration: none;"><strong>Hubungi Tim PKL di Saka via WhatsApp</strong></a>
   </div>
 </div>
+
