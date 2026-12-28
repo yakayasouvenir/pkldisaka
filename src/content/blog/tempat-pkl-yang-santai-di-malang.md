@@ -9,7 +9,7 @@ authorRole: "Penulis Artikel dan Reviewer Vokasi Industri CV Saudagar Kaya Abadi
 published: 2026-12-29
 updated: 2026-12-29
 readingTime: "~6 Menit"
-image: "/images/12.webp"
+image: "/images/blog/tempat-pkl-yang-santai-di-malang.webp"
 imageAlt: "Peserta PKL berdiskusi dan mengerjakan proyek menggunakan laptop di tempat PKL yang santai di Malang"
 imageCaption: "PKL di Saka: Suasana Tempat PKL yang Santai di Malang"
 keywords:
